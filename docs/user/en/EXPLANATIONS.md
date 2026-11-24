@@ -111,7 +111,7 @@ if this Mac cannot finish the calculation by then, Fidenne stops playback and te
 ## How are Cardinal Sinc 128K and 64K different from other filters?
 
 They are fixed-length sinc filters in the long-tap extension: 128K has about 131,000 taps (delay about 116 ms) and 64K about 65,500 (delay about 70 ms).
-Both have a fixed cutoff of 22.05 or 24 kHz, and the twin with **follows source (따라감)** at the end of its name lets the cutoff follow the song's rate.
+Both have a fixed cutoff of 22.05 or 24 kHz, and the twin with **follows source (레이트 연동)** at the end of its name (formerly **따라감**) lets the cutoff follow the song's rate.
 On 44.1 and 48 kHz songs the twin has the same coefficients and sounds the same; it differs only on songs at other rates.
 The longer the filter, the longer the sound takes to come out, so video may drift.
 
@@ -156,6 +156,10 @@ cannot show its extension. Fidenne notices this and says `The Safari extension a
 
 Fidenne's EQ · Ostrum · crossfeed · filters are made for two channels. A 5.1 · 7.1 · 7.1.4 file is sent sample for sample to the speakers of a multichannel output device, matched by channel name, with no downmix and no processing.
 If the device does not accept that many channels, Fidenne does not quietly reduce to two; it says why and stops. To listen on headphones, pick a spatial Audio Unit yourself in the **Multichannel input plug-in** of **DSP › Plug-in**; the two channels it returns continue to EQ and the output. The processing is the chosen plug-in's own.
+
+## Why does multichannel input receive at 48 kHz?
+
+When receiving as **Multichannel (다채널)** (Input/Output · Diagnostics › Input › Fidenne Inlet › **Channel (채널)**, beta), the input rate is fixed at 48 kHz and does not restart for each song. This path does not use the per-song rate matching, so a 2-channel song is also received at 48 kHz and goes through the plug-in. To keep the original rate, leave it at **2 channels (2채널)**. Through a plug-in the sound is processed; sent to a multichannel output device without a plug-in, the received samples are not changed and the volume is set on the output device.
 
 ## Why does the video play without sound?
 

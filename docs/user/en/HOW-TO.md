@@ -395,3 +395,13 @@ Auto Bypass · Loop comparison is **hidden in this beta** too. To compare on and
 **How to tell it worked**: the video fills the window, and when you move the pointer the capsule, buttons and page dots appear together and disappear together. The lyrics choice changes at once.
 
 **If it does not work**: if the buttons never hide, check that **Auto-hide controls in big view (큰 화면에서 재생 캡슐과 단추 자동으로 숨기기)** in **Settings › Appearance › Videos** is on. To stop the `Press Esc to leave video only` hint, press **Don't show again (다시 보지 않기)** on it.
+
+## 51. Receive 5.1 · 7.1 sound live (beta)
+1. Make the playback app (for example Music) send multichannel to Fidenne Inlet — the setting differs per app (Music: Dolby Atmos Automatic). Set the speaker layout in Audio MIDI Setup under **Fidenne Inlet 16ch**.
+2. In `Input/Output · Diagnostics › Advanced › Input` choose **Fidenne Inlet**, then choose **Multichannel (다채널)** in the **Channel (채널)** row below it (with **Beta (베타)** beside it).
+3. To listen on headphones, in **DSP › Plug-in** turn on **Use the multichannel input plug-in (다채널 입력 플러그인 사용)**, pick a plug-in, and keep the output at **2 channels (headphones)**. To send to a multichannel output device (a receiver and so on), turn the plug-in off and choose that device as the output.
+4. Play a song in the playback app.
+
+**How to tell it worked**: **Input layout (입력 배치)** shows the speaker layout and 48 kHz, and **Sent to (보내는 곳)** shows `Multichannel input plug-in (…) → 2 channels` or `Straight to the multichannel output device`.
+
+**If it does not work**: it says why and stops. Fix what it says and play again (it does not restart by itself). A beta not checked with real multichannel equipment. Details: Manual [§7.3](MANUAL.md#73-streaming-app-autoplay--input-and-output-devices) · [Troubleshooting](TROUBLESHOOTING.md).
