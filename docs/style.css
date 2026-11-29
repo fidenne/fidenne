@@ -59,7 +59,10 @@ nav a { display: inline-flex; align-items: center; padding: 8px 12px; min-height
 .languages [aria-current="page"] { color: var(--ink); font-weight: 650; text-decoration-thickness: 2px; }
 main, footer { max-width: 1040px; padding-inline: 32px; margin-inline: auto; }
 .hero { padding-block: 80px 64px; text-align: center; }
-.hero .lead { font-size: 1.25rem; max-width: 720px; margin: 0 auto 32px; }
+.hero .lead { font-size: 1.25rem; max-width: 720px; margin: 0 auto 32px; text-wrap: balance; }
+.hero .small { max-width: 640px; margin: 0 auto 6px; text-wrap: balance; }
+/* Korean breaks between words, never inside one (「Fidenne / 이」, 「계정이 / 나」). */
+:lang(ko) :is(h1, h2, h3, p, li) { word-break: keep-all; }
 .eyebrow { color: var(--accent); font-size: 0.9rem; font-weight: 650; letter-spacing: 0.04em; margin-bottom: 16px; }
 .button { display: inline-flex; gap: 8px; justify-content: center; align-items: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; background: var(--button); color: var(--button-ink); font-weight: 650; text-decoration: none; }
 .requirements { font-size: 0.9rem; color: var(--secondary); margin: 24px 0 8px; }
@@ -74,7 +77,7 @@ section > p, section > ul { max-width: 76ch; }
 .setup-steps li::marker { color: var(--accent); font-weight: 650; }
 .setup-steps p { margin: 0; max-width: 76ch; }
 .note { border-inline-start: 3px solid var(--accent); padding-inline-start: 20px; color: var(--secondary); }
-.screenshot-slot { margin: 32px 0 0; text-align: start; }
+.screenshot-slot { margin: 32px 0 48px; text-align: start; }
 .screenshot-placeholder { aspect-ratio: 16 / 10; min-height: 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 24px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface); color: var(--secondary); text-align: center; }
 .placeholder-label { color: var(--ink); font-weight: 650; }
 figcaption { color: var(--secondary); font-size: 0.9rem; margin-top: 12px; }

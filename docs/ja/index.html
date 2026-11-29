@@ -6,8 +6,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Macで聴いている音をEQ・Ostrum・クロスフィード・Audio Unitで調整し、外付けDACへ。Fidenne 0.8のインストールと使い方。">
-<title>Fidenne 0.8 · インストールと使い方</title>
+<meta name="description" content="MacのApple Music・Spotify・YouTube Music・音楽ファイルの音を整えてDACへ送る無料アプリ、Fidenneの紹介。">
+<title>Fidenne · Macで聴く音を、自分の耳に合わせて</title>
 <link rel="icon" href="../img/icon.png">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" hreflang="ko" href="../index.html">
@@ -18,51 +18,63 @@
 <a class="skip-link" href="#main">本文へ</a>
 <header class="site-header" id="top">
 <a class="brand" href="#top"><img src="../img/icon.png" alt="" width="28" height="28">Fidenne</a>
-<nav aria-label="このページ"><a href="#new">0.8の変更点</a><a href="#new07">0.7の変更点</a><a href="#install">はじめに</a><a href="#usage">使い方</a><a href="#privacy">プライバシー</a></nav>
+<nav aria-label="このページ"><a href="#sound">音</a><a href="#output">出力</a><a href="#listen">歌詞・動画</a><a href="#library">ライブラリ</a><a href="#terms">利用規約</a><a href="#install">はじめに</a><a href="install.html">インストールと使い方</a><a href="#privacy">プライバシー</a><a href="#changes">変更点</a></nav>
 <nav class="languages" aria-label="言語"><a href="../index.html" lang="ko" hreflang="ko">한국어</a><a href="../en/index.html" lang="en" hreflang="en">English</a><a href="../ja/index.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
 </header>
 <main id="main">
 <div class="hero" aria-labelledby="hero-title">
-<p class="eyebrow">Fidenne · 公開ベータ1 · 0.8.0</p><h1 id="hero-title">いつもの音楽を、<br>自分の好みの音に。</h1>
-<p class="lead">いつもの再生アプリのまま、EQ・Ostrum・クロスフィードで音を調整し、外付けDACへ送ります。音楽と歌詞、音が通る経路をひとつのウインドウで確認できます。</p>
-<a class="button" href="https://github.com/fidenne/fidenne/releases/latest">リリースを見る<span aria-hidden="true"> ↗</span></a>
-<p class="requirements">AppleシリコンMac · macOS 15以降 · 有線USB DAC推奨</p><p class="small">まだ公開ベータのため、変わる部分や修正中の部分があります。ダウンロードと公開状況はリリースページで確認してください。</p>
-<figure class="screenshot-slot" id="shot-home">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/home-dark-ja.png"><img src="../img/0.7/home-light-ja.png" alt="いつもの音楽の続きを" loading="lazy"></picture>
+<p class="eyebrow">Fidenne · 0.8.3 · 公開ベータ</p><h1 id="hero-title">聴き慣れた音から、<br>自分の好みの音へ。</h1>
+<p class="lead">Apple MusicやSpotify、YouTube Music、手元の音楽ファイルをいつもどおり再生すると、Fidenneがその音を受け取って整え、DACへ送ります。<br>再生はこれまで使っていたアプリがそのまま行うので、アカウントやライブラリを移す必要はありません。</p>
+<a class="button" href="https://github.com/fidenne/fidenne/releases/latest">ダウンロード<span aria-hidden="true"> ↗</span></a>
+<p class="requirements">AppleシリコンMac · macOS 15以降 · 外付けUSB DAC推奨</p><p class="small">Appleの公証を受けて配布しているので、ダウンロードしてそのまま開けます。料金も広告もありません。</p><p class="small">ひとりで作っているアプリなので、まだ直している部分があります。一度インストールすれば、それ以降はアプリ内でアップデートされます。</p>
+<figure class="screenshot-slot" id="shot-album">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/album-dark-ja.png"><img src="../img/0.8/album-light-ja.png" alt="アルバムモードで、ジャケットと歌詞を見ながら聴く画面" loading="lazy"></picture>
 </figure>
 </div>
-<section id="new" aria-labelledby="new-title"><p class="eyebrow">0.8</p><h2 id="new-title">0.8の新機能</h2><p>0.8では、アルバムモードに動画ページと情報ページを追加し、サービスごとのホームの欄、フローティング歌詞、日本語の読み表示を加え、5.1・7.1のファイルを処理せずに送ります。動作環境は0.7.0と同じです。以下の画像の一部は0.7の画面のため、0.8とは少し異なる場合があります。</p><div class="feature-grid"><article><h3>アルバムモードの3ページ</h3><p>大きな再生画面が、再生中・動画・情報の3ページに分かれます（⌘＋スワイプ・ホイール・⌥⌘↑ ⌥⌘↓）。設定 › 表示 › アルバムモードのページで順序と表示を決めます。情報ページにはアルバム・リリース・ジャンル・長さ・音質と参加者が表示され、動画ページはリンク・動画ファイル・検索語で見つけた動画を音楽の位置に合わせて再生します。</p></article>
-<article><h3>サービスごとのホームの欄と検索</h3><p>ストリーミングのホームに、Apple Musicのおすすめ・チャート・最近再生した項目、Spotifyの最近再生した項目・よく聴く曲・保存したアルバムの欄が加わり、Apple Musicのアーティスト検索、Spotify検索と「もっと見る」が使えます。</p></article>
-<article><h3>フローティング歌詞と読み表示</h3><p>再生メニュー › フローティング歌詞（⇧⌘L）で歌詞を別ウィンドウに表示し、歌詞 › 表示で読み表示・発音表記をオンにします。ノブは矢印キーで調整でき、Fidenneのリストは最後から最初へ続きます。</p></article>
-<article><h3>マルチチャンネルのファイルをそのまま</h3><p>ローカルの5.1・7.1・7.1.4のファイルを、マルチチャンネル出力デバイスへ処理せずに送ります（再生ピルの「マルチチャンネルそのまま」）。DSP › プラグインのマルチチャンネル入力プラグインで、ヘッドホン用の2チャンネルを作ることもできます。DSP › EQのバンドは最大256個まで置け、入出力・診断 › 詳細 › PCMでDACごとに44.1・48 kHz系の最高レートを下げられます。</p></article></div><p class="note"><b>音が変わる点。</b> 別の曲を選んだり、次へ・前へを押したりしたとき、先頭を無音のまま保持して最初の位置へ戻すため、曲は最初から一度だけ始まります（以前は始まりが聞こえてから巻き戻っていました）。ファイルの最後の音もDACまですべて届きます。修正したもの：Spotify無料アカウントの表示、YouTube Musicの正方形のジャケット、保存したDACの質問のあとApple Musicが代わりに再生されていた問題。YouTube Musicでは、曲を選ぶ操作が最後に前面にしたブラウザのタブへ送られます（拡張機能0.4.50、更新後に↻が必要）。Safariでは、アプリの更新後にタブを再読み込みするよう案内します。</p></section>
-<section id="new07" aria-labelledby="new07-title"><p class="eyebrow">0.7</p><h2 id="new07-title">0.7で広がる、聴き方の選択</h2><p>読みやすい画面、自分で選ぶ翻訳、自分で決める音の設定。</p><div class="feature-grid"><article><h3>3つの言語、ライトとダーク</h3><p>韓国語・English・日本語と、ライト・ダークの表示に対応します。アプリの言語はmacOSのアプリ別言語設定に従います。曲名とアルバム名は各サービスの表記のまま表示します。</p></article>
-<article><h3>歌詞も読み方も、自分に合わせて</h3><p>原文・発音・翻訳の順序と表示を選び、発音の行を編集できます。翻訳先の言語ごとに文体を編集し、デフォルトに戻すこともできます。</p></article>
-<article><h3>求める音を言葉で伝える</h3><p>DSPヘルパーに希望を伝え、3つの設定サンプルを受け取ります。各サンプルに感想を添えて再提案を依頼し、自分が選んだ設定だけを適用します。</p></article>
-<article><h3>プラグインを音の経路に</h3><p>Audio Unitエフェクトを音の処理経路に追加し、順序を入れ替えます。プラグイン専用の画面は、各カードの「エディタを開く」で別に開きます。Playback Chainで有効な処理と順序を確認できます。</p></article></div></section>
-<section id="install" aria-labelledby="install-title"><h2 id="install-title">インストールから最初の再生まで</h2><p>初めて再生する前に、DACやアンプの音量を十分に下げてください。</p><ol class="setup-steps"><li><h3>MacとDACを確認</h3><p>M1以降のAppleシリコンMacとmacOS 15以降が必要です。外付けUSB DACをおすすめします。DSD出力には、選んだDSDレートに対応するDACが必要です。内蔵スピーカー・AirPods・HDMIでもFidenneが音を処理してPCMで送り、最後にmacOSがミックスして出力します。</p></li>
-<li><h3>アプリをインストール</h3><p>リリースページから.dmgをダウンロードして開き、Fidenneをアプリケーションフォルダへ移動します。そのフォルダからアプリを開きます。</p></li>
+<section id="sound" aria-labelledby="sound-title"><h2 id="sound-title">音を自分の耳に合わせて</h2>
+<p>音づくりはEQから始まります。使っているヘッドホンを選ぶと、公開されている測定データをもとにそのヘッドホンに合う音に整えます。バンドをひとつずつ自分で調整することもできます。ほかのプログラムで使っていたEQの設定を取り込めるほか、「ボーカルを少し前に」のように好みの音を言葉で書くと、AIが設定をいくつか提案します。その中から気に入ったものだけを適用してください。</p>
+<p>低音や空間の広がり、音の幅を少しずつ調整するトーン調整（Ostrum）があり、ヘッドホンで聴いてもスピーカーのように聞こえるクロスフィードや、部屋の響きを加えるコンボリューションもあります。お持ちのAudio Unitプラグインを好きな位置に入れることもできます。音がどの段階を通って出ていくかは、ウインドウ下のPlayback Chainでひと目で確認できます。</p>
+<figure class="screenshot-slot" id="shot-eq">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/eq-dark-ja.png"><img src="../img/0.8/eq-light-ja.png" alt="EQページ" loading="lazy"></picture></figure></section>
+<section id="output" aria-labelledby="output-title"><h2 id="output-title">DACまでの道のり</h2>
+<p>DACへ送るときは、より高いレートへ引き上げるアップサンプリングや、DSDに変換して送る方式を選べます。フィルターや変換方式も好みに合わせて設定できます。何も通さず、そのまま送る方式もあります。</p>
+<p>Apple Musicは曲ごとにサンプルレートが違いますが、Fidenne Inletで受け取ると、曲が変わるたびにDACをその曲のもとのレートへ自動で合わせます。処理を通さない方式で送れば、受け取った音を変えずにそのままDACへ渡します。5.1や7.1などのマルチチャンネルのファイルは、マルチチャンネル出力デバイスがあれば処理なしでそのまま送り、マルチチャンネル入力プラグインでヘッドホン向けの2チャンネルにして聴くこともできます。</p>
+<figure class="screenshot-slot" id="shot-io">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/io-dark-ja.png"><img src="../img/0.8/io-light-ja.png" alt="入出力・診断ページ" loading="lazy"></picture></figure></section>
+<section id="listen" aria-labelledby="listen-title"><h2 id="listen-title">聴きながら、見るものも一緒に</h2>
+<p>歌詞が曲に合わせて流れ、翻訳や、日本語・中国語の歌詞の発音表記もいっしょに見られます。日本語の歌詞では、漢字の上に読み方（ふりがな）を小さく表示することもできます。歌詞は、お持ちのLRCファイルを関連付けるか、同意すればインターネットの歌詞データベース（LRCLIB）から探してきます。ほかのアプリを使っている間も、小さな歌詞ウインドウを表示しておけます。</p>
+<p>曲に合わせてミュージックビデオやライブ映像を一緒に再生でき、曲ごとに選んだ映像をこのMacに覚えておきます（Spotifyの曲を除く）。大きな画面で聴きたいときは、アルバムモードでジャケットや歌詞、曲の情報を切り替えながら見られます。</p>
+</section>
+<section id="library" aria-labelledby="library-title"><h2 id="library-title">ばらばらのライブラリをひとつに</h2>
+<p>3つのサービスのライブラリとプレイリストをひとつのアプリで開け（Spotifyは自分の開発者キー、YouTube Musicはブラウザ拡張機能で接続）、ミュージックフォルダのファイルもすぐに再生できます。聴いた記録は期間ごとにまとめて表示されます。この記録はそのMacにだけ残ります。</p>
+<figure class="screenshot-slot" id="shot-history">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/history-dark-ja.png"><img src="../img/0.8/history-light-ja.png" alt="再生履歴ページ" loading="lazy"></picture></figure>
+<h3>コレクション</h3>
+<p>コレクションは、ローカルファイルとApple Musicライブラリから、今日聴くのによさそうなアルバムと、しばらく聴いていないアルバム、最後まで聴いていないアルバムを取り出し、最近知ったアーティストも表示します。クレジットでは、アーティスト・作曲者別にまとめて見られ、名前を選ぶと、その人が参加したアルバムと録音がひとつのページに集まります。</p>
+<figure class="screenshot-slot" id="shot-collection">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/collection-dark-ja.png"><img src="../img/0.8/collection-light-ja.png" alt="コレクションのホーム" loading="lazy"></picture></figure>
+<h3>iPhoneリモコン</h3>
+<p>iPhoneから操作するリモコンアプリ「Fidenne Remote」が、App Storeで無料で公開されています。いま流れている曲を見ながら、再生・音量・出力デバイス・サウンドプリセットを手元で切り替えられます。<a href="https://apps.apple.com/app/fidenne-remote/id6830150482">App Storeで入手<span aria-hidden="true"> ↗</span></a></p>
+<p>画面は韓国語・English・日本語、ライト・ダークのテーマで使えます。</p></section>
+<section id="terms" aria-labelledby="terms-title"><h2 id="terms-title">利用規約を守るしくみ</h2>
+<p>音楽サービスに関わる機能は、各サービスの利用規約を守るように作ってあります。再生は各サービスの公式アプリとウェブが行い、FidenneはMacから出る音だけを受け取って処理します。Spotifyは自分の開発者キーで接続し、Spotifyから受け取った情報はほかのサービスと混ぜません。YouTube Musicは、公式のウェブ画面をブラウザ拡張機能で操作します。</p>
+<h3>しないこと</h3>
+<ul><li>音を録音したり、ファイルとして保存したりしません。</li><li>音源をダウンロードしたり、保護を解除したりしません。</li><li>広告をブロックしたり、スキップしたりしません。</li><li>広告や分析ツールは入れていません。再生履歴と設定はそのMacにだけ残り、開発者には届きません。</li></ul></section>
+<section id="install" aria-labelledby="install-title"><h2 id="install-title">最初の音を聴くまで</h2><p>初めて再生する前に、DACやアンプの音量を十分に下げてください。</p><ol class="setup-steps"><li><h3>MacとDACを確認</h3><p>M1以降のAppleシリコンMacとmacOS 15以降が必要です。外付けUSB DACをおすすめします。DSD出力には、選んだDSDレートに対応するDACが必要です。内蔵スピーカー・AirPods・HDMIでもFidenneが音を処理してPCMで送り、最後にmacOSがミックスして出力します。</p></li>
+<li><h3>アプリをインストール</h3><p>リリースページから.dmgをダウンロードして開き、Fidenneをアプリケーションフォルダへ移動します。そのフォルダからアプリを開きます。Spotifyは自分のSpotify開発者キーを、YouTube MusicはSafari・Chrome・Edgeの拡張機能を接続して使います。Chrome・Edgeの拡張機能は<a href="https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi">Chrome ウェブストア</a>・<a href="https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi">Edge アドオン</a>からインストールし、Safariの拡張機能はアプリに入っています。権限の許可やSpotify・YouTube Musicの接続まで一歩ずつ進めたいときは、<a href="install.html">インストールと使い方のガイド</a>をご覧ください。</p></li>
 <li><h3>出力と入力を選ぶ</h3><p>初回設定で出力先のDACを選びます。入力にはFidenne Inletまたはシステムタップを選びます。Inletは別途インストールが必要です。システムタップはインストール不要で、48 kHzで取り込みます。必要な権限は、機能を初めて使うときにmacOSが確認します。</p></li>
 <li><h3>小さい音量で再生</h3><p>再生アプリで曲を選びます。Fidenneの出力方式を確認し、開始時の案内に従います。音が出ることを確認してから、DACやアンプの音量を少しずつ上げます。</p></li></ol></section>
-<section id="usage" aria-labelledby="usage-title"><h2 id="usage-title">音楽から、音の調整まで</h2><h3>いつもの音楽の続きを</h3><p>音楽ホームで最近聴いた曲やプレイリストを開き、ローカルライブラリではファイルを再生できます。再生は各サービスが行います。Apple MusicはMacのミュージックアプリ、SpotifyはSpotifyアプリ、YouTube Musicはブラウザ（Safari・Chrome・Edge）のタブが再生します。接続方法と操作できる内容はサービスによって異なります。</p></section>
-<section id="album" aria-labelledby="album-title"><h2 id="album-title">アルバムに集中</h2><p>アートワークと歌詞、Playback Chainを一緒に表示します。音の処理欄もアルバム画面の他の欄と同じ背景を使い、歌詞と操作に集中できます。</p><figure class="screenshot-slot" id="shot-album">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/album-dark-ja.png"><img src="../img/0.7/album-light-ja.png" alt="アルバムに集中" loading="lazy"></picture></figure></section>
-<section id="lyrics" aria-labelledby="lyrics-title"><h2 id="lyrics-title">歌詞を読み、発音を直す</h2><p>歌詞ページでLRC・TXTファイルを関連付けるか、同意してLRCLIBから歌詞を検索します。原文・発音・翻訳の順序と表示を選べます。編集した発音はアルバム画面や他の歌詞表示にも反映され、推定された発音に戻すこともできます。</p><h3>翻訳先の言語ごとに文体を設定</h3><p>AI提供元とモデルを選び、翻訳先の言語の文体指示を編集します。デフォルトに戻すと、その言語の標準の文体に戻ります。文体は「歌うときの口調」（既定 — 歌詞のように一曲を一つの口調で）と「原文の口調に合わせる」（原文が丁寧語かどうかに従う）から選びます。韓国語への翻訳では英語表現を原文のままにします。以前のリクエストが移行された場合は、アプリの案内から内容を確認してください。設定を変えても保存済みの翻訳は自動で作り直しません。</p><figure class="screenshot-slot" id="shot-lyrics">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/lyrics-dark-ja.png"><img src="../img/0.7/lyrics-light-ja.png" alt="歌詞を読み、発音を直す" loading="lazy"></picture></figure></section>
-<section id="helper" aria-labelledby="helper-title"><h2 id="helper-title">求める音を書いてみる</h2><p>DSPヘルパーで提供元とモデルを選び、リクエストを送ります。弱め・中程度・強めの3つのサンプルで変更される値を確認し、選んだものだけを適用します。各サンプルに感想を添えて、新しい3つのサンプルを依頼できます。ヘルパーが適用したサンプル同士の切り替えでは、不要な再操作を求めません。</p><p class="note">依頼後に別の場所で値を変更した場合は、その値に影響するサンプルを適用する前に、変更項目と理由を確認します。適用は取り消せます。ヘッドルームの補正提案は別に判断できます。自動補正を許可している場合はPreampだけを下げます。0.7ではヘルパーの試聴機能は使えません。</p><figure class="screenshot-slot" id="shot-helper">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/helper-dark-ja.png"><img src="../img/0.7/helper-light-ja.png" alt="求める音を書いてみる" loading="lazy"></picture></figure></section>
-<section id="sound" aria-labelledby="sound-title"><h2 id="sound-title">音が通る経路を確認</h2><p>EQはParametric・Minimum Phase FIR・Linear Phase FIRから選びます。OstrumではBass Sound・Mid-Hi Tune・Widthを調整します。クロスフィードは左右のチャンネルを混ぜる度合いを調整する機能で、0.7の該当ページ名もクロスフィードです。</p><figure class="screenshot-slot" id="shot-crossfeed">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/crossfeed-dark-ja.png"><img src="../img/0.7/crossfeed-light-ja.png" alt="音が通る経路を確認" loading="lazy"></picture></figure></section>
-<section id="output" aria-labelledby="output-title"><h2 id="output-title">DACに合う出力を選ぶ</h2><p>入出力・診断で、PCM Direct、DSPを通すPCM出力（44.1〜768 kHz）、DSD変換を選びます。精密・安全・Trellisなどの変換方式は、選択した出力で利用できるものから選びます。CLANSは44.1 kHz系のDSD128・DSD256で使える試験方式です。Trellisは負荷が大きく、このMacが間に合わないと再生を止め、「変換方式を選ぶ」ボタンとともに精密・安全・CLANSをすすめます。問題があれば精密に戻してください。長いタップのフィルターにCardinal Sinc 128K・64K（追従版つき）があります。</p><figure class="screenshot-slot" id="shot-io">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/io-dark-ja.png"><img src="../img/0.7/io-light-ja.png" alt="DACに合う出力を選ぶ" loading="lazy"></picture></figure></section>
-<section id="plugins" aria-labelledby="plugins-title"><h2 id="plugins-title">Audio Unitを好みの順序に</h2><p>プラグインページで、Macにインストールした対応ステレオAudio Unitエフェクトを追加します。各カードで有効・無効、位置と順序を選び、専用画面を開いて値を調整します。各エディタは個別に開閉できます。利用できる機能はプラグインと出力レートによって異なります。</p><figure class="screenshot-slot" id="shot-plugins">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/plugins-dark-ja.png"><img src="../img/0.7/plugins-light-ja.png" alt="Audio Unitを好みの順序に" loading="lazy"></picture></figure></section>
-<section id="history" aria-labelledby="history-title"><h2 id="history-title">聴いた曲を振り返る</h2><p>再生履歴で以前聴いた曲と再生時間を確認できます。期間や時間の表記も選んだ表示言語に従います。履歴や統計に含まれる範囲はサービスによって異なります。</p><figure class="screenshot-slot" id="shot-history">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/history-dark-ja.png"><img src="../img/0.7/history-light-ja.png" alt="聴いた曲を振り返る" loading="lazy"></picture></figure></section>
-<section id="settings" aria-labelledby="settings-title"><h2 id="settings-title">画面も自分に合わせて</h2><p>設定でテーマ・画面サイズ・操作方法・プライバシーの選択を変えます。韓国語・英語・日本語はmacOSのアプリ別言語設定で選びます。アプリの案内と時間表示はその言語に従い、サービスの曲情報は変更しません。</p><figure class="screenshot-slot" id="shot-settings">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/settings-dark-ja.png"><img src="../img/0.7/settings-light-ja.png" alt="画面も自分に合わせて" loading="lazy"></picture></figure></section>
-<section id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">送信する前に、自分で選ぶ</h2><ul><li>このサイトにはトラッカー・分析スクリプト・外部フォントはありません。アプリは取り込んだ音をファイルに保存したり、AI提供元へ送ったりしません。</li><li>オンライン歌詞検索は同意後に曲情報をLRCLIBへ送ります。AI翻訳は、同意した提供元へ歌詞と翻訳に必要な情報を送ります。</li><li>DSPヘルパーは希望の文と現在の音の設定など、依頼に必要な情報を送ります。音声や曲情報は送りません。送信前に内容を確認できます。</li><li>クラウドAIは自分で保存したAPIキーを使い、提供元の料金が発生する場合があります。歌詞翻訳とDSPヘルパーは利用上限を共有します。リクエストだけで設定を自動適用することはありません。</li></ul><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.en.md">プライバシーポリシー (English)</a></section>
-<section id="help" aria-labelledby="help-title"><h2 id="help-title">困ったときは</h2><p>音が出ない場合は、まず入力・出力デバイスと出力方式を確認してください。解決しない場合はアプリからサポート用診断を出力し、内容を確認してサポートへメールで送ってください。アプリが代わりに送信することはありません。おかしいと感じた瞬間に⌥⌃⌘K（ヘルプ › 今おかしかったことを記録）を押すと、その時刻が診断記録に印として残り、見つけやすくなります。</p><div class="resource-links"><a href="install.html">インストールガイド（画像付き）</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/MANUAL.md">マニュアル (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/HOW-TO.md">やりたいこと別ガイド (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/TROUBLESHOOTING.md">問題の確認 (English)</a><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></div></section>
+<section id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">送信する前に、自分で選ぶ</h2><ul><li>このサイトにはトラッカー・分析スクリプト・外部フォントはありません。アプリは取り込んだ音をファイルに保存したり、AI提供元へ送ったりしません。</li><li>オンライン歌詞検索は同意後に曲情報をLRCLIBへ送ります。AI翻訳は、同意した提供元へ歌詞と翻訳に必要な情報を送ります。</li><li>DSPヘルパーは希望の文と現在の音の設定など、依頼に必要な情報を送ります。音声や曲情報は送りません。送信前に内容を確認できます。</li><li>クラウドAIは自分で保存したAPIキーを使い、提供元の料金が発生する場合があります。リクエストだけで設定を自動適用することはありません。</li><li>曲の情報カードは、「探してみる」を押したあと、再生中の曲のタイトル・アーティスト・長さをMusicBrainzとWikidataへ送って情報を探します。コレクションは初めて開くときに確認し、オンにした場合だけアルバム名とアーティスト名をMusicBrainzへ送ります。どちらも設定でオフにできます。</li><li>開発者に届くのは、「問題の報告・ご意見」から自分で送信を押した問題の報告とご意見だけです。送信前に含まれる内容を確認でき、サーバーでは開発者が受け取った時点ですぐ、遅くとも90日後に削除されます。</li></ul><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.en.md">プライバシーポリシー (English)</a></section>
+<section id="changes" aria-labelledby="changes-title"><h2 id="changes-title">0.8.0以降の変更点</h2>
+<p>0.8.0をお使いだった場合は、アプリ内のFidenne › アップデートを確認…で、0.8.3まで一度にアップデートできます。各バージョンの詳しい内容は<a href="https://github.com/fidenne/fidenne/releases">リリースページ</a>にあります。</p>
+<h3>0.8.3</h3>
+<ul><li><strong>コレクションタブ</strong> — ローカルファイルとApple Musicライブラリから、今日聴くアルバムを選び、しばらく聴いていないアルバム・1年前の今ごろに聴いたアルバム・最後まで聴いていないアルバム・最近知ったアーティストをもう一度取り出します。</li><li><strong>クレジット</strong> — アーティスト・作曲者ごとに、その人のアルバムと参加した録音をひとつのページで見られます。</li><li><strong>新しい再生履歴</strong> — 日から年までの期間を選んで、聴いた時間、よく聴いた曲・アーティスト・アルバム、どんな音で・どこで・いつ聴いたかを、ひとつの画面で見られます。</li><li><strong>曲の情報カード</strong> — アルバムモードの情報ページで、その曲のクレジットと発売情報を探せます。</li><li><strong>問題の報告・ご意見</strong> — メールアプリなしで、アプリからそのまま暗号化して送れます。</li><li>修正：初回起動の直後、大きなアルバム表示の時間が0:00で止まっていた問題、DACが開始できないときに長く止まっていた問題、Spotifyの曲でのアルバムモードの背景色。</li><li><strong>Chrome・Edgeの拡張機能をストアから</strong> — YouTube Musicの拡張機能「Fidenne for YouTube Music」が<a href="https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi">Chrome ウェブストア</a>と<a href="https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi">Edge アドオン</a>に公開されました。デベロッパーモードなしでインストールでき、アップデートはブラウザが自動で行います。</li></ul>
+<h3>0.8.2</h3>
+<ul><li><strong>マルチチャンネル入力</strong> — ミュージックなどの再生アプリの5.1・7.1・7.1.4の音をFidenne Inlet 16chで受け取り、マルチチャンネル入力プラグインで2chにするか、マルチチャンネル出力デバイスへそのまま送ります（ベータ）。</li><li><strong>フィルター・DSDパネル</strong> — Playback Chainで、フィルターの処理方式・種類・長さと、DSDの変換方式をひとつのパネルで選び、長さ・レイテンシー・CPUを数値で確認できます。「追従」は「ソースに追従」に名前が変わりました。</li><li><strong>設定のプレビュー</strong> — テーマ・再生カプセル・歌詞の表示などの外観の設定を、選ぶとその場で絵でプレビューできます。</li><li>3つのサービスのホームがより速く開き、メモリの使用も減りました。スリープ中のエンジンをブラウザの音が起こしたとき、ほかのアプリのDACを横取りしてしまう問題なども修正しました。</li></ul>
+<h3>0.8.1</h3>
+<ul><li><strong>アプリで音量を調整</strong> — 本体に音量調整がないDACでも、オンにするとアプリがDACの手前で音量を下げます（既定はオフ、オンの間はビットパーフェクトではありません）。</li><li><strong>いいね</strong> — Apple Music・Spotifyの曲も、同じ場所、同じ操作でいいねできます。</li><li>アルバムモードのアーティスト名を押すとApple Musicのアーティストページが開き、アプリ内の動画を止めると音楽も一緒に止まります。Playback Chainにコンボリューションのチップが加わりました。</li><li>Fidenneのリストで曲が変わるときに別の曲が一瞬流れる問題、Apple Musicライブラリへの追加が止まる問題なども修正しました。</li></ul></section>
+<section id="help" aria-labelledby="help-title"><h2 id="help-title">困ったときは、ここから</h2><p>音が出ない場合は、まず入力・出力デバイスと出力方式を確認してください。使ってみて良かった点、不便な点、うまく動かない点は、アプリのヘルプ › 「問題の報告・ご意見」から送ってください。音が途切れたり止まったりする問題は、このウインドウから送っていただけると原因を探しやすくなります。おかしいと感じた瞬間に⌃⌥⌘Kを押すと、その時刻を診断記録に印として残し、同じウインドウが開きます。</p><div class="resource-links"><a href="install.html">インストールと使い方のガイド</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/MANUAL.md">マニュアル (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/HOW-TO.md">やりたいこと別ガイド (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/TROUBLESHOOTING.md">問題の確認 (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/KNOWN_LIMITATIONS.md">既知の制限事項 (English)</a><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></div></section>
 </main>
-<footer><p>Fidenne · 0.8</p><p>このガイドは0.8の機能を説明しています。公開状況とインストールファイルはリリースページで確認してください。</p><p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p></footer>
+<footer><p>Fidenne · 0.8.3</p><p>このガイドは0.8.3の機能を説明しています。画面に出てくるアルバム・曲・人物の名前、ジャケット、歌詞は、すべてこの紹介のために作ったものです。公開状況とインストールファイルはリリースページで確認してください。</p><p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p></footer>
 </body>
 </html>

@@ -188,11 +188,13 @@ POSSIBILITY OF SUCH DAMAGE.
 
 헤드폰 공간화에서 사용자가 고른 SOFA(AES69) HRTF 파일을 읽을 때 libmysofa 1.3.5 의 읽기 부분을 씁니다. 파일을 읽어
 변환하는 일에만 쓰고, 소리를 처리하는 엔진에는 들어 있지 않습니다. 읽는 쪽 소스는 릴리스 그대로이고, 한 번에 풀어 두는
-메모리의 상한을 정하는 작은 수정 하나가 같은 BSD-3-Clause 조건으로 들어 있습니다. 압축을 푸는 zlib 은 macOS 의 것을 씁니다.
+메모리의 상한을 정하는 수정과, 손상된 파일을 읽을 때의 오류 처리와 메모리 해제를 바로잡는 작은 수정들이 같은 BSD-3-Clause
+조건으로 들어 있습니다. 압축을 푸는 zlib 은 macOS 의 것을 씁니다.
 
 The headphone spatialisation reads a person's own SOFA (AES69) HRTF file with the reader part of libmysofa 1.3.5. It is
-used only to read and convert that file and is not part of the audio engine. The reader sources are as released, with one
-small change that bounds the memory the decoder holds at once, offered under the same BSD-3-Clause terms. Decompression
+used only to read and convert that file and is not part of the audio engine. The reader sources are as released, with small
+changes that bound the memory the decoder holds at once and correct error handling and memory release when a damaged
+file is read, offered under the same BSD-3-Clause terms. Decompression
 uses the zlib that comes with macOS.
 
 - 출처 (Source): https://github.com/hoene/libmysofa
@@ -228,6 +230,49 @@ HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
 STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
 IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
+```
+
+### Monocypher — BSD-2-Clause
+
+라이브러리 엔진이 규칙 표를 열 때 Monocypher 4.0.3 의 암호 구현(XChaCha20-Poly1305 · BLAKE2b)을 씁니다. 두 소스 파일은
+릴리스(git 태그) 그대로이고 고치지 않았습니다. Monocypher 는 BSD-2-Clause 와 CC0-1.0 의 이중 라이선스이며, Fidenne 는
+**BSD-2-Clause** 로 씁니다.
+
+The library engine opens its rule tables with the cryptographic code of Monocypher 4.0.3 (XChaCha20-Poly1305 and BLAKE2b).
+The two source files are as released (the git tree at the tag) and unchanged. Monocypher is dual-licensed, BSD-2-Clause or
+CC0-1.0; Fidenne uses it under **BSD-2-Clause**.
+
+- 출처 (Source): https://github.com/LoupVaillant/Monocypher
+
+```
+Copyright (c) 2017-2023, Loup Vaillant
+Copyright (c) 2017-2019, Michael Savage
+Copyright (c) 2017-2023, Fabio Scotoni
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the
+   distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 ### SADIE II Database — Apache License 2.0
@@ -268,6 +313,49 @@ The service list's YouTube Music row shows the YouTube Icon exactly as Google pu
 Services Branding Guidelines, not the Fidenne terms, and implies no endorsement by Google or YouTube.
 
 - 출처 (Source): https://brand.youtube/youtube-icon
+
+### Unicode Character Database 15.0.0 — Unicode, Inc. License Agreement (Unicode-DFS-2016)
+
+제목 · 앨범 · 가수 이름을 같은 방식으로 비교하는 키로 바꾸는 키잉 모듈은 Unicode Character Database 15.0.0 의 다섯 데이터
+파일(`UnicodeData` · `CaseFolding` · `CompositionExclusions` · `DerivedCoreProperties` · `Scripts`)에서 만든 표를 코드에 담고
+있습니다(문자 종류 · 정규화의 분해와 결합 · 대소문자 접기 · 문자계). 표는 빌드 때 생성해 소스에 두며, 원본 데이터 파일
+자체는 앱에 싣지 않습니다. 아래는 그 데이터 파일의 라이선스 고지입니다.
+
+The keying module, which turns titles, album names and artist names into comparable keys, carries tables made from five data
+files of the Unicode Character Database 15.0.0 (`UnicodeData`, `CaseFolding`, `CompositionExclusions`,
+`DerivedCoreProperties`, `Scripts`): character categories, normalization decompositions and compositions, case folding and
+scripts. The tables are generated at build time and kept in the source; the data files themselves are not shipped in the app.
+The notice of those data files follows.
+
+- 저작권 (Copyright): © 2022 Unicode®, Inc. (각 파일 머리의 표시 · as in each file's own header)
+- 출처 (Source): https://www.unicode.org/Public/15.0.0/ucd/ — 이용 약관 (terms of use): https://www.unicode.org/terms_of_use.html
+- 라이선스 (Licence): UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE (SPDX `Unicode-DFS-2016`), 2022 년 9 월 공개
+  당시의 약관입니다. The terms in force when 15.0.0 was released in September 2022.
+
+```
+UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
+
+Unicode Data Files include all data files under the directories http://www.unicode.org/Public/, http://www.unicode.org/reports/, http://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and http://www.unicode.org/utility/trac/browser/.
+
+Unicode Data Files do not include PDF online code charts under the directory http://www.unicode.org/Public/.
+
+Software includes any source code published in the Unicode Standard or under the directories http://www.unicode.org/Public/, http://www.unicode.org/reports/, http://www.unicode.org/cldr/data/, http://source.icu-project.org/repos/icu/, and http://www.unicode.org/utility/trac/browser/.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING UNICODE INC.'S DATA FILES ("DATA FILES"), AND/OR SOFTWARE ("SOFTWARE"), YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2022 Unicode, Inc. All rights reserved. Distributed under the Terms of Use in http://www.unicode.org/copyright.html.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Unicode data files and any associated documentation (the "Data Files") or Unicode software and any associated documentation (the "Software") to deal in the Data Files or Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, and/or sell copies of the Data Files or Software, and to permit persons to whom the Data Files or Software are furnished to do so, provided that either
+
+     (a) this copyright and permission notice appear with all copies of the Data Files or Software, or
+     (b) this copyright and permission notice appear in associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF THIRD PARTY RIGHTS. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES, OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall not be used in advertising or otherwise to promote the sale, use or other dealings in these Data Files or Software without prior written authorization of the copyright holder.
+```
 
 ## 2. macOS 가 제공하는 것 — 앱에 싣지 않음 (Provided by macOS, not shipped)
 

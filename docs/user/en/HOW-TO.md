@@ -145,12 +145,14 @@ Auto Bypass · Loop comparison is **hidden in this beta** too. To compare on and
 **How to tell it worked**: Even with everything off, receiving sound · DSP · DSD conversion · DAC output · local playback work. More: Manual [§8](MANUAL.md#8-settings-window).
 
 ## 20. Send a support file when something goes wrong
-1. **Help → Create diagnostics for a problem report… (도움말 → 문제 제보용 진단 만들기…)**. If you agreed to the optional diagnostic record at first launch, it is already recording: make the bundle right after the problem, before quitting the app. If it is off, press **Start diagnostic recording (진단 기록 시작)** and make the bundle the next time the problem happens.
-2. **Create bundle and view contents (번들 만들고 내용 보기)** and check the contents (they include times, services, rates and random per-track labels; song names are masked).
-3. Press **Send by Email (메일로 보내기)**; when the mail app opens, attach the .zip file from your Downloads folder (do not paste the contents: they get cut off). If you use another mail service (Gmail and so on), **Copy Email Form (메일 양식 복사)** copies the address, subject and form to paste. Send the diagnostic bundle by mail only — do not put it on a GitHub issue.
-4. At the moment something goes wrong, press **⌥⌃⌘K** (**Help → Mark That Something Was Off (방금 이상했음 표시)**); that time is marked in the diagnostic record so it is easy to find in the bundle.
+When something goes wrong, or you have something to say, you can send it to the developer from one window. You do not need a mail app or an attachment.
+1. **Help → Report a Problem or Send Feedback…**. If you press **⌃⌥⌘K** at the moment something goes wrong, the same window opens on **Something went wrong**, with the time you pressed on the first line of the text box.
+2. Choose **Something went wrong** and write what happened (it may stay empty). If you want a reply, add your email address. You can check the **Sent along automatically** details the app filled in, and the diagnostic bundle under **Show what will be sent** (it contains no song names).
+3. Press **Send**. Nothing goes until you do, and it is encrypted so only the developer can open it. If you only have something to say, choose **Feedback or a wish**, write it and press **Send** — then only your text and the details the app filled in go, with no diagnostic bundle.
+4. If you are offline, it is sent when you are connected again (for up to 7 days). You can stop it meanwhile with **Don’t Send**.
+5. To send by mail instead, open **Other ways, such as email** in the same window and press **Create Bundle and View Contents**; when **Send by Email** opens the mail app, attach the .zip file from your Downloads folder (do not paste the contents: they get cut off). If you use another mail service (Gmail and so on), **Copy Email Form** copies the address, subject and form to paste. Do not put the diagnostic bundle on a GitHub issue.
 
-**How to tell it worked**: **Show .zip file (.zip 파일 보기)** shows the .zip file in Downloads; opened, its folder has `support.json` · `manifest.json` · `tracks.json` · `README.txt`. More: Manual [§10](MANUAL.md#10-sending-a-support-file).
+**How to tell it worked**: the window says **Sent** and shows a report number. If you sent by mail, **Show .zip file** shows the .zip file in Downloads; opened, its folder has `support.json` · `manifest.json` · `tracks.json` · `README.txt`. More: Manual [§10](MANUAL.md#10-sending-a-support-file).
 
 ## 21. Adjust sliders and playback position with two fingers
 1. Put the pointer over a control (playback position · EQ gain · Ostrum knob · PCM headroom slider, and so on).
@@ -184,6 +186,7 @@ Auto Bypass · Loop comparison is **hidden in this beta** too. To compare on and
 2. Follow the guide window — **Copy Address (주소 복사)** → paste it in the address bar and press Return → turn on **Developer mode (개발자 모드)** → **Load unpacked (압축해제된 확장 프로그램을 로드합니다)** → **Copy Path (경로 복사)** → in the file window ⌘⇧G · ⌘V · Return · **Open (열기)**.
 3. Reload the YouTube Music tab that was already open with ⌘R and play a track.
 4. A browser that puts unused tabs to sleep leaves YouTube Music unable to answer — add `music.youtube.com` as an exception: Chrome under Settings → Performance → Memory Saver → **Always keep these sites active**, Edge under Settings → System and performance → Resource saving → **Never put these sites to sleep**.
+5. Install **Fidenne for YouTube Music** from the [Chrome Web Store](https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi) or [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi) and step 2 is not needed (still turn on the switch in step 1).
 
 **How to tell it worked**: The line under the guide window says `1 browser connected (브라우저 1개 연결됨)` and the bar shows that track and "YouTube Music (browser) (YouTube Music (브라우저))". After updating the app, press ↻ once on the **Fidenne for YouTube Music** card in `chrome://extensions` (Edge `edge://extensions`) and reload the tab with ⌘R. More: Manual [§8.1](MANUAL.md#81-using-youtube-music-chrome-extension).
 
@@ -218,10 +221,10 @@ Auto Bypass · Loop comparison is **hidden in this beta** too. To compare on and
 
 ## 30. Get the beta and report a problem
 1. Get the signed and notarized `.dmg` from the releases page (`https://github.com/fidenne/fidenne/releases`) (Apple silicon Mac, macOS 15 or later).
-2. Make a support file as in section 20 and send it to **fidenne.support@gmail.com** (**Send by Email (메일로 보내기)** or **Copy Email Form (메일 양식 복사)** fills in the address, subject and form).
-3. Write the DAC and output mode · what you were doing and what you heard or saw. The app version and macOS version are already in the form and the bundle. Send security problems by mail instead of a public issue.
+2. Send it from the app as in section 20, with **Help → Report a Problem or Send Feedback…**. To send by mail instead, write to **fidenne.support@gmail.com** (**Send by Email** or **Copy Email Form** in the same window fills in the address, subject and form).
+3. Write the DAC and output mode · what you were doing and what you heard or saw. The app version and macOS version are already in the window and the form. Send security problems by mail instead of a public issue.
 
-**How to tell it worked**: The mail has the above and the support file. The app sends nothing on its own. More: Manual [Beta notice and where to report](MANUAL.md#beta-notice-and-where-to-report).
+**How to tell it worked**: the window says **Sent** and shows a report number (if you used mail, the mail has the above and the support file). The app sends only when you press **Send**. More: Manual [Beta notice and where to report](MANUAL.md#beta-notice-and-where-to-report).
 
 ## 31. Use YouTube Music in Safari
 1. Turn on **YouTube Music (experimental)** in `Settings › General`. Safari is independent of the Chrome · Edge connection switch.
@@ -267,7 +270,7 @@ Auto Bypass · Loop comparison is **hidden in this beta** too. To compare on and
 ## 36. When Fidenne stops while opening
 1. If two starts in a row do not finish, a **Startup recovery (시작 복구)** window appears on the third start. No setting is erased.
 2. **Start Safely (안전하게 시작)** enters for this one run with the engine · capture · browser extension · auto-play connections off.
-3. To report the problem, build the material with **Create Diagnostics… (진단 만들기…)** and send it (section 20).
+3. To report the problem, send it with **Help → Report a Problem or Send Feedback…** (section 20).
 4. Quit and open the app again to return to normal. If nothing looks wrong you can also press **Start Anyway (그대로 시작)**.
 
 **How to tell it worked**: The window shows `Starting safely` and you can open Settings. More: Manual [When startup fails twice in a row](MANUAL.md#1-first-launch--the-five-step-first-run-setup).

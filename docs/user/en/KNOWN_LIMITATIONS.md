@@ -66,7 +66,7 @@ Limits that come from how macOS and the music apps work, which Fidenne cannot ch
 ## What is hard for an app made by one person
 
 - **Few DACs have been tested** — only the few the developer owns. Please report anything odd on other DACs.
-- **Answers and fixes can take time.** Reports come by mail and GitHub issues; a reply may not be immediate.
+- **Answers and fixes can take time.** Reports come through the app's Help › Report a Problem or Send Feedback…, by mail and by GitHub issues; a reply may not be immediate.
 - **The interface comes in Korean, English and Japanese.** The English and Japanese sentences are AI-translated drafts that no native speaker has reviewed.
 - **No Windows or Intel Mac versions.**
 - **Versions older than macOS 15 are not supported.** The Liquid Glass screen effects and translating lyrics with Apple Intelligence need macOS 26 or later. On macOS 15 Fidenne uses the earlier surface material (the playback capsule is always opaque) and the other translation routes instead.
@@ -125,7 +125,7 @@ Deliberately not done.
 - We **do not browse a site on our own.** Only the screens you opened yourself are read.
 - We **do not replace or circumvent** a music service subscription. We do not break DRM. Tracks play through each service's app and your own account.
 - **No account or analytics is required.** There are no ads.
-- Answers from the Apple catalogue are **not stored.** They are used on the spot.
+- Answers from the Apple catalogue about other spellings of a song name and matching the same song are **not stored.** They are used on the spot. Only the album information that fills the album information screen (release date · genre · label and so on) is kept for 7 days in this Mac's cache folder.
 - Information Spotify provides is not used for cross-service track linking, listening statistics or sending to other services.
 - No dynamic EQ.
 

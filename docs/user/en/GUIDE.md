@@ -155,7 +155,9 @@ Because YouTube Music has no Mac app, you listen in **Safari · Chrome · Edge**
 2. Turn on **Settings › Privacy › Connect to browser extension (Safari · Chrome · Edge) (브라우저 확장과 연결 (Safari · Chrome · Edge))**.
 3. Click **Installation Guide… (설치 안내…)** in the same section to open the extension setup window. Leave this window open as you follow the steps below.
 
-**Install the extension in Chrome**
+**Install from the store (easiest)** — install **Fidenne for YouTube Music** from the [Chrome Web Store](https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi) or [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi), then reload the YouTube Music tab that was already open (⌘R). The Developer mode steps below are then not needed. A store copy is updated by the browser on its own.
+
+**Install the extension in Chrome (Developer mode)**
 
 1. Enter `chrome://extensions` in Chrome’s address bar and press Return (or use **Copy Address (주소 복사)** in the setup window). Turn on the **Developer mode** switch to reveal three buttons.
 2. Click **Load unpacked**. A folder picker opens.
@@ -183,7 +185,7 @@ Because YouTube Music has no Mac app, you listen in **Safari · Chrome · Edge**
 
 **Import playlists** — Opening a playlist page in YouTube Music while the extension is connected automatically captures it. Alternatively, import a Google Takeout (Download your data) file. Captured playlists are collected under **Streaming › YouTube Music › My Playlists**.
 
-In Chrome and Edge, the connection is active when the bottom line of the setup window changes to **1 browser connected**. Since it is not in the web store yet, it can only be installed in Developer mode. In Safari, it is connected when playing a track on `music.youtube.com` shows that track in the bottom bar. After updating the app, click refresh (↻, or **Reload** in Edge) once on the Fidenne extension on your browser’s extensions page.
+In Chrome and Edge, the connection is active when the bottom line of the setup window changes to **1 browser connected**. In Safari, it is connected when playing a track on `music.youtube.com` shows that track in the bottom bar. If you installed it in Developer mode, after updating the app click refresh (↻, or **Reload** in Edge) once on the Fidenne extension on your browser’s extensions page.
 If the YouTube Music page layout changes, this may stop working. That is what "experimental feature" means.
 
 More: [User Manual — Using YouTube Music](MANUAL.md#81-using-youtube-music-chrome-extension) · [How-To Guide — Controlling YouTube Music](HOW-TO.md#25-see-and-control-youtube-music-chrome-from-fidenne) · [User Manual — Importing Playlists](MANUAL.md#41-importing-youtube-music-playlists)
@@ -311,10 +313,9 @@ More: [User Manual — DSP Page](MANUAL.md#6-dsp-page) · [How-To Guide — EQ](
 
 If there is no sound, look up your symptom in the [Troubleshooting Guide](TROUBLESHOOTING.md). Check three things first: whether the dot on the Playback Chain pill at the far right of the header is green (engine on), whether the volume on your DAC and amplifier is turned up, and whether the volume prompt dialog is open.
 
-If that still does not help, open **Help › Create Diagnostics for a Problem Report…** from the menu. If you agreed to «Diagnostic records for problem reports» on first launch, recording is already running, so create the bundle right after the issue occurs and before quitting the app. If you left it off, click **Start Diagnostic Recording (진단 기록 시작)** and create the bundle next time the issue happens. The app shows you the contents before sending.
-**Send by Email (메일로 보내기)** opens your Mail app with the address, subject, and template filled in. If you use another email client (such as Gmail), click **Copy Email Form (메일 양식 복사)** to copy and paste the same text, and attach the bundle yourself. The app never sends anything on its own.
+If that still does not help, open **Help › Report a Problem or Send Feedback…** from the menu. When something goes wrong, or you have something to say, you can send it to the developer from one window. You do not need a mail app or an attachment. Choose **Something went wrong** or **Feedback or a wish**, write it and press **Send**; it is encrypted so only the developer can open it, and nothing goes until you press **Send**. A problem goes with a diagnostic bundle that has no song names, which you can read first under **Show what will be sent**; feedback goes with only your text and the details the app fills in. To send by mail instead, use **Other ways, such as email** in the same window.
 
-Send inquiries to **fidenne.support@gmail.com**. Include your DAC, output method, and when and what you were doing when you heard the issue. Your app version and macOS version are automatically included in the form and bundle.
-The bundle contains timestamps, service, sample rate, and random per-track labels; song title, artist, and album are redacted. Send diagnostic bundles **only by email**, never on GitHub issues.
+Send inquiries to **fidenne.support@gmail.com**. Include your DAC, output method, and when and what you were doing when you heard the issue. Your app version and macOS version are automatically included in the window and the mail form.
+The bundle contains timestamps, service, sample rate, and random per-track labels; song title, artist, and album are redacted. Never post diagnostic bundles on GitHub issues.
 
 More: [Troubleshooting Guide](TROUBLESHOOTING.md#9-if-that-still-does-not-work--what-to-collect-and-send) · [How-To Guide — Getting the Beta and Reporting Issues](HOW-TO.md#30-get-the-beta-and-report-a-problem)

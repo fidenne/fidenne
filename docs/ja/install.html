@@ -141,26 +141,10 @@
 <h3 id="i12-title">YouTube Music</h3>
 <p class="lead">実験的機能のため、最初はオフになっています。YouTube MusicにはMac用アプリがないので、Safari・Chrome・Edgeで聴き、Fidenneはブラウザの機能拡張（ブラウザに追加する小さなプログラム）で曲情報を受け取り、再生を操作します。音は通常どおりFidenne Inletが受け取り、複数のブラウザに接続した場合は、自分で再生を始めたブラウザに従います。Safariの機能拡張はアプリの中に入っているので、インストールするファイルはありません。</p>
 <figure class="shot"><img src="../img/settings-ytm.png" width="1264" height="230" alt="設定 › 一般の最上部にあるYouTube Music（実験的機能）スイッチ" loading="lazy" decoding="async"></figure>
-<ol class="steps"><li><b>設定 › 一般</b>の最上部にあるスイッチでYouTube Musicをオンにします。</li><li>ChromeまたはEdgeを使うには、<b>設定 › プライバシー › ブラウザの機能拡張と接続（Safari・Chrome・Edge）</b>をオンにします。Safariだけを使う場合、このスイッチは不要で、下の<b>Safariでオンにする</b>へ進みます。</li><li>ChromeまたはEdgeでは、同じ場所の<b>インストール案内…</b>をクリックすると、機能拡張のインストールウインドウが表示されます。このウインドウは開いたまま、次の手順に進みます。</li></ol>
+<ol class="steps"><li><b>設定 › 一般</b>の最上部にあるスイッチでYouTube Musicをオンにします。</li><li>ChromeまたはEdgeを使うには、<b>設定 › プライバシー › ブラウザの機能拡張と接続（Safari・Chrome・Edge）</b>をオンにします。Safariだけを使う場合、このスイッチは不要で、下の<b>Safariでオンにする</b>へ進みます。</li></ol>
 <figure class="shot narrow"><img src="../img/privacy-ytm.png" width="620" height="240" alt="設定 › プライバシーのYouTube Music欄 — ChromeとEdgeの機能拡張と接続するスイッチ、インストール案内・機能拡張フォルダーを開くボタン" loading="lazy" decoding="async"></figure>
-<figure class="shot medium"><img src="../img/ytm-extension.png" width="460" height="425" alt="機能拡張のインストールウインドウ — ChromeとEdgeの選択、アドレスをコピー、デベロッパーモード、パスをコピー、YouTube Musicのタブを再読み込み" loading="lazy" decoding="async"></figure>
-<h4>Chromeに機能拡張をインストール</h4>
-<ol class="steps">
-<li>Chromeのアドレスバーに<code>chrome://extensions</code>を入力してReturnを押します（インストールウインドウの<b>アドレスをコピー</b>）。<b>デベロッパーモード</b>のスイッチをオンにすると、ボタンが3つ表示されます。<figure class="shot wide-small"><img src="../img/ytm-chrome-1-devmode.jpg" width="1600" height="220" alt="Chromeの拡張機能画面 — アドレスchrome://extensions、デベロッパーモードがオン、パッケージ化されていない拡張機能を読み込む・拡張機能をパッケージ化・更新ボタン" loading="lazy" decoding="async"></figure></li>
-<li><b>パッケージ化されていない拡張機能を読み込む</b>をクリックします。フォルダを選ぶウインドウが開きます。<figure class="shot wide-small"><img src="../img/ytm-chrome-2-load.jpg" width="1600" height="774" alt="パッケージ化されていない拡張機能を読み込むをクリックすると開く、拡張機能のディレクトリ選択ウインドウ" loading="lazy" decoding="async"></figure></li>
-<li>そのウインドウで⌘⇧Gを押し、インストールウインドウの<b>パスをコピー</b>でコピーしたパスを貼り付けてReturnを押します。<figure class="shot wide-small"><img src="../img/ytm-chrome-3-path.jpg" width="1600" height="820" alt="⌘⇧Gで開いたフォルダへ移動の欄 — …Application Support/Fidenne/BrowserExtension/Chromeのパスを貼り付けた状態（ユーザーフォルダ名は隠してあります）" loading="lazy" decoding="async"></figure></li>
-<li>フォルダ名が<b>Chrome</b>に変わったのを確認して、<b>選択</b>をクリックします。<figure class="shot wide-small"><img src="../img/ytm-chrome-4-select.jpg" width="1600" height="818" alt="Chromeフォルダを開いた選択ウインドウ — background.js、manifest.jsonなどのファイルと選択ボタン" loading="lazy" decoding="async"></figure></li>
-<li>拡張機能の一覧に<b>Fidenne for YouTube Music</b>が表示されれば、インストールは完了です。バージョン番号は異なる場合があります。<figure class="shot medium"><img src="../img/ytm-chrome-5-done.jpg" width="810" height="427" alt="インストールされたFidenne for YouTube Music拡張機能のカード — 詳細、削除、再読み込み、オンのスイッチ" loading="lazy" decoding="async"></figure></li>
-<li>開いているYouTube Musicのタブを再読み込みします（⌘R）。</li>
-</ol>
-<h4>Edgeに機能拡張をインストール</h4>
-<p class="note">手順はChromeと同じで、名前だけが違います。</p>
-<ol class="steps">
-<li>Edgeのアドレスバーに<code>edge://extensions</code>を入力してReturnを押します。<figure class="shot wide-small"><img src="../img/ytm-edge-1-buttons.jpg" width="1600" height="280" alt="Edgeの拡張機能画面 — アドレスedge://extensions、開発者向けオプションの展開されたファイルの読み込み・拡張機能のパック・更新ボタン" loading="lazy" decoding="async"></figure></li>
-<li>サイドバーの最下部にある<b>開発者モード</b>のスイッチをオンにします。<figure class="shot narrow"><img src="../img/ytm-edge-2-devmode.jpg" width="610" height="106" alt="Edgeの開発者モードのスイッチをオンにした状態" loading="lazy" decoding="async"></figure></li>
-<li><b>展開されたファイルの読み込み</b>をクリックし、開いたウインドウで⌘⇧Gを押して<b>パスをコピー</b>したパスを貼り付けてReturn、続けて<b>選択</b>をクリックします。<figure class="shot wide-small"><img src="../img/ytm-edge-3-path.jpg" width="1600" height="814" alt="Edgeの拡張機能ディレクトリ選択ウインドウで、⌘⇧Gでパスを貼り付けた状態（ユーザーフォルダ名は隠してあります）" loading="lazy" decoding="async"></figure></li>
-<li>その他のソースの下に<b>Fidenne for YouTube Music</b>が表示されれば完了です。開いているYouTube Musicのタブを再読み込みします（⌘R）。<figure class="shot wide-small"><img src="../img/ytm-edge-4-done.jpg" width="1600" height="342" alt="Edgeにインストールされた Fidenne for YouTube Music拡張機能 — 詳細、削除、再読み込み、オンのスイッチ" loading="lazy" decoding="async"></figure></li>
-</ol>
+<h4>Chrome・Edgeに機能拡張をインストール</h4>
+<p><a href="https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi">Chrome ウェブストア</a>または<a href="https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi">Edge アドオン</a>から<b>Fidenne for YouTube Music</b>をインストールします。上の2のスイッチをオンにしたまま、開いていたYouTube Musicのタブを再読み込みすると（⌘R）アプリと接続されます。機能拡張のアップデートはブラウザが自動で行います。</p>
 <h4>Safariでオンにする</h4>
 <p>上の手順1でYouTube Musicをオンにしたあとに行います。Safari 18.4以降が必要です。</p>
 <ol class="steps">
@@ -173,7 +157,7 @@
 <p>ブラウザが使っていないタブをスリープさせると、YouTube Musicが応答できなくなります。<code>music.youtube.com</code>を例外に追加します。Chromeは設定 › パフォーマンス › メモリセーバー › <b>常にアクティブにするサイト</b>、Edgeは設定 › システムとパフォーマンス › リソースの節約 › <b>これらのサイトをスリープ状態にしない</b>にあります。Safariには、サイトごとに指定するスリープの例外はありません。音が出ているタブはスリープしませんが、長く止めておいたタブや機能拡張がスリープしてバーが止まったときは、そのタブを一度再読み込みします（⌘R）。</p>
 <h4>プレイリストを取り込む</h4>
 <p>機能拡張が接続された状態でYouTube Musicのプレイリスト画面を開くと、自動的に取り込まれます。または、Googleテイクアウト（自分のデータをダウンロード）のファイルを取り込みます。取り込まれたリストは<b>ストリーミング › YouTube Music › マイプレイリスト</b>に集まります。</p>
-<p class="note">ChromeとEdgeは、インストールウインドウの最下行が「ブラウザ1つが接続済み」に変わると接続されています。まだウェブストアにはないため、デベロッパーモードでのみインストールでき、機能拡張は1つのブラウザにだけインストールします。Safariは、music.youtube.comで曲を再生したとき、下部のバーにその曲が表示されれば接続されています。アプリをアップデートしたあとは、拡張機能のページでFidenneの機能拡張の再読み込み（↻、Edgeは<b>再読み込み</b>）を一度クリックします。YouTube Musicの画面が変わると、動作が止まることがあります。実験的機能というのは、そういう意味です。</p>
+<p class="note">Safari・Chrome・Edgeのいずれも、music.youtube.comで曲を再生したとき、下部のバーにその曲が表示されれば接続されています。機能拡張は1つのブラウザにだけインストールします。YouTube Musicの画面が変わると、動作が止まることがあります。実験的機能というのは、そういう意味です。</p>
 </section>
 
 <div class="part" id="usage"><p class="eyebrow">第2部</p><h2>使い方</h2><p>デバイスを選ぶ → サービスを接続する → 再生する、の順に案内します。画面は日本語表示のものです。⌘1・⌘4・⌘5のように、⌘はキーボードのCommandキーで、サイドバーのページをすぐに開くキーです。</p></div>
