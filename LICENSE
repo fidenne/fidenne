@@ -46,6 +46,21 @@ Fidenne 으로 Spotify 를 쓰는 사용자에게는 이 조항도 적용됩니�
 다. Spotify 플랫폼과 콘텐츠를 역설계 · 복제 · 수정하거나 2차 저작물을 만들지 않습니다.
 라. Spotify 는 Fidenne 과 관계가 없고, Fidenne 을 보증하지 않습니다.
 
+10. 문제 알리기 · 의견 보내기
+앱의 「문제 알리기 · 의견 보내기」에서 사용자가 「보내기」를 눌러 보낸 내용(적은 글과 답장 주소, 그리고 문제를
+알릴 때 함께 가는 곡 이름 없는 진단 기록)은 문제를 고치고 앱을 낫게 하는 데만 쓰입니다. 의견에는 진단 기록이
+붙지 않습니다. 무엇이 담기고 얼마 동안 보관되는지는 개인정보 처리방침에 적혀 있습니다. 이 보내기 기능은
+예고 없이 바뀌거나 멈출 수 있습니다.
+
+11. 공개 자료
+곡 정보 카드와 컬렉션에 보이는 크레딧 · 발매 정보 · 아티스트 소개 · 표지는 MusicBrainz · Wikidata · Wikipedia ·
+Cover Art Archive 같은 공개 자료에서 가져오며, 그 자료에는 각 출처의 이용 조건이 적용됩니다. 그 내용이
+정확하다고 보증하지 않습니다.
+
+12. 본인 키로 쓰는 AI
+가사 번역이나 DSP 도우미처럼 사용자가 직접 넣은 키로 외부 AI 서비스를 쓰면, 그 이용에는 해당 서비스의 약관과
+요금이 적용되고 요금은 사용자가 냅니다. 키는 이 Mac 의 로그인 키체인에만 저장되며 iCloud 로 동기화하지 않습니다.
+
 아래 영어 번역과 일본어 번역은 읽는 편의를 위한 것입니다. 번역과 뜻이 다르면 위의 한국어 본문을 따릅니다.
 
 ----------------------------------------------------------------------------------------------
@@ -104,6 +119,22 @@ These terms also apply to you if you use Spotify with Fidenne.
 (c) You will not reverse engineer, copy or modify the Spotify platform or Spotify content, or create derivative works from them.
 (d) Spotify is not affiliated with Fidenne and does not endorse it.
 
+10. Reporting problems and sending feedback
+What you send through "Report a Problem · Send Feedback" in the app after pressing "Send" (the text you write and a
+reply address, plus, when you report a problem, a diagnostic record that contains no song names) is used only to fix
+problems and improve the app. Feedback carries no diagnostic record. What it contains and how long it is kept is
+described in the privacy policy. This sending feature may change or stop without notice.
+
+11. Public data sources
+The credits, release information, artist introductions and cover art shown on the track information card and in the
+Collection come from public data sources such as MusicBrainz, Wikidata, Wikipedia and the Cover Art Archive, and each
+source's own terms of use apply to that data. The accuracy of that content is not guaranteed.
+
+12. AI with your own key
+If you use an external AI service with a key you enter yourself, as in lyric translation or the DSP assistant, that
+use is governed by the service's own terms and pricing, and you pay any charges. The key is stored only in this Mac's
+login keychain and is not synced to iCloud.
+
 This English translation is provided for convenience. Where the two texts differ in
 meaning, the Korean text above prevails.
 
@@ -158,5 +189,21 @@ Fidenne で Spotify を使用するユーザーには、この条項も適用さ
 (c) Spotify のプラットフォームおよびコンテンツをリバースエンジニアリング、複製、改変したり、
     それらから二次的著作物を作成したりしません。
 (d) Spotify は Fidenne と関係がなく、Fidenne を推奨するものではありません。
+
+10. 問題の報告・ご意見の送信
+アプリの「問題の報告・ご意見を送る」で、ユーザーが「送信」を押して送った内容(書いた文章と返信先、そして問題を
+知らせるときに一緒に送られる曲名を含まない診断記録)は、問題の修正とアプリの改善のためにのみ使用されます。ご意見には
+診断記録は付きません。何が含まれ、どのくらいの期間保管されるかは、プライバシーポリシーに記載されています。この送信
+機能は予告なく変更または停止されることがあります。
+
+11. 公開データ
+曲情報カードとコレクションに表示されるクレジット、リリース情報、アーティスト紹介、ジャケット画像は、MusicBrainz、
+Wikidata、Wikipedia、Cover Art Archive などの公開データから取得したものであり、そのデータにはそれぞれの提供元の
+利用条件が適用されます。その内容の正確性は保証しません。
+
+12. ご自身のキーで使う AI
+歌詞の翻訳や DSP アシスタントのように、ユーザーが自分で入力したキーで外部の AI サービスを使う場合、その利用には
+該当サービスの規約と料金が適用され、料金はユーザーが負担します。キーはこの Mac のログインキーチェーンにのみ保存され、
+iCloud とは同期されません。
 
 この日本語訳は読みやすさのためのものです。韓国語の本文と意味が異なる場合は、上の韓国語の本文に従います。

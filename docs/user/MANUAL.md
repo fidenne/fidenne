@@ -602,7 +602,7 @@ YouTube Music 은 Safari · Chrome · Edge에서 듣습니다. 소리는 Fidenne
 
 **처음 한 번 — 확장 설치**
 
-스토어에서 설치하면 가장 쉽습니다 — [Chrome 웹 스토어](https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi) 또는 [Edge 부가 기능](https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi) 에서 **Fidenne for YouTube Music** 을 설치하고, 아래 1–2 · 7–8 단계만 합니다. 스토어에서 설치한 확장은 브라우저가 알아서 업데이트합니다. 스토어를 쓰지 않으면 1–8 단계를 모두 따라 개발자 모드로 설치합니다.
+스토어에서 설치하면 가장 쉽습니다 — [Chrome 웹 스토어](https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi) 또는 [Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi) 에서 **Fidenne for YouTube Music** 을 설치하고, 아래 1–2 · 7–8 단계만 합니다. 스토어에서 설치한 확장은 브라우저가 알아서 업데이트합니다. 스토어를 쓰지 않으면 1–8 단계를 모두 따라 개발자 모드로 설치합니다.
 
 1. 설정 › **일반** 의 **YouTube Music (실험 기능)** 을 켭니다.
 2. 설정 › **개인정보** › **YouTube Music** 에서 **브라우저 확장과 연결 (Safari · Chrome · Edge)** 을 켭니다.

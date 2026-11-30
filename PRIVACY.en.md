@@ -9,7 +9,7 @@ Technical details such as file names and addresses are collected at the very end
 
 **What reaches the developer is only the problem reports, diagnostics and feedback (the text you wrote and your reply address) you send yourself.** Everything else (listening history · settings · lyrics · translations · accounts) stays on this Mac or goes directly, and only, to the services you turned on (Apple Music · Spotify · YouTube Music · lyrics providers · song and album information providers (MusicBrainz · Wikidata) · the AI provider you chose — some of them overseas companies). To ask something, use the app's **Help › Report a Problem or Send Feedback…** or a [GitHub issue](https://github.com/fidenne/fidenne/issues).
 
-Reference version: <!-- gen:version -->0.8.3<!-- /gen --> · last updated 2026-11-30
+Reference version: <!-- gen:version -->0.8.4<!-- /gen --> · last updated 2026-11-30
 
 **Correction notice (2026-11-16)** — the following statements in earlier versions of this document were wrong. What is written now matches the app.
 

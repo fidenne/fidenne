@@ -185,7 +185,7 @@
 2. 안내 창의 순서대로 합니다 — **주소 복사** → 주소창에 붙여 넣고 Return → **개발자 모드** 켬 → **압축해제된 확장 프로그램을 로드합니다**(Edge 는 **Load unpacked**) → **경로 복사** → 파일 창에서 ⌘⇧G · ⌘V · Return · **열기**.
 3. 열려 있던 YouTube Music 탭을 ⌘R 로 새로 고치고 곡을 틉니다.
 4. 쓰지 않는 탭을 재우는 브라우저에는 `music.youtube.com` 을 예외로 둡니다 — Chrome: 설정 → 성능 → 메모리 절약 → **항상 활성 상태를 유지할 사이트**, Edge: 설정 → 시스템 및 성능 → 리소스 절약 → **이 사이트를 절전 모드로 전환하지 않음**.
-5. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi) 나 [Edge 부가 기능](https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi) 에서 **Fidenne for YouTube Music** 을 설치하면 위 2번이 필요 없습니다(1번의 스위치는 켭니다).
+5. [Chrome 웹 스토어](https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi) 나 [Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi) 에서 **Fidenne for YouTube Music** 을 설치하면 위 2번이 필요 없습니다(1번의 스위치는 켭니다).
 
 **잘 됐는지**: 안내 창 아래 줄이 `브라우저 1개 연결됨` 이고 막대에 그 곡과 "YouTube Music (브라우저)" 가 보입니다. 개발자 모드로 설치했다면 앱을 업데이트한 뒤 `chrome://extensions`(Edge `edge://extensions`)의 **Fidenne for YouTube Music** 카드에서 ↻ 를 한 번 누르고 탭을 ⌘R 합니다. 자세히: 설명서 [§8.1](MANUAL.md#81-youtube-music-쓰기-chrome-확장).
 

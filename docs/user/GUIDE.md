@@ -156,7 +156,7 @@ YouTube Music 은 Mac 앱이 없어서 **Safari · Chrome · Edge** 에서 듣�
 2. **설정 › 개인정보 › 브라우저 확장과 연결 (Safari · Chrome · Edge)** 을 켭니다.
 3. 같은 곳의 **설치 안내…** 를 누르면 확장 설치 창이 뜹니다. 이 창은 열어 둔 채 다음 단계를 따릅니다.
 
-**스토어에서 설치(가장 쉬움)** — [Chrome 웹 스토어](https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi) 또는 [Edge 부가 기능](https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi) 에서 **Fidenne for YouTube Music** 을 설치하고, 열려 있던 YouTube Music 탭을 새로 고칩니다(⌘R). 그러면 아래 개발자 모드 단계는 필요 없습니다. 스토어에서 설치한 확장은 브라우저가 알아서 업데이트합니다.
+**스토어에서 설치(가장 쉬움)** — [Chrome 웹 스토어](https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi) 또는 [Edge 추가 기능](https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi) 에서 **Fidenne for YouTube Music** 을 설치하고, 열려 있던 YouTube Music 탭을 새로 고칩니다(⌘R). 그러면 아래 개발자 모드 단계는 필요 없습니다. 스토어에서 설치한 확장은 브라우저가 알아서 업데이트합니다.
 
 **Chrome 에 확장 설치(개발자 모드)**
 
