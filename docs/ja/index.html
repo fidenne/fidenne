@@ -23,7 +23,7 @@
 </header>
 <main id="main">
 <div class="hero" aria-labelledby="hero-title">
-<p class="eyebrow">Fidenne · 0.8.3 · 公開ベータ</p><h1 id="hero-title">聴き慣れた音から、<br>自分の好みの音へ。</h1>
+<p class="eyebrow">Fidenne · 0.8.4 · 公開ベータ</p><h1 id="hero-title">聴き慣れた音から、<br>自分の好みの音へ。</h1>
 <p class="lead">Apple MusicやSpotify、YouTube Music、手元の音楽ファイルをいつもどおり再生すると、Fidenneがその音を受け取って整え、DACへ送ります。<br>再生はこれまで使っていたアプリがそのまま行うので、アカウントやライブラリを移す必要はありません。</p>
 <a class="button" href="https://github.com/fidenne/fidenne/releases/latest">ダウンロード<span aria-hidden="true"> ↗</span></a>
 <p class="requirements">AppleシリコンMac · macOS 15以降 · 外付けUSB DAC推奨</p><p class="small">Appleの公証を受けて配布しているので、ダウンロードしてそのまま開けます。料金も広告もありません。</p><p class="small">ひとりで作っているアプリなので、まだ直している部分があります。一度インストールすれば、それ以降はアプリ内でアップデートされます。</p>
@@ -66,7 +66,9 @@
 <li><h3>小さい音量で再生</h3><p>再生アプリで曲を選びます。Fidenneの出力方式を確認し、開始時の案内に従います。音が出ることを確認してから、DACやアンプの音量を少しずつ上げます。</p></li></ol></section>
 <section id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">送信する前に、自分で選ぶ</h2><ul><li>このサイトにはトラッカー・分析スクリプト・外部フォントはありません。アプリは取り込んだ音をファイルに保存したり、AI提供元へ送ったりしません。</li><li>オンライン歌詞検索は同意後に曲情報をLRCLIBへ送ります。AI翻訳は、同意した提供元へ歌詞と翻訳に必要な情報を送ります。</li><li>DSPヘルパーは希望の文と現在の音の設定など、依頼に必要な情報を送ります。音声や曲情報は送りません。送信前に内容を確認できます。</li><li>クラウドAIは自分で保存したAPIキーを使い、提供元の料金が発生する場合があります。リクエストだけで設定を自動適用することはありません。</li><li>曲の情報カードは、「探してみる」を押したあと、再生中の曲のタイトル・アーティスト・長さをMusicBrainzとWikidataへ送って情報を探します。コレクションは初めて開くときに確認し、オンにした場合だけアルバム名とアーティスト名をMusicBrainzへ送ります。どちらも設定でオフにできます。</li><li>開発者に届くのは、「問題の報告・ご意見」から自分で送信を押した問題の報告とご意見だけです。送信前に含まれる内容を確認でき、サーバーでは開発者が受け取った時点ですぐ、遅くとも90日後に削除されます。</li></ul><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.en.md">プライバシーポリシー (English)</a></section>
 <section id="changes" aria-labelledby="changes-title"><h2 id="changes-title">0.8.0以降の変更点</h2>
-<p>0.8.0をお使いだった場合は、アプリ内のFidenne › アップデートを確認…で、0.8.3まで一度にアップデートできます。各バージョンの詳しい内容は<a href="https://github.com/fidenne/fidenne/releases">リリースページ</a>にあります。</p>
+<p>0.8.0をお使いだった場合は、アプリ内のFidenne › アップデートを確認…で、0.8.4まで一度にアップデートできます。各バージョンの詳しい内容は<a href="https://github.com/fidenne/fidenne/releases">リリースページ</a>にあります。</p>
+<h3>0.8.4</h3>
+<ul><li><strong>新機能のお知らせ</strong> — アップデート後に初めて開いたとき、変わったことを一度だけ表示します。ヘルプメニューからもう一度見られます。</li><li><strong>拡張をストアから</strong> — 設定のインストール案内の最初の手順が「ストアを開く」ボタンになりました。</li><li><strong>利用規約に3つの条項</strong> — 問題の報告・ご意見、公開データ、ご自身のキーで使うAIについての条項を加え、もう一度同意をお願いします。規約はアプリの言語の翻訳を先に表示します。</li><li>アップデートのお知らせがアプリの言語の1行になりました。再生履歴で、長い曲名でカードがずれる問題とアルバムのジャケットがちらつく問題を直しました。</li></ul>
 <h3>0.8.3</h3>
 <ul><li><strong>コレクションタブ</strong> — ローカルファイルとApple Musicライブラリから、今日聴くアルバムを選び、しばらく聴いていないアルバム・1年前の今ごろに聴いたアルバム・最後まで聴いていないアルバム・最近知ったアーティストをもう一度取り出します。</li><li><strong>クレジット</strong> — アーティスト・作曲者ごとに、その人のアルバムと参加した録音をひとつのページで見られます。</li><li><strong>新しい再生履歴</strong> — 日から年までの期間を選んで、聴いた時間、よく聴いた曲・アーティスト・アルバム、どんな音で・どこで・いつ聴いたかを、ひとつの画面で見られます。</li><li><strong>曲の情報カード</strong> — アルバムモードの情報ページで、その曲のクレジットと発売情報を探せます。</li><li><strong>問題の報告・ご意見</strong> — メールアプリなしで、アプリからそのまま暗号化して送れます。</li><li>修正：初回起動の直後、大きなアルバム表示の時間が0:00で止まっていた問題、DACが開始できないときに長く止まっていた問題、Spotifyの曲でのアルバムモードの背景色。</li><li><strong>Chrome・Edgeの拡張機能をストアから</strong> — YouTube Musicの拡張機能「Fidenne for YouTube Music」が<a href="https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi">Chrome ウェブストア</a>と<a href="https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi">Edge アドオン</a>に公開されました。デベロッパーモードなしでインストールでき、アップデートはブラウザが自動で行います。</li></ul>
 <h3>0.8.2</h3>
@@ -75,6 +77,6 @@
 <ul><li><strong>アプリで音量を調整</strong> — 本体に音量調整がないDACでも、オンにするとアプリがDACの手前で音量を下げます（既定はオフ、オンの間はビットパーフェクトではありません）。</li><li><strong>いいね</strong> — Apple Music・Spotifyの曲も、同じ場所、同じ操作でいいねできます。</li><li>アルバムモードのアーティスト名を押すとApple Musicのアーティストページが開き、アプリ内の動画を止めると音楽も一緒に止まります。Playback Chainにコンボリューションのチップが加わりました。</li><li>Fidenneのリストで曲が変わるときに別の曲が一瞬流れる問題、Apple Musicライブラリへの追加が止まる問題なども修正しました。</li></ul></section>
 <section id="help" aria-labelledby="help-title"><h2 id="help-title">困ったときは、ここから</h2><p>音が出ない場合は、まず入力・出力デバイスと出力方式を確認してください。使ってみて良かった点、不便な点、うまく動かない点は、アプリのヘルプ › 「問題の報告・ご意見」から送ってください。音が途切れたり止まったりする問題は、このウインドウから送っていただけると原因を探しやすくなります。おかしいと感じた瞬間に⌃⌥⌘Kを押すと、その時刻を診断記録に印として残し、同じウインドウが開きます。</p><div class="resource-links"><a href="install.html">インストールと使い方のガイド</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/MANUAL.md">マニュアル (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/HOW-TO.md">やりたいこと別ガイド (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/TROUBLESHOOTING.md">問題の確認 (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/KNOWN_LIMITATIONS.md">既知の制限事項 (English)</a><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></div></section>
 </main>
-<footer><p>Fidenne · 0.8.3</p><p>このガイドは0.8.3の機能を説明しています。画面に出てくるアルバム・曲・人物の名前、ジャケット、歌詞は、すべてこの紹介のために作ったものです。公開状況とインストールファイルはリリースページで確認してください。</p><p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p></footer>
+<footer><p>Fidenne · 0.8.4</p><p>このガイドは0.8.4の機能を説明しています。画面に出てくるアルバム・曲・人物の名前、ジャケット、歌詞は、すべてこの紹介のために作ったものです。公開状況とインストールファイルはリリースページで確認してください。</p><p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p></footer>
 </body>
 </html>
