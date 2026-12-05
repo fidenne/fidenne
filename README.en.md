@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <b>Public beta 1 · 0.8.0 — <a href="https://github.com/fidenne/fidenne/releases/latest">Download</a> · <a href="https://fidenne.github.io/fidenne/en/">Install and use guide</a></b>
+  <b>Public beta 1 · 0.8.5 — <a href="https://github.com/fidenne/fidenne/releases/latest">Download</a> · <a href="https://fidenne.github.io/fidenne/en/">Install and use guide</a></b>
 </p>
 
 <br>
@@ -56,20 +56,20 @@ The Playback Chain in the app shows at a glance which path is in use.
 
 <br>
 
-## What's new in 0.8.0
+## What's new in 0.8.5
 
-**Sound**
-- 5.1 · 7.1 · 7.1.4 files in Local are sent unprocessed to a multichannel output device. The playback pill reads **Multichannel unchanged**.
-- With the **Multichannel input plug-in** on the **Plug-in** page, feed 5.1 · 7.1 files to a spatial Audio Unit and listen to two channels for headphones or the original channels.
-- The EQ takes up to 256 bands.
-- In **Input/Output · Diagnostics › Advanced › PCM**, lower the highest rate of the 44.1 and 48 kHz families per DAC to avoid unstable rates.
-- When a song restarts, its first part, which used to pass silently, is rewound so you hear it from the start, and the last sound of a file reaches the DAC in full.
+**Local library**
+- Local now has a **Home** tab. It shows Continue listening, Groups, Recently Added Albums and Albums not played in a while as shelves, and every album and artist has its own page.
+- **Save as Group** keeps what you picked with the song, artist and album filters, and the app can suggest groups from your library. Deleting a group never touches your music files.
+- Drop local songs on a local playlist or on Play Next. When an external disk is gone, that folder's songs are dimmed and not played; they come back when you connect the disk again.
+- The album artist and disc number written in FLAC files are read, so albums with guest artists stay one album and the discs of a multi-disc album are in order.
 
-**Screens and tools**
-- The big playback view (Album Mode) is now three pages: **Now Playing · Video · Info**. The Info page shows album, genre, quality and credits; the Video page shows a video found by link, file or search, matched to the music's position.
-- The Streaming home gains service sections (Apple Music Recommended · Charts · Recently Played; Spotify Recently Played · Top Songs · Saved Albums), and Spotify and local search continues with **Show More**.
-- **Floating Lyrics** (⇧⌘L) shows the current and next lines in a small window while you use other apps, and **Show readings** puts kana above kanji in Japanese lyrics.
-- Fidenne lists wrap from the end back to the start, and YouTube Music plays each song to the end and moves to the next.
+**Lyrics, video and services**
+- **Edit sync** in the Lyrics tab fixes the start time of each line, and a lyric with no times gets one with **Make a sync**. In the album view, press and hold a lyric line, or right-click › **Adjust this line's sync…**, to fix just that line.
+- Change the size and position of the subtitles over the video, and choose **Rise** or **Instant** for the line change.
+- The play button of an album in a Collection row plays that album and then the next albums of the same row.
+- When the Music app cannot play a song and keeps skipping ahead, Fidenne stops it once and tells you.
+- While the output ⓘ says “Clock Correction Active”, it now starts with “Why the clock is not locked”.
 
 The full list of changes is on the [releases page](https://github.com/fidenne/fidenne/releases/latest).
 
@@ -86,7 +86,7 @@ The full list of changes is on the [releases page](https://github.com/fidenne/fi
 
 ## Installation
 
-This is 0.8.0 of public beta 1. Install it like this.
+This is 0.8.5 of public beta 1. Install it like this.
 
 1. Download the `.dmg` file from the [releases page](https://github.com/fidenne/fidenne/releases/latest) of this repository.
 2. Open the `.dmg` and drag Fidenne into the **Applications** folder. Do not run it straight from the disk image or the Downloads folder (the Safari extension would not show).
