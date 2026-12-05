@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <b>Public beta 1 · 0.8.5 — <a href="https://github.com/fidenne/fidenne/releases/latest">Download</a> · <a href="https://fidenne.github.io/fidenne/en/">Install and use guide</a></b>
+  <b>Public beta 1 · 0.8.6 — <a href="https://github.com/fidenne/fidenne/releases/latest">Download</a> · <a href="https://fidenne.github.io/fidenne/en/">Install and use guide</a></b>
 </p>
 
 <br>
@@ -56,20 +56,18 @@ The Playback Chain in the app shows at a glance which path is in use.
 
 <br>
 
-## What's new in 0.8.5
+## What's new in 0.8.6
 
-**Local library**
-- Local now has a **Home** tab. It shows Continue listening, Groups, Recently Added Albums and Albums not played in a while as shelves, and every album and artist has its own page.
-- **Save as Group** keeps what you picked with the song, artist and album filters, and the app can suggest groups from your library. Deleting a group never touches your music files.
-- Drop local songs on a local playlist or on Play Next. When an external disk is gone, that folder's songs are dimmed and not played; they come back when you connect the disk again.
-- The album artist and disc number written in FLAC files are read, so albums with guest artists stay one album and the discs of a multi-disc album are in order.
+**Rooms and convolution**
+- The **DSP › Crossfeed & Convolution** page is now one page, and Convolution has four room cards (**Small room** · **Studio** · **Living room** · **Concert hall**) and **Off**; tap a card and you hear that room at once. Picking a room turns the crossfeed off, and **Turn crossfeed back on** puts it back. An impulse-response file of your own works as **My IR file**.
+- Turning convolution on, or changing the room or IR file, while music plays is applied without restarting the engine.
+- When you pick a new IR file, the **Gain** is set to that file's **Suggested value**. Picking the same file again keeps the value you typed.
 
-**Lyrics, video and services**
-- **Edit sync** in the Lyrics tab fixes the start time of each line, and a lyric with no times gets one with **Make a sync**. In the album view, press and hold a lyric line, or right-click › **Adjust this line's sync…**, to fix just that line.
-- Change the size and position of the subtitles over the video, and choose **Rise** or **Instant** for the line change.
-- The play button of an album in a Collection row plays that album and then the next albums of the same row.
-- When the Music app cannot play a song and keeps skipping ahead, Fidenne stops it once and tells you.
-- While the output ⓘ says “Clock Correction Active”, it now starts with “Why the clock is not locked”.
+**Screens and services**
+- In **Video Settings** (the gear) › **Lyrics background**, choose **Plate** or **Whole video**. **Whole video** dims the picture itself instead of drawing a plate behind the words.
+- Press a tile of **Suggested Groups** on the Collection home and “Saved the … group” appears with **View**, **Undo** and **Close**.
+- An Apple Music chart song, album or playlist that is not in your library now opens its page in Music and tells you so.
+- Fixed a repeated warning and the refusal messages in Convolution, and Stop no longer waits a long time when the output device is stuck starting.
 
 The full list of changes is on the [releases page](https://github.com/fidenne/fidenne/releases/latest).
 
@@ -86,7 +84,7 @@ The full list of changes is on the [releases page](https://github.com/fidenne/fi
 
 ## Installation
 
-This is 0.8.5 of public beta 1. Install it like this.
+This is 0.8.6 of public beta 1. Install it like this.
 
 1. Download the `.dmg` file from the [releases page](https://github.com/fidenne/fidenne/releases/latest) of this repository.
 2. Open the `.dmg` and drag Fidenne into the **Applications** folder. Do not run it straight from the disk image or the Downloads folder (the Safari extension would not show).

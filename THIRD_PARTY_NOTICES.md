@@ -295,6 +295,26 @@ of them.
 - 출처 (Source): SADIE II Database v2-2, https://zenodo.org/records/12092466 (DOI 10.5281/zenodo.12092466)
 - 라이선스 (Licence): Apache License, Version 2.0, http://www.apache.org/licenses/LICENSE-2.0
 
+### Aizu B&K 5128 HRIR set — CC BY 4.0 (컨볼루션의 방 네 개)
+
+컨볼루션의 「작은 방 · 스튜디오 · 거실 · 콘서트 홀」 은 Aizu 대학의 «Non-personalized HRIR databases with and without floor reflections»
+(Arevalo, Fukasawa, Villegas; B&K 5128 측정 머리의 무향 응답)에서 Fidenne 가 합성한 방 파일입니다. 측정값 그대로가 아니라 바꾼 것입니다 —
+머리 응답을 확산음장 평균으로 나누고, 양쪽 스피커와 방의 반사 · 잔향을 새로 만들어 입히고, 500 Hz 아래 음색과 크기를 맞췄습니다(4채널 48 kHz
+WAV). 바꾼 내용 전체와 파일 해시는 방 파일 옆의 `NOTICE.md` 에, 라이선스 전문은 `LICENSE-CC-BY-4.0.txt` 에 있습니다. 파일은 보호나 암호화 없이
+일반 WAV 로 들어 있습니다. Aizu 대학이나 저자들이 Fidenne 를 보증한다는 뜻이 아닙니다.
+
+The convolution's four rooms (Small room, Studio, Living room, Concert hall) are room files Fidenne synthesised from "Non-personalized
+HRIR databases with and without floor reflections" by Arevalo, Fukasawa and Villegas (University of Aizu; the anechoic response set of a B&K
+5128 measurement head). They are changed, not the measurements: the head responses were divided by their diffuse-field average, the two
+speakers and the room's reflections and reverberation were rendered anew, and the tone below 500 Hz and the level were matched (4-channel
+48 kHz WAV). The full statement of changes and the file hashes are in `NOTICE.md` beside the room files and the licence text in
+`LICENSE-CC-BY-4.0.txt`. The files ship as plain WAV, unprotected and unencrypted. The University of Aizu and the authors do not endorse
+this product.
+
+- 저작권 (Copyright): Arevalo, Fukasawa, Villegas, University of Aizu (the source work); the rooms are Aural's adaptation.
+- 출처 (Source): Zenodo, DOI 10.5281/zenodo.4954711, https://doi.org/10.5281/zenodo.4954711
+- 라이선스 (Licence): Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+
 ### xoshiro256** — 공개 영역 (CC0)
 
 디더에 쓰는 난수 생성기는 David Blackman · Sebastiano Vigna 가 공개 영역에 내놓은 xoshiro256** 참조 구현을 다시 쓴
