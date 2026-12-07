@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 The Aural Authors -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Mac에서 듣는 Apple Music, Spotify, YouTube Music, 음악 파일의 소리를 EQ · 크로스피드 · 컨볼루션으로 다듬어 DAC로 보내 주는 무료 앱 Fidenne.">
+<title>Fidenne · Mac 음악 EQ · 업샘플링 · DSD, DAC로 보내는 무료 앱</title>
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://fidenne.github.io/fidenne/ko/">
+<link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/">
+<link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/">
+<link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/">
+<link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fidenne">
+<meta property="og:title" content="Fidenne · Mac 음악 EQ · 업샘플링 · DSD, DAC로 보내는 무료 앱">
+<meta property="og:description" content="Mac에서 듣는 Apple Music, Spotify, YouTube Music, 음악 파일의 소리를 EQ · 크로스피드 · 컨볼루션으로 다듬어 DAC로 보내 주는 무료 앱 Fidenne.">
+<meta property="og:url" content="https://fidenne.github.io/fidenne/ko/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://fidenne.github.io/fidenne/img/0.8/eq-light-ko.png">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1285">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로</a>
+<header class="site-header" id="top">
+<a class="brand" href="#top"><img src="../img/icon.png" alt="" width="28" height="28">Fidenne</a>
+<nav aria-label="이 페이지"><a href="#sound">소리</a><a href="#output">출력</a><a href="#listen">가사 · 영상</a><a href="#library">보관함</a><a href="#terms">약관</a><a href="#install">시작하기</a><a href="install.html">설치 · 사용</a><a href="#privacy">개인정보</a><a href="#changes">바뀐 것</a></nav>
+<nav class="languages" aria-label="언어"><a href="../ko/index.html" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="../index.html" lang="en" hreflang="en">English</a><a href="../ja/index.html" lang="ja" hreflang="ja">日本語</a></nav>
+</header>
+<main id="main">
+<div class="hero" aria-labelledby="hero-title">
+<p class="eyebrow">Fidenne · 0.8.7 · 공개 베타</p><h1 id="hero-title">듣던 소리에서,<br>내가 원하는 소리로.</h1>
+<p class="lead">Apple Music이나 Spotify, YouTube Music, 갖고 있는 음악 파일을 평소처럼 틀면 Fidenne이 그 소리를 받아 다듬어서 DAC로 보내 줍니다.<br>재생은 원래 쓰던 앱이 그대로 하니까 계정이나 보관함을 옮길 필요가 없습니다.</p>
+<a class="button" href="https://github.com/fidenne/fidenne/releases/latest">내려받기<span aria-hidden="true"> ↗</span></a>
+<ul class="chips" aria-label="한눈에 보기"><li>무료</li><li>Apple 실리콘</li><li>macOS 15 이상</li><li>Apple 공증</li><li>네이티브 Swift + C++ · 웹 런타임 없음 · 설치 후 약 80 MB · 내려받기 약 36 MB</li></ul>
+<p class="requirements">Apple 실리콘 Mac · macOS 15 이상 · 외장 USB DAC 권장</p><p class="small">Apple 공증을 거쳐 배포해서 내려받아 바로 열 수 있고, 돈 받는 것도 광고도 없습니다.</p><p class="small">혼자 만들고 있는 앱이라 아직 고쳐 가는 곳이 있습니다. 한 번 설치하면 그다음부터는 앱 안에서 업데이트됩니다.</p>
+<figure class="screenshot-slot" id="shot-eq">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/eq-dark-ko.png"><img src="../img/0.8/eq-light-ko.png" alt="EQ 페이지" loading="lazy"></picture></figure>
+</div>
+<section id="path" aria-labelledby="path-title"><h2 id="path-title">소리가 지나는 길</h2>
+<p>재생은 원래 쓰던 앱이 그대로 합니다. Fidenne은 그 앱이 내보내는 소리를 받아 다듬은 뒤 DAC로 보냅니다.</p>
+<ol class="path" aria-label="소리의 경로"><li><strong>재생 앱</strong><span>Apple Music · Spotify · YouTube Music</span></li><li><strong>Fidenne Inlet</strong><span>또는 시스템 탭. Inlet은 곡마다 원래 레이트를 그대로 받습니다</span></li><li><strong>Fidenne 엔진</strong><span>EQ · Ostrum · 크로스피드 · 컨볼루션 · Audio Unit 플러그인 · 필터</span></li><li><strong>내 DAC</strong><span>44.1 - 768 kHz PCM 또는 DSD</span></li></ol>
+<p class="small">이 Mac의 음악 파일은 Fidenne 안에서 재생되어 엔진부터 이 길에 합류합니다. PCM Direct는 엔진을 거치지 않고 재생 앱의 소리를 DAC로 바로 보냅니다. 지금 경로가 비트 그대로인지 시스템 믹서를 거치는지는 앱 화면에 표시됩니다.</p></section>
+<section id="cards" aria-labelledby="cards-title"><h2 id="cards-title">이런 것을 할 수 있습니다</h2>
+<div class="feature-grid">
+<article><h3>헤드폰과 방</h3><p>공개된 측정 자료로 쓰는 헤드폰에 맞춘 보정(최대 32밴드), 또는 직접 만드는 최대 256밴드 EQ. Room EQ Wizard · Equalizer APO · AutoEq 파일을 가져올 수 있습니다. 컨볼루션은 방 네 가지 중에서 고르거나 내 임펄스 응답 파일로 방 울림을 입힙니다.</p></article>
+<article><h3>공간과 톤</h3><p>저음 · 공간감 · 소리 폭을 조절하는 Ostrum 톤 조절, 헤드폰용 크로스피드, 원하는 자리에 끼우는 Audio Unit 플러그인. 재생 체인에서 모든 단계를 한눈에 봅니다.</p></article>
+<article><h3>업샘플링과 DSD</h3><p>고른 필터로 44.1 kHz에서 768 kHz까지 올린 PCM, 또는 DoP로 보내는 DSD128 · DSD256. 아무것도 거치지 않고 그대로 보낼 수도 있습니다.</p></article>
+<article><h3>iPhone 리모컨</h3><p>Fidenne Remote는 App Store에서 무료입니다. 재생 중인 곡을 보면서 손에서 재생 · 음량 · 출력 장치 · 소리 프리셋을 바꿉니다.</p></article>
+</div></section>
+<section id="permissions" aria-labelledby="permissions-title"><h2 id="permissions-title">Mac에 요청하는 것과 그 까닭</h2>
+<ul><li><strong>관리자 암호.</strong> 가상 오디오 장치인 Fidenne Inlet을 설치할 때 macOS가 관리자 암호를 한 번 묻고 오디오 서비스를 다시 시작하므로 잠깐 모든 앱의 소리가 끊깁니다. 아무것도 재생하지 않을 때 하세요. 같은 자리에서 다시 제거할 수 있습니다.</li>
+<li><strong>화면 및 시스템 오디오 녹음.</strong> Inlet 대신 시스템 탭을 고르면 macOS가 이 권한을 묻습니다. 다른 앱의 소리를 듣는 권한을 macOS가 이렇게 부릅니다. Fidenne은 소리를 받아 처리하는 데만 쓰며 녹음하거나 파일로 저장하지 않습니다. 거절했다면 시스템 설정 › 개인정보 보호 및 보안에서 켜세요.</li>
+<li><strong>Apple 공증.</strong> 앱은 서명과 공증을 거쳐 배포됩니다. 릴리스 페이지에서만 내려받으세요.</li>
+<li><strong>밖으로 나가는 것.</strong> 분석 도구는 없습니다. 직접 켜거나 보내기를 누르지 않으면 Mac 밖으로 나가는 것이 없습니다. 동의한 뒤의 온라인 가사 찾기와 MusicBrainz 정보, 내 키로 쓰는 AI 기능, 직접 보내는 문제 알림이 그 경우입니다.</li></ul></section>
+<section id="sound" aria-labelledby="sound-title"><h2 id="sound-title">소리를 내 귀에 맞게</h2>
+<p>소리는 EQ부터 시작합니다. 쓰는 헤드폰을 고르면 공개된 측정 자료로 그 헤드폰에 맞게 소리를 잡아 주고, 밴드를 하나씩 직접 만질 수도 있습니다. 다른 프로그램에서 쓰던 EQ 설정을 가져올 수 있고, 원하는 소리를 「보컬을 조금 앞으로」 같은 말로 적으면 AI가 설정을 몇 가지 제안해 줍니다. 그 가운데 마음에 드는 것만 적용하면 됩니다.</p>
+<p>저음이나 공간감, 소리의 폭을 조금씩 조절하는 톤 조절(Ostrum)이 있고, 헤드폰으로 들을 때 스피커처럼 들리게 해 주는 크로스피드와 방 울림을 입히는 컨볼루션도 있습니다. 갖고 있는 Audio Unit 플러그인을 원하는 자리에 끼워 쓸 수도 있습니다. 소리가 어떤 단계를 거쳐 나가는지는 창 아래의 재생 체인에서 한눈에 보입니다.</p>
+</section>
+<section id="output" aria-labelledby="output-title"><h2 id="output-title">DAC까지 가는 길</h2>
+<p>DAC로 보낼 때는 더 높은 레이트로 올리는 업샘플링이나 DSD로 바꿔 보내는 방식을 고를 수 있고, 필터와 변환 방식도 취향대로 맞출 수 있습니다. 아무것도 거치지 않고 그대로 보내는 방식도 있습니다.</p>
+<p>Apple Music은 곡마다 샘플레이트가 다른데, Fidenne Inlet으로 받으면 곡이 바뀔 때마다 DAC를 그 곡의 원래 레이트로 자동으로 맞춰 줍니다. 처리를 거치지 않는 방식으로 보내면 받은 소리를 바꾸지 않고 그대로 DAC에 전합니다. 5.1이나 7.1 같은 다채널 파일은 다채널 출력 장치가 있으면 처리 없이 그대로 보내고, 다채널 입력 플러그인으로 헤드폰용 2채널로 바꿔 들을 수도 있습니다.</p>
+<figure class="screenshot-slot" id="shot-io">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/io-dark-ko.png"><img src="../img/0.8/io-light-ko.png" alt="입출력 · 진단 페이지" loading="lazy"></picture></figure></section>
+<section id="listen" aria-labelledby="listen-title"><h2 id="listen-title">듣는 동안 볼 것도 함께</h2>
+<p>가사가 노래를 따라 흘러가고, 번역과 일본어 · 중국어 가사의 한글 발음을 같이 볼 수 있습니다. 일본어 가사는 한자 위에 읽는 법을 작게 올려 보여 주기도 합니다. 가사는 갖고 있는 LRC 파일을 연결하거나, 동의하면 인터넷 가사 모음(LRCLIB)에서 찾아옵니다. 다른 앱을 쓰는 동안에는 작은 가사 창을 띄워 둘 수 있습니다.</p>
+<p>곡에 맞춰 뮤직비디오나 라이브 영상을 같이 틀 수 있고, 곡마다 고른 영상을 이 Mac에 기억해 둡니다(Spotify 곡 제외). 큰 화면으로 듣고 싶을 때는 앨범 모드에서 표지와 가사, 곡 정보를 넘겨 가며 봅니다.</p>
+<figure class="screenshot-slot" id="shot-album">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/album-dark-ko.png"><img src="../img/0.8/album-light-ko.png" alt="앨범 모드에서 표지와 가사를 보며 듣는 화면" loading="lazy"></picture>
+</figure>
+</section>
+<section id="library" aria-labelledby="library-title"><h2 id="library-title">흩어진 보관함을 한곳에서</h2>
+<p>세 서비스의 보관함과 재생목록을 한 앱에서 열어 볼 수 있고(Spotify는 본인 개발자 키, YouTube Music은 브라우저 확장으로 연결), 음악 폴더의 파일도 바로 틀 수 있습니다. 들은 기록은 기간별로 모아서 보여 주는데, 이 기록은 그 Mac에만 남습니다.</p>
+<figure class="screenshot-slot" id="shot-history">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/history-dark-ko.png"><img src="../img/0.8/history-light-ko.png" alt="청취 기록 페이지" loading="lazy"></picture></figure>
+<h3>컬렉션</h3>
+<p>컬렉션은 로컬 파일과 Apple Music 보관함에서 오늘 들을 만한 앨범과 한동안 안 들은 앨범, 끝까지 듣지 않은 앨범을 꺼내 주고, 최근에 알게 된 아티스트도 보여 줍니다. 크레딧에서는 아티스트 · 작곡가별로 모아 볼 수 있고, 이름을 누르면 그 사람이 참여한 앨범과 녹음이 한 페이지에 모입니다.</p>
+<figure class="screenshot-slot" id="shot-collection">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/collection-dark-ko.png"><img src="../img/0.8/collection-light-ko.png" alt="컬렉션 홈" loading="lazy"></picture></figure>
+<h3>iPhone 리모컨</h3>
+<p>iPhone으로 조종하는 리모컨 앱 「Fidenne Remote」가 App Store에 무료로 올라가 있습니다. 지금 나오는 곡을 보며 재생과 음량, 출력 장치, 사운드 프리셋을 손안에서 바꿀 수 있습니다. <a href="https://apps.apple.com/app/fidenne-remote/id6830150482">App Store에서 받기<span aria-hidden="true"> ↗</span></a></p>
+<p>화면은 한국어 · English · 日本語와 라이트 · 다크 테마로 쓸 수 있습니다.</p></section>
+<section id="terms" aria-labelledby="terms-title"><h2 id="terms-title">약관을 지키는 방식</h2>
+<p>음악 서비스와 관련된 기능은 각 서비스의 약관을 지키도록 만들었습니다. 재생은 각 서비스의 공식 앱과 웹이 하고, Fidenne은 Mac에서 나오는 소리만 받아 처리합니다. Spotify는 본인 개발자 키로 연결하고, Spotify에서 받은 정보는 다른 서비스와 섞지 않습니다. YouTube Music은 공식 웹 화면을 브라우저 확장으로 조종합니다.</p>
+<h3>하지 않는 것</h3>
+<ul><li>소리를 녹음하거나 파일로 저장하지 않습니다.</li><li>음원을 내려받거나 보호 장치를 풀지 않습니다.</li><li>광고를 막거나 건너뛰지 않습니다.</li><li>광고나 분석 도구를 넣지 않았습니다. 청취 기록과 설정은 그 Mac에만 남고 개발자에게 오지 않습니다.</li></ul></section>
+<section id="install" aria-labelledby="install-title"><h2 id="install-title">처음 소리를 듣기까지</h2><p>처음 재생하기 전에 DAC나 앰프 음량을 충분히 낮춰 주세요.</p><ol class="setup-steps"><li><h3>Mac과 DAC 확인</h3><p>M1 이후 Apple 실리콘 Mac과 macOS 15 이상이 필요합니다. 외장 USB DAC를 권하며, DSD 출력에는 고른 DSD 레이트를 받는 DAC가 필요합니다. 내장 스피커 · AirPods · HDMI로도 Fidenne이 소리를 처리해 PCM으로 보내고, 마지막에 macOS가 섞어 내보냅니다.</p></li>
+<li><h3>앱 설치</h3><p>릴리스 페이지에서 .dmg 파일을 받아 열고 Fidenne을 응용 프로그램 폴더로 옮깁니다. 응용 프로그램 폴더에서 앱을 엽니다. Spotify는 본인의 Spotify 개발자 키를, YouTube Music은 Safari · Chrome · Edge 확장을 연결해서 씁니다. Chrome · Edge 확장은 <a href="https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi">Chrome 웹 스토어</a> · <a href="https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi">Edge 추가 기능</a>에서 설치하고, Safari 확장은 앱 안에 들어 있습니다. 권한 허용 · Spotify · YouTube Music 연결까지 한 단계씩 따라 하려면 <a href="install.html">설치 · 사용 가이드</a>를 보세요.</p></li>
+<li><h3>출력과 입력 고르기</h3><p>처음 설정에서 소리가 나갈 DAC를 고릅니다. 입력은 Fidenne Inlet 또는 시스템 탭을 고릅니다. Inlet은 별도 설치가 필요하고, 시스템 탭은 설치 없이 48 kHz로 받습니다. 권한은 해당 기능을 처음 쓸 때 macOS가 묻습니다.</p></li>
+<li><h3>낮은 음량에서 시작</h3><p>재생 앱에서 곡을 고릅니다. Fidenne에서 출력 방식을 확인하고 시작 안내를 따릅니다. 소리가 나오는 것을 확인한 뒤 DAC나 앰프 음량을 천천히 올립니다.</p></li></ol></section>
+<section id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">보내기 전에 내가 고릅니다</h2><ul><li>이 사이트에는 추적기 · 분석 스크립트 · 외부 글꼴이 없습니다. 앱은 받은 소리를 파일로 저장하거나 AI 제공자에게 보내지 않습니다.</li><li>인터넷 가사 검색은 동의 뒤 곡 정보를 LRCLIB에 보냅니다. AI 번역은 동의한 제공자에게 가사와 번역에 필요한 정보를 보냅니다.</li><li>DSP 도우미는 바라는 글과 현재 소리 설정 등 요청에 필요한 정보를 보냅니다. 오디오와 곡 정보는 보내지 않습니다. 보내기 전에 내용을 확인할 수 있습니다.</li><li>클라우드 AI는 직접 저장한 API 키를 사용하며 제공자 요금이 발생할 수 있습니다. 요청은 설정을 자동으로 적용하지 않습니다.</li><li>곡 정보 카드는 「찾아보기」를 누른 뒤로 듣는 곡의 제목 · 아티스트 · 길이를 MusicBrainz · Wikidata에 보내 정보를 찾습니다. 컬렉션은 처음 열 때 묻고, 켜신 경우에만 앨범 이름과 아티스트 이름을 MusicBrainz에 보냅니다. 둘 다 설정에서 끌 수 있습니다.</li><li>개발자에게 오는 것은 「문제 알리기 · 의견 보내기」에서 직접 보내기를 누른 문제 보고와 의견뿐입니다. 보내기 전에 담긴 내용을 확인할 수 있고, 서버에서는 개발자가 받아 가면 바로, 늦어도 90일 뒤 지워집니다.</li></ul><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.md">개인정보 처리방침</a></section>
+<section id="changes" aria-labelledby="changes-title"><h2 id="changes-title">0.8.0 이후 바뀐 것</h2>
+<p>0.8.0을 쓰고 계셨다면 앱 안의 Fidenne › 업데이트 확인…으로 0.8.7까지 한 번에 올라갑니다. 판마다 자세한 내용은 <a href="https://github.com/fidenne/fidenne/releases">릴리스 페이지</a>에 있습니다.</p>
+<h3>0.8.7</h3>
+<ul><li><strong>시간 없는 가사에도 내 싱크</strong> — 가사 탭에서 직접 맞춘 줄 시간이 시간 없는 가사에도 적용됩니다. 맞춘 줄은 재생 위치를 따라 강조되고, 눌러서 그 줄로 이동할 수 있습니다. 맞추지 않은 줄은 그대로 시간 없이 보입니다.</li><li><strong>일본어 발음 줄이 소리 나는 대로</strong> — 한글 발음 줄을 소리 나는 대로 적고 구절 단위로 붙여 씁니다. 단어 첫머리의 か · た · ち · て · と는 카 · 타 · 치 · 테 · 토로, つ는 츠로 적습니다.</li><li><strong>컬렉션 첫 안내가 어디서든 한 번</strong> — 컬렉션을 처음 여는 곳이 어디든(오늘 · 크레딧 · 묶음 · 사람 페이지) 첫 안내 시트가 한 번 나옵니다. 설정에서 이미 답을 준 경우에는 그 답을 보여 주고, <strong>계속</strong>을 눌러도 그 답을 바꾸지 않습니다. 이 안내를 보기 전에는 Apple Music 재생이 컬렉션에 세어지지 않아 <strong>다시 꺼내기</strong> · <strong>새로 알게 된 아티스트</strong> 선반이 거의 비어 있던 문제가 이것으로 풀립니다.</li><li>고친 것: Apple Music에서 곡이 바뀔 때 새 곡이 처음부터 다시 시작하거나 5초쯤 소리가 멈추던 문제, 가사 싱크의 −/+ 를 빨리 여러 번 누르면 앱이 멈추던 문제, 지금 재생 표지에 같은 곡이 든 다른 판의 표지가 나오던 문제, <strong>초기화</strong>하거나 밴드를 고친 뒤에도 AutoEQ 페이지가 <strong>적용됨</strong>으로 남아 <strong>적용</strong>이 꺼져 있던 문제, 다음 곡이 시작된 뒤에도 곡 정보 탭에 앞 곡의 사람 정보가 남던 문제.</li></ul>
+<h3>0.8.6</h3>
+<ul><li><strong>방으로 듣기</strong> — <strong>DSP › 크로스피드 · 컨볼루션</strong> 페이지가 위에 크로스피드, 아래에 컨볼루션이 있는 한 페이지가 되었습니다. 컨볼루션의 방 카드 넷(<strong>작은 방</strong> · <strong>스튜디오</strong> · <strong>거실</strong> · <strong>콘서트 홀</strong>)과 <strong>끔</strong> 중에서 카드를 누르면 그 방이 바로 들립니다. 방에는 좌우 섞임이 이미 들어 있어 크로스피드가 꺼지고, <strong>크로스피드 다시 켜기</strong>로 되돌립니다. 직접 가진 IR 파일은 <strong>내 IR 파일</strong>로 그대로 씁니다.</li><li><strong>컨볼루션을 다시 시작 없이</strong> — 재생 중에 컨볼루션을 켜거나 방 · IR 파일을 바꿔도 엔진을 다시 시작하지 않고 바로 적용합니다.</li><li><strong>게인이 새 파일을 따라감</strong> — 새 IR 파일을 고르면 <strong>게인</strong>이 그 파일의 <strong>제안값</strong>으로 맞춰집니다. 같은 파일을 다시 고르면 직접 고친 값을 지킵니다.</li><li><strong>영상 위 가사의 배경을 영상 전체로</strong> — <strong>영상 설정</strong>(톱니) › <strong>가사 배경</strong>에서 <strong>판</strong>과 <strong>영상 전체</strong> 중에 고릅니다. <strong>영상 전체</strong>는 글자 뒤 판 대신 영상 자체를 어둡게 합니다. 기본은 <strong>판</strong>입니다.</li><li><strong>묶음 제안을 저장하면 알림</strong> — 컬렉션 홈의 <strong>묶음 제안</strong> 타일을 누르면 「○○ 묶음을 저장했습니다」와 함께 <strong>보기</strong> · <strong>되돌리기</strong> · <strong>닫기</strong>가 나옵니다.</li><li>컨볼루션의 거절 문장 · 같은 경고가 두 번 나오던 문제를 고쳤습니다. 보관함에 없는 Apple Music 차트 곡 · 앨범 · 재생목록은 Music에서 그 페이지를 열고 알려 줍니다. 출력 장치가 시작에 멈춰 있을 때도 정지가 바로 듣습니다.</li></ul>
+<h3>0.8.5</h3>
+<ul><li><strong>로컬 보관함을 새로 꾸밈</strong> — 로컬에 <strong>홈</strong> 탭이 생겼습니다. 이어 듣기 · 묶음 · 최근 추가한 앨범 · 오래 안 들은 앨범을 선반으로 보여 주고, 앨범과 아티스트마다 자기 페이지가 있습니다. 뒤로 · 앞으로로 지나온 페이지를 오갑니다.</li><li><strong>묶음</strong> — 곡 · 아티스트 · 앨범 필터로 고른 것을 <strong>묶음으로 저장</strong>합니다. 앱이 보관함을 보고 묶음을 제안하기도 합니다. 묶음을 지워도 음악 파일은 그대로입니다.</li><li><strong>로컬 곡 끌어 놓기</strong> — 로컬 곡을 로컬 재생목록이나 다음 재생 목록에 끌어 놓습니다.</li><li><strong>외장 디스크의 음악 폴더</strong> — 디스크가 빠지면 그 폴더의 곡을 흐리게 보여 주고 재생하지 않으며, 다시 연결하면 원래대로 돌아옵니다.</li><li><strong>가사 줄별 싱크</strong> — 가사 탭의 <strong>싱크 편집</strong>에서 줄마다 시작 시간을 고치고, 시간이 없는 가사는 <strong>싱크 만들기</strong>로 줄마다 Return을 눌러 맞춥니다. 앨범 화면에서는 가사 줄을 길게 누르거나 오른쪽 클릭 › <strong>이 줄 싱크 조정…</strong>으로 그 줄만 바로 맞춥니다.</li><li><strong>영상 위 자막을 자유롭게</strong> — 자막 크기를 슬라이더로 바꾸고, 끌어서 원하는 자리에 둡니다. 줄이 바뀔 때 <strong>올라오기</strong>와 <strong>바로 바꾸기</strong> 중에서 고릅니다.</li><li><strong>컬렉션 줄 이어 듣기</strong> — 컬렉션 줄에서 앨범의 재생 단추를 누르면 그 앨범이 끝난 뒤 같은 줄의 다음 앨범들로 이어집니다.</li><li><strong>Apple Music이 곡을 계속 넘길 때 멈춤</strong> — Music 앱이 곡을 틀지 못하고 혼자 계속 넘기면, Fidenne이 한 번 멈추고 알려 줍니다.</li><li><strong>FLAC 앨범 아티스트 · 디스크 번호</strong> — FLAC 파일에 적힌 앨범 아티스트와 디스크 번호를 읽어, 객원 아티스트가 섞인 앨범이 한 앨범으로 묶이고 여러 장짜리 앨범의 디스크 순서가 맞습니다.</li><li><strong>Inlet 클럭 정보</strong> — 출력 정보 ⓘ에서 「클럭 보정 중」일 때 맨 위에 「잠기지 않은 까닭」이 보입니다.</li><li>고친 것: Spotify 재생목록 확인이 끝나지 않던 문제와 이전 계정의 확인 결과가 남던 문제, iPhone 리모컨이 끊겼다 다시 연결되기를 되풀이하던 문제, 컬렉션 「오늘」 타일을 두 번 눌러야 열리던 문제, 가사 발음 표기의 「앱 언어 따름」이 번역 언어를 따르던 문제, 사이드바 긴 이름이 두 줄로 넘치던 문제, VoiceOver가 로컬 곡 한 줄을 여러 번 읽던 문제 등.</li></ul>
+<h3>0.8.4</h3>
+<ul><li><strong>새 기능 안내</strong> — 업데이트한 뒤 처음 열 때 이번 판에서 바뀐 것을 한 번 보여 줍니다. 도움말 메뉴에서 다시 볼 수 있습니다.</li><li><strong>확장을 스토어에서 바로</strong> — 설정의 설치 안내 첫 단계가 「스토어 열기」 단추입니다.</li><li><strong>이용 약관에 세 조항</strong> — 문제 알리기 · 의견 보내기, 공개 자료, 본인 키로 쓰는 AI에 대한 조항을 더해 한 번 다시 동의를 받습니다. 약관은 앱 언어의 번역을 먼저 보여 줍니다.</li><li>업데이트 알림이 앱 언어 한 줄로 나옵니다. 청취 기록에서 긴 곡 이름에 카드가 밀리던 문제와 앨범 표지가 깜빡이던 문제를 고쳤습니다.</li></ul>
+<h3>0.8.3</h3>
+<ul><li><strong>컬렉션 탭</strong> — 로컬 파일과 Apple Music 보관함에서 오늘 들을 앨범을 골라 주고, 오래 안 들은 앨범 · 1년 전 이맘때 들은 앨범 · 끝까지 안 들은 앨범 · 새로 알게 된 아티스트를 다시 꺼내 줍니다.</li><li><strong>크레딧</strong> — 아티스트 · 작곡가별로 그 사람의 앨범과 참여한 녹음을 한 페이지에서 봅니다.</li><li><strong>새 청취 기록</strong> — 일부터 연까지 기간을 골라 들은 시간, 많이 들은 곡 · 아티스트 · 앨범, 어떤 소리로 · 어디서 · 언제 들었는지를 한 화면에서 봅니다.</li><li><strong>곡 정보 카드</strong> — 앨범 모드의 정보 페이지에서 그 곡의 참여자와 발매 정보를 찾아봅니다.</li><li><strong>문제 알리기 · 의견 보내기</strong> — 메일 앱 없이 앱에서 바로, 암호화해서 보냅니다.</li><li>고친 것: 처음 실행 직후 큰 앨범 화면 시간이 0:00에 멈추던 문제, DAC가 시작하지 못할 때 오래 멈춰 있던 문제, Spotify 곡의 앨범 모드 배경색.</li><li><strong>Chrome · Edge 확장을 스토어에서</strong> — YouTube Music 확장 「Fidenne for YouTube Music」이 <a href="https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi">Chrome 웹 스토어</a>와 <a href="https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi">Edge 추가 기능</a>에 올라왔습니다. 개발자 모드 없이 설치하고, 업데이트는 브라우저가 알아서 합니다.</li></ul>
+<h3>0.8.2</h3>
+<ul><li><strong>다채널 입력</strong> — Music 앱 같은 재생 앱의 5.1 · 7.1 · 7.1.4 소리를 Fidenne Inlet 16ch로 받아, 다채널 입력 플러그인으로 2채널을 만들거나 다채널 출력 장치로 그대로 보냅니다(베타).</li><li><strong>필터 · DSD 패널</strong> — 재생 체인에서 필터 처리 방식과 종류 · 길이, DSD 변환 방식을 한 패널에서 고르고 길이 · 지연 · CPU를 숫자로 봅니다. 「따라감」은 「레이트 연동」으로 이름이 바뀌었습니다.</li><li><strong>설정 미리 보기</strong> — 테마 · 재생 캡슐 · 가사 표시 같은 화면 설정을 고르는 대로 그림으로 미리 봅니다.</li><li>세 서비스 홈이 더 빨리 열리고 메모리를 덜 씁니다. 쉬는 엔진을 브라우저 소리가 깨울 때 다른 앱의 DAC를 가로채던 문제 등을 고쳤습니다.</li></ul>
+<h3>0.8.1</h3>
+<ul><li><strong>앱에서 음량 조절</strong> — 본체 음량 조절이 없는 DAC에서도 켜면 앱이 DAC 앞에서 음량을 줄입니다(기본 꺼짐, 켜면 비트 퍼펙트가 아닙니다).</li><li><strong>좋아요</strong> — Apple Music · Spotify 곡도 같은 자리, 같은 조작으로 좋아요를 누릅니다.</li><li>앨범 모드의 아티스트 이름을 누르면 Apple Music 아티스트 페이지가 열리고, 앱 안 영상을 멈추면 음악도 같이 멈춥니다. 재생 체인에 컨볼루션 칩이 생겼습니다.</li><li>Fidenne 목록에서 곡이 바뀔 때 다른 곡이 잠깐 끼던 문제, Apple Music 보관함 추가가 멈추던 문제 등을 고쳤습니다.</li></ul></section>
+<section id="help" aria-labelledby="help-title"><h2 id="help-title">막히면 여기서 이어가세요</h2><p>소리가 나지 않으면 입력 · 출력 장치와 출력 방식을 먼저 확인하세요. 써 보시고 좋았던 점, 불편한 점, 안 되는 점은 앱의 도움말 › 「문제 알리기 · 의견 보내기」로 보내 주세요. 소리가 끊기거나 멈추는 문제는 이 창으로 보내 주시면 원인을 찾기가 훨씬 쉽습니다. 이상한 순간에 ⌃⌥⌘K를 누르면 그 시각을 진단 기록에 표시하고 같은 창이 열립니다.</p><p><strong>특히 도움이 되는 것:</strong> 쓰는 DAC 모델, 샘플 레이트가 바뀔 때 소리가 끊기는지, 처음에 헷갈렸던 곳. 도움말 › 「문제 알리기 · 의견 보내기」로 보내 주세요.</p><div class="resource-links"><a href="install.html">설치 · 사용 가이드</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/MANUAL.md">사용 설명서</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/HOW-TO.md">하고 싶은 일로 찾기</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/TROUBLESHOOTING.md">문제 확인</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/KNOWN_LIMITATIONS.md">알려진 한계</a><a href="mailto:fidenne.support@gmail.com">지원 메일</a></div></section>
+</main>
+<footer><p>Fidenne · 0.8.7</p><p>이 안내는 0.8.7의 기능을 설명합니다. 화면 속 앨범 · 곡 · 사람 이름과 표지, 가사는 모두 소개용으로 지어낸 것입니다. 실제 배포 여부와 설치 파일은 릴리스 페이지에서 확인하세요.</p><p>영어 · 일본어 번역은 AI로 작성했으며 원어민 검토 전입니다.</p></footer>
+</body>
+</html>

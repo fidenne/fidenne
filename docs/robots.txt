@@ -1,0 +1,7 @@
+# Crawlers read robots.txt only at the host root (https://fidenne.github.io/robots.txt).
+# This copy is published at /fidenne/robots.txt, where it is not honoured; it documents the intent.
+# Everything is allowed, so the default behaviour is already correct without it.
+User-agent: *
+Allow: /
+
+Sitemap: https://fidenne.github.io/fidenne/sitemap.xml

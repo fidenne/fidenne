@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <b>Public beta 1 · 0.8.6 — <a href="https://github.com/fidenne/fidenne/releases/latest">Download</a> · <a href="https://fidenne.github.io/fidenne/en/">Install and use guide</a></b>
+  <b>Public beta 1 · 0.8.7 — <a href="https://github.com/fidenne/fidenne/releases/latest">Download</a> · <a href="https://fidenne.github.io/fidenne/">Install and use guide</a></b>
 </p>
 
 <br>
@@ -56,6 +56,13 @@ The Playback Chain in the app shows at a glance which path is in use.
 
 <br>
 
+## What's new in 0.8.7
+
+- The line times you set in the Lyrics tab now apply to lyrics without timing too; a timed line is highlighted as the song plays and can be pressed to jump to it.
+- The Hangul pronunciation line for Japanese lyrics is written as it sounds and joined by phrase.
+- The first Collection notice appears once wherever you first open Collection. Until it had been seen, Apple Music plays were not counted, which left the **Bring back** and **Artists you found lately** shelves nearly empty; that is fixed.
+- Fixed: Apple Music restarting a song or going silent for about 5 seconds on a song change, the app freezing on quick −/+ presses in lyrics sync, the wrong edition's cover in Now Playing, the AutoEQ page staying on **Applied** after **Reset** or a hand edit, and the Track info tab keeping the previous song's people.
+
 ## What's new in 0.8.6
 
 **Rooms and convolution**
@@ -84,7 +91,7 @@ The full list of changes is on the [releases page](https://github.com/fidenne/fi
 
 ## Installation
 
-This is 0.8.6 of public beta 1. Install it like this.
+This is 0.8.7 of public beta 1. Install it like this.
 
 1. Download the `.dmg` file from the [releases page](https://github.com/fidenne/fidenne/releases/latest) of this repository.
 2. Open the `.dmg` and drag Fidenne into the **Applications** folder. Do not run it straight from the disk image or the Downloads folder (the Safari extension would not show).

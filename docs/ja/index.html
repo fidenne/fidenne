@@ -6,36 +6,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="MacのApple Music・Spotify・YouTube Music・音楽ファイルの音を整えてDACへ送る無料アプリ、Fidenneの紹介。">
-<title>Fidenne · Macで聴く音を、自分の耳に合わせて</title>
+<meta name="description" content="MacのApple Music・Spotify・YouTube Music・音楽ファイルの音を、EQ・クロスフィード・コンボリューションで整えてDACへ送る無料アプリ、Fidenne。">
+<title>Fidenne · MacでEQ・アップサンプリング・DSD、DACへ送る無料アプリ</title>
 <link rel="icon" href="../img/icon.png">
 <link rel="stylesheet" href="../style.css">
-<link rel="alternate" hreflang="ko" href="../index.html">
-<link rel="alternate" hreflang="en" href="../en/index.html">
-<link rel="alternate" hreflang="ja" href="../ja/index.html">
+<link rel="canonical" href="https://fidenne.github.io/fidenne/ja/">
+<link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/">
+<link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/">
+<link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/">
+<link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fidenne">
+<meta property="og:title" content="Fidenne · MacでEQ・アップサンプリング・DSD、DACへ送る無料アプリ">
+<meta property="og:description" content="MacのApple Music・Spotify・YouTube Music・音楽ファイルの音を、EQ・クロスフィード・コンボリューションで整えてDACへ送る無料アプリ、Fidenne。">
+<meta property="og:url" content="https://fidenne.github.io/fidenne/ja/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://fidenne.github.io/fidenne/img/0.8/eq-light-ja.png">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1285">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ</a>
 <header class="site-header" id="top">
 <a class="brand" href="#top"><img src="../img/icon.png" alt="" width="28" height="28">Fidenne</a>
 <nav aria-label="このページ"><a href="#sound">音</a><a href="#output">出力</a><a href="#listen">歌詞・動画</a><a href="#library">ライブラリ</a><a href="#terms">利用規約</a><a href="#install">はじめに</a><a href="install.html">インストールと使い方</a><a href="#privacy">プライバシー</a><a href="#changes">変更点</a></nav>
-<nav class="languages" aria-label="言語"><a href="../index.html" lang="ko" hreflang="ko">한국어</a><a href="../en/index.html" lang="en" hreflang="en">English</a><a href="../ja/index.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+<nav class="languages" aria-label="言語"><a href="../ko/index.html" lang="ko" hreflang="ko">한국어</a><a href="../index.html" lang="en" hreflang="en">English</a><a href="../ja/index.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
 </header>
 <main id="main">
 <div class="hero" aria-labelledby="hero-title">
-<p class="eyebrow">Fidenne · 0.8.6 · 公開ベータ</p><h1 id="hero-title">聴き慣れた音から、<br>自分の好みの音へ。</h1>
+<p class="eyebrow">Fidenne · 0.8.7 · 公開ベータ</p><h1 id="hero-title">聴き慣れた音から、<br>自分の好みの音へ。</h1>
 <p class="lead">Apple MusicやSpotify、YouTube Music、手元の音楽ファイルをいつもどおり再生すると、Fidenneがその音を受け取って整え、DACへ送ります。<br>再生はこれまで使っていたアプリがそのまま行うので、アカウントやライブラリを移す必要はありません。</p>
 <a class="button" href="https://github.com/fidenne/fidenne/releases/latest">ダウンロード<span aria-hidden="true"> ↗</span></a>
+<ul class="chips" aria-label="ひと目でわかる"><li>無料</li><li>Appleシリコン</li><li>macOS 15以降</li><li>Apple公証済み</li><li>ネイティブSwift + C++・Webランタイムなし・インストール後約80 MB・ダウンロード約36 MB</li></ul>
 <p class="requirements">AppleシリコンMac · macOS 15以降 · 外付けUSB DAC推奨</p><p class="small">Appleの公証を受けて配布しているので、ダウンロードしてそのまま開けます。料金も広告もありません。</p><p class="small">ひとりで作っているアプリなので、まだ直している部分があります。一度インストールすれば、それ以降はアプリ内でアップデートされます。</p>
-<figure class="screenshot-slot" id="shot-album">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/album-dark-ja.png"><img src="../img/0.8/album-light-ja.png" alt="アルバムモードで、ジャケットと歌詞を見ながら聴く画面" loading="lazy"></picture>
-</figure>
+<figure class="screenshot-slot" id="shot-eq">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/eq-dark-ja.png"><img src="../img/0.8/eq-light-ja.png" alt="EQページ" loading="lazy"></picture></figure>
 </div>
+<section id="path" aria-labelledby="path-title"><h2 id="path-title">音が通る道すじ</h2>
+<p>再生はこれまで使っていたアプリがそのまま行います。Fidenneはそのアプリが出す音を受け取って整え、DACへ渡します。</p>
+<ol class="path" aria-label="音の経路"><li><strong>再生アプリ</strong><span>Apple Music・Spotify・YouTube Music</span></li><li><strong>Fidenne Inlet</strong><span>またはシステムタップ。Inletは曲ごとのレートのまま受け取ります</span></li><li><strong>Fidenneエンジン</strong><span>EQ・Ostrum・クロスフィード・コンボリューション・Audio Unitプラグイン・フィルター</span></li><li><strong>お使いのDAC</strong><span>44.1 - 768 kHzのPCM、またはDSD</span></li></ol>
+<p class="small">このMacの音楽ファイルはFidenne内で再生され、エンジンからこの道すじに加わります。PCM Directはエンジンを通さず、再生アプリの音をそのままDACへ送ります。いまの経路がビット単位でそのままか、システムミキサーを通るかは、アプリの画面に表示されます。</p></section>
+<section id="cards" aria-labelledby="cards-title"><h2 id="cards-title">できること</h2>
+<div class="feature-grid">
+<article><h3>ヘッドホンと部屋</h3><p>公開されている測定データによるヘッドホン補正（最大32バンド）や、自分で組む最大256バンドのEQ。Room EQ Wizard・Equalizer APO・AutoEqのファイルも取り込めます。コンボリューションは4種類の部屋から選ぶか、自分のインパルス応答ファイルで部屋の響きを加えます。</p></article>
+<article><h3>空間と音色</h3><p>低音・広がり・音の幅を調整するOstrumのトーン調整、ヘッドホン向けのクロスフィード、好きな位置に入れられるAudio Unitプラグイン。Playback Chainで全段階をひと目で確認できます。</p></article>
+<article><h3>アップサンプリングとDSD</h3><p>選んだフィルターで44.1 kHzから768 kHzまで引き上げたPCM、またはDoPで送るDSD128・DSD256。何も通さずそのまま送ることもできます。</p></article>
+<article><h3>iPhoneリモコン</h3><p>Fidenne RemoteはApp Storeで無料です。再生中の曲を見ながら、手元で再生・音量・出力デバイス・サウンドプリセットを切り替えられます。</p></article>
+</div></section>
+<section id="permissions" aria-labelledby="permissions-title"><h2 id="permissions-title">Macに求めることと、その理由</h2>
+<ul><li><strong>管理者パスワード。</strong> 仮想オーディオデバイスのFidenne Inletをインストールするとき、macOSが管理者パスワードを一度尋ね、オーディオサービスを再起動するため、一瞬すべてのアプリの音が途切れます。何も再生していないときに行ってください。同じ場所から削除もできます。</li>
+<li><strong>画面とシステムオーディオの録音。</strong> Inletの代わりにシステムタップを選ぶと、macOSがこの権限を尋ねます。ほかのアプリの音を聞くための権限を、macOSがこう呼んでいます。Fidenneは音を受け取って処理するためだけに使い、録音やファイル保存はしません。拒否した場合は、システム設定 › プライバシーとセキュリティで有効にしてください。</li>
+<li><strong>Appleの公証。</strong> アプリは署名と公証を受けてから配布されます。ダウンロードはリリースページからだけにしてください。</li>
+<li><strong>外に出るもの。</strong> 解析ツールはありません。自分でオンにするか送信を押さない限り、Macの外には何も出ません。同意後のオンライン歌詞検索とMusicBrainzの情報、自分のキーで使うAI機能、自分で送る問題の報告が該当します。</li></ul></section>
 <section id="sound" aria-labelledby="sound-title"><h2 id="sound-title">音を自分の耳に合わせて</h2>
 <p>音づくりはEQから始まります。使っているヘッドホンを選ぶと、公開されている測定データをもとにそのヘッドホンに合う音に整えます。バンドをひとつずつ自分で調整することもできます。ほかのプログラムで使っていたEQの設定を取り込めるほか、「ボーカルを少し前に」のように好みの音を言葉で書くと、AIが設定をいくつか提案します。その中から気に入ったものだけを適用してください。</p>
 <p>低音や空間の広がり、音の幅を少しずつ調整するトーン調整（Ostrum）があり、ヘッドホンで聴いてもスピーカーのように聞こえるクロスフィードや、部屋の響きを加えるコンボリューションもあります。お持ちのAudio Unitプラグインを好きな位置に入れることもできます。音がどの段階を通って出ていくかは、ウインドウ下のPlayback Chainでひと目で確認できます。</p>
-<figure class="screenshot-slot" id="shot-eq">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/eq-dark-ja.png"><img src="../img/0.8/eq-light-ja.png" alt="EQページ" loading="lazy"></picture></figure></section>
+</section>
 <section id="output" aria-labelledby="output-title"><h2 id="output-title">DACまでの道のり</h2>
 <p>DACへ送るときは、より高いレートへ引き上げるアップサンプリングや、DSDに変換して送る方式を選べます。フィルターや変換方式も好みに合わせて設定できます。何も通さず、そのまま送る方式もあります。</p>
 <p>Apple Musicは曲ごとにサンプルレートが違いますが、Fidenne Inletで受け取ると、曲が変わるたびにDACをその曲のもとのレートへ自動で合わせます。処理を通さない方式で送れば、受け取った音を変えずにそのままDACへ渡します。5.1や7.1などのマルチチャンネルのファイルは、マルチチャンネル出力デバイスがあれば処理なしでそのまま送り、マルチチャンネル入力プラグインでヘッドホン向けの2チャンネルにして聴くこともできます。</p>
@@ -44,6 +71,9 @@
 <section id="listen" aria-labelledby="listen-title"><h2 id="listen-title">聴きながら、見るものも一緒に</h2>
 <p>歌詞が曲に合わせて流れ、翻訳や、日本語・中国語の歌詞の発音表記もいっしょに見られます。日本語の歌詞では、漢字の上に読み方（ふりがな）を小さく表示することもできます。歌詞は、お持ちのLRCファイルを関連付けるか、同意すればインターネットの歌詞データベース（LRCLIB）から探してきます。ほかのアプリを使っている間も、小さな歌詞ウインドウを表示しておけます。</p>
 <p>曲に合わせてミュージックビデオやライブ映像を一緒に再生でき、曲ごとに選んだ映像をこのMacに覚えておきます（Spotifyの曲を除く）。大きな画面で聴きたいときは、アルバムモードでジャケットや歌詞、曲の情報を切り替えながら見られます。</p>
+<figure class="screenshot-slot" id="shot-album">
+<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/album-dark-ja.png"><img src="../img/0.8/album-light-ja.png" alt="アルバムモードで、ジャケットと歌詞を見ながら聴く画面" loading="lazy"></picture>
+</figure>
 </section>
 <section id="library" aria-labelledby="library-title"><h2 id="library-title">ばらばらのライブラリをひとつに</h2>
 <p>3つのサービスのライブラリとプレイリストをひとつのアプリで開け（Spotifyは自分の開発者キー、YouTube Musicはブラウザ拡張機能で接続）、ミュージックフォルダのファイルもすぐに再生できます。聴いた記録は期間ごとにまとめて表示されます。この記録はそのMacにだけ残ります。</p>
@@ -66,7 +96,9 @@
 <li><h3>小さい音量で再生</h3><p>再生アプリで曲を選びます。Fidenneの出力方式を確認し、開始時の案内に従います。音が出ることを確認してから、DACやアンプの音量を少しずつ上げます。</p></li></ol></section>
 <section id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">送信する前に、自分で選ぶ</h2><ul><li>このサイトにはトラッカー・分析スクリプト・外部フォントはありません。アプリは取り込んだ音をファイルに保存したり、AI提供元へ送ったりしません。</li><li>オンライン歌詞検索は同意後に曲情報をLRCLIBへ送ります。AI翻訳は、同意した提供元へ歌詞と翻訳に必要な情報を送ります。</li><li>DSPヘルパーは希望の文と現在の音の設定など、依頼に必要な情報を送ります。音声や曲情報は送りません。送信前に内容を確認できます。</li><li>クラウドAIは自分で保存したAPIキーを使い、提供元の料金が発生する場合があります。リクエストだけで設定を自動適用することはありません。</li><li>曲の情報カードは、「探してみる」を押したあと、再生中の曲のタイトル・アーティスト・長さをMusicBrainzとWikidataへ送って情報を探します。コレクションは初めて開くときに確認し、オンにした場合だけアルバム名とアーティスト名をMusicBrainzへ送ります。どちらも設定でオフにできます。</li><li>開発者に届くのは、「問題の報告・ご意見」から自分で送信を押した問題の報告とご意見だけです。送信前に含まれる内容を確認でき、サーバーでは開発者が受け取った時点ですぐ、遅くとも90日後に削除されます。</li></ul><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.en.md">プライバシーポリシー (English)</a></section>
 <section id="changes" aria-labelledby="changes-title"><h2 id="changes-title">0.8.0以降の変更点</h2>
-<p>0.8.0をお使いだった場合は、アプリ内のFidenne › アップデートを確認…で、0.8.6まで一度にアップデートできます。各バージョンの詳しい内容は<a href="https://github.com/fidenne/fidenne/releases">リリースページ</a>にあります。</p>
+<p>0.8.0をお使いだった場合は、アプリ内のFidenne › アップデートを確認…で、0.8.7まで一度にアップデートできます。各バージョンの詳しい内容は<a href="https://github.com/fidenne/fidenne/releases">リリースページ</a>にあります。</p>
+<h3>0.8.7</h3>
+<ul><li><strong>時間のない歌詞にも自分のシンク</strong> — 歌詞タブで自分で合わせた行の時間が、時間のない歌詞にも適用されます。合わせた行は再生位置に合わせて強調され、押してその行へ移動できます。合わせていない行は、これまでどおり時間なしで表示されます。</li><li><strong>日本語の発音の行を聞こえるとおりに</strong> — ハングルの発音の行を、聞こえるとおりに、句のまとまりでつなげて表記します。語頭のか・た・ち・て・とは카・타・치・테・토、つは츠と表記します。</li><li><strong>コレクションの最初のお知らせをどこからでも1回</strong> — コレクションを最初に開く場所がどこでも（今日・クレジット・グループ・人のページ）、最初のお知らせのシートが1回表示されます。設定ですでに答えている場合はその答えを表示し、<strong>続ける</strong>を押しても答えは変わりません。このお知らせを見るまではApple Musicの再生がコレクションに数えられず、<strong>もう一度取り出す</strong>・<strong>最近知ったアーティスト</strong>の棚がほとんど空だった問題が解消されます。</li><li>修正：Apple Musicで曲が切り替わるときに最初からやり直しになったり5秒ほど音が止まったりする問題、歌詞シンクの−/+を素早く何度も押すとアプリが止まる問題、再生中のジャケットに同じ曲を収めた別の盤のものが出る問題、<strong>リセット</strong>やバンドの手直しのあともAutoEQのページが<strong>適用済み</strong>のままで<strong>適用</strong>が押せなかった問題、次の曲が始まったあとも曲情報タブに前の曲の人物の情報が残る問題。</li></ul>
 <h3>0.8.6</h3>
 <ul><li><strong>部屋で聴く</strong> — <strong>DSP › クロスフィード・コンボリューション</strong>のページは、上にクロスフィード、下にコンボリューションがある1ページになりました。部屋のカード4枚（<strong>小さな部屋</strong> · <strong>スタジオ</strong> · <strong>リビング</strong> · <strong>コンサートホール</strong>）か<strong>オフ</strong>を押すと、その部屋がすぐに聞こえます。部屋には左右の混ざりがすでに入っているのでクロスフィードはオフになり、<strong>クロスフィードをもう一度オンにする</strong>で戻せます。お持ちのIRファイルは<strong>自分のIRファイル</strong>でこれまでどおり使えます。</li><li><strong>再起動なしのコンボリューション</strong> — 再生中にコンボリューションをオンにしたり、部屋やIRファイルを変えたりしても、エンジンを再起動せずにすぐ反映します。</li><li><strong>ゲインが新しいファイルに合う</strong> — 新しいIRファイルを選ぶと、<strong>ゲイン</strong>がそのファイルの<strong>提案値</strong>に合わせられます。同じファイルを選び直したときは、自分で直した値を保ちます。</li><li><strong>歌詞の背景を映像全体に</strong> — <strong>動画の設定</strong>（歯車） › <strong>歌詞の背景</strong>で<strong>背景板</strong>と<strong>動画全体</strong>から選びます。<strong>動画全体</strong>は文字の後ろの板の代わりに映像そのものを暗くします。初期設定は<strong>背景板</strong>です。</li><li><strong>グループの提案を保存したときのお知らせ</strong> — コレクションのホームの<strong>グループの提案</strong>のタイルを押すと、「「…」グループを保存しました」と<strong>表示</strong>・<strong>取り消す</strong>・<strong>閉じる</strong>が出ます。</li><li>コンボリューションの拒否の文と、同じ警告が2回出る問題を直しました。ライブラリにない Apple Music のチャートの曲・アルバム・プレイリストは、Musicでそのページを開いてお知らせします。出力デバイスが開始で止まっているときも、停止がすぐ効きます。</li></ul>
 <h3>0.8.5</h3>
@@ -79,8 +111,8 @@
 <ul><li><strong>マルチチャンネル入力</strong> — ミュージックなどの再生アプリの5.1・7.1・7.1.4の音をFidenne Inlet 16chで受け取り、マルチチャンネル入力プラグインで2chにするか、マルチチャンネル出力デバイスへそのまま送ります（ベータ）。</li><li><strong>フィルター・DSDパネル</strong> — Playback Chainで、フィルターの処理方式・種類・長さと、DSDの変換方式をひとつのパネルで選び、長さ・レイテンシー・CPUを数値で確認できます。「追従」は「ソースに追従」に名前が変わりました。</li><li><strong>設定のプレビュー</strong> — テーマ・再生カプセル・歌詞の表示などの外観の設定を、選ぶとその場で絵でプレビューできます。</li><li>3つのサービスのホームがより速く開き、メモリの使用も減りました。スリープ中のエンジンをブラウザの音が起こしたとき、ほかのアプリのDACを横取りしてしまう問題なども修正しました。</li></ul>
 <h3>0.8.1</h3>
 <ul><li><strong>アプリで音量を調整</strong> — 本体に音量調整がないDACでも、オンにするとアプリがDACの手前で音量を下げます（既定はオフ、オンの間はビットパーフェクトではありません）。</li><li><strong>いいね</strong> — Apple Music・Spotifyの曲も、同じ場所、同じ操作でいいねできます。</li><li>アルバムモードのアーティスト名を押すとApple Musicのアーティストページが開き、アプリ内の動画を止めると音楽も一緒に止まります。Playback Chainにコンボリューションのチップが加わりました。</li><li>Fidenneのリストで曲が変わるときに別の曲が一瞬流れる問題、Apple Musicライブラリへの追加が止まる問題なども修正しました。</li></ul></section>
-<section id="help" aria-labelledby="help-title"><h2 id="help-title">困ったときは、ここから</h2><p>音が出ない場合は、まず入力・出力デバイスと出力方式を確認してください。使ってみて良かった点、不便な点、うまく動かない点は、アプリのヘルプ › 「問題の報告・ご意見」から送ってください。音が途切れたり止まったりする問題は、このウインドウから送っていただけると原因を探しやすくなります。おかしいと感じた瞬間に⌃⌥⌘Kを押すと、その時刻を診断記録に印として残し、同じウインドウが開きます。</p><div class="resource-links"><a href="install.html">インストールと使い方のガイド</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/MANUAL.md">マニュアル (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/HOW-TO.md">やりたいこと別ガイド (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/TROUBLESHOOTING.md">問題の確認 (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/KNOWN_LIMITATIONS.md">既知の制限事項 (English)</a><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></div></section>
+<section id="help" aria-labelledby="help-title"><h2 id="help-title">困ったときは、ここから</h2><p>音が出ない場合は、まず入力・出力デバイスと出力方式を確認してください。使ってみて良かった点、不便な点、うまく動かない点は、アプリのヘルプ › 「問題の報告・ご意見」から送ってください。音が途切れたり止まったりする問題は、このウインドウから送っていただけると原因を探しやすくなります。おかしいと感じた瞬間に⌃⌥⌘Kを押すと、その時刻を診断記録に印として残し、同じウインドウが開きます。</p><p><strong>特に助かる情報:</strong> お使いのDACの機種、サンプルレートが変わるときに音が途切れるか、最初に迷った場所。ヘルプ › 「問題の報告・ご意見」から送ってください。</p><div class="resource-links"><a href="install.html">インストールと使い方のガイド</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/MANUAL.md">マニュアル (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/HOW-TO.md">やりたいこと別ガイド (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/TROUBLESHOOTING.md">問題の確認 (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/KNOWN_LIMITATIONS.md">既知の制限事項 (English)</a><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></div></section>
 </main>
-<footer><p>Fidenne · 0.8.6</p><p>このガイドは0.8.6の機能を説明しています。画面に出てくるアルバム・曲・人物の名前、ジャケット、歌詞は、すべてこの紹介のために作ったものです。公開状況とインストールファイルはリリースページで確認してください。</p><p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p></footer>
+<footer><p>Fidenne · 0.8.7</p><p>このガイドは0.8.7の機能を説明しています。画面に出てくるアルバム・曲・人物の名前、ジャケット、歌詞は、すべてこの紹介のために作ったものです。公開状況とインストールファイルはリリースページで確認してください。</p><p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p></footer>
 </body>
 </html>

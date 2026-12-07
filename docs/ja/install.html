@@ -6,27 +6,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Fidenne 0.8.6のインストールと使い方ガイド。ダウンロードから初期設定、権限、SpotifyとYouTube Musicの接続、音の調整まで、画像つきで一歩ずつ説明します。">
-<title>Fidenne 0.8.6 · インストールと使い方ガイド</title>
+<meta name="description" content="Fidenne 0.8.7のインストールと使い方ガイド。ダウンロードから初期設定、権限、SpotifyとYouTube Musicの接続、音の調整まで、画像つきで一歩ずつ説明します。">
+<title>Fidenne 0.8.7 · インストールと使い方ガイド</title>
 <link rel="icon" href="../img/icon.png">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../install.css">
-<link rel="alternate" hreflang="ko" href="../install.html">
-<link rel="alternate" hreflang="en" href="../en/install.html">
-<link rel="alternate" hreflang="ja" href="install.html">
+<link rel="canonical" href="https://fidenne.github.io/fidenne/ja/install.html">
+<link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/install.html">
+<link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/install.html">
+<link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/install.html">
+<link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fidenne">
+<meta property="og:title" content="Fidenne 0.8.7 · インストールと使い方ガイド">
+<meta property="og:description" content="Fidenne 0.8.7のインストールと使い方ガイド。ダウンロードから初期設定、権限、SpotifyとYouTube Musicの接続、音の調整まで、画像つきで一歩ずつ説明します。">
+<meta property="og:url" content="https://fidenne.github.io/fidenne/ja/install.html">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://fidenne.github.io/fidenne/img/0.8/eq-light-ja.png">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1285">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ</a>
 <header class="site-header" id="top">
 <a class="brand" href="index.html"><img src="../img/icon.png" alt="" width="28" height="28">Fidenne</a>
 <nav aria-label="このページ"><a href="index.html">紹介</a><a href="#install">インストール</a><a href="#usage">使い方</a></nav>
-<nav class="languages" aria-label="言語"><a href="../install.html" lang="ko" hreflang="ko">한국어</a><a href="../en/install.html" lang="en" hreflang="en">English</a><a href="install.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
+<nav class="languages" aria-label="言語"><a href="../ko/install.html" lang="ko" hreflang="ko">한국어</a><a href="../install.html" lang="en" hreflang="en">English</a><a href="../ja/install.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
 </header>
 <main id="main">
 <div class="hero guide-hero" aria-labelledby="hero-title">
-<p class="eyebrow">Fidenne · 0.8.6 · 公開ベータ</p><h1 id="hero-title">インストールと使い方ガイド</h1>
+<p class="eyebrow">Fidenne · 0.8.7 · 公開ベータ</p><h1 id="hero-title">インストールと使い方ガイド</h1>
 <p class="lead">ダウンロードして最初の音が出るまで、そして使い方まで、画像を見ながら一歩ずつ進めます。</p>
-<a class="button" href="https://github.com/fidenne/fidenne/releases/latest">ダウンロード — インストールファイル（.dmg）<span aria-hidden="true"> ↗</span></a>
+<a class="button" href="https://github.com/fidenne/fidenne/releases/download/v0.8.7/Fidenne-0.8.7.dmg">ダウンロード — インストールファイル（.dmg）<span aria-hidden="true"> ↗</span></a>
 <p class="requirements">AppleシリコンMac · macOS 15以降 · 有線USB外付けDAC推奨</p>
 <p class="small">まだ公開ベータのため、変わる部分や修正中の部分があります。</p>
 <figure class="shot hero-shot"><picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.7/streaming-dark-ja.png"><img src="../img/0.7/streaming-light-ja.png" width="3024" height="1898" alt="Fidenneのストリーミング画面 — サイドバーのストリーミングの下にApple MusicとSpotify、マイプレイリスト（ジャケットは隠してあります）" loading="lazy" decoding="async"></picture></figure>
@@ -53,7 +65,7 @@
 <p class="eyebrow">インストール 3</p>
 <h3 id="i3-title">ダウンロード</h3>
 <p class="lead">インストールファイル（<code>.dmg</code>）は、Fidenneの公開ページのリリース欄から入手します。</p>
-<ol class="steps"><li><a href="https://github.com/fidenne/fidenne/releases/latest">リリースページ</a>（<code>github.com/fidenne/fidenne/releases</code>）で、いちばん上の最新の項目を開きます。</li><li><code>.dmg</code>で終わるファイルをクリックします。<code>.dmg</code>はMacでアプリをまとめて配布するディスクイメージファイルで、ダウンロードしたファイルは通常「ダウンロード」フォルダに入ります。</li><li>ダウンロードに時間がかかるときは、終わるまで待ちます。ファイルが開けない、または名前が違うときは、最新の項目かどうかをもう一度確認します。</li></ol>
+<ol class="steps"><li><a href="https://github.com/fidenne/fidenne/releases/latest">リリースページ</a>（<code>github.com/fidenne/fidenne/releases</code>）で、いちばん上の最新の項目を開きます。</li><li><code>Fidenne-0.8.7.dmg</code>をクリックします。<code>.dmg</code>はMacでアプリをまとめて配布するディスクイメージファイルで、ダウンロードしたファイルは通常「ダウンロード」フォルダに入ります。</li><li>ダウンロードに時間がかかるときは、終わるまで待ちます。ファイルが開けない、または名前が違うときは、最新の項目かどうかをもう一度確認します。</li></ol>
 <p class="note">アプリは署名と公証を経て配布されます。ほかの場所で入手したファイルは使わないでください。</p>
 </section>
 

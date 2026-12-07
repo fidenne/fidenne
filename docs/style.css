@@ -109,3 +109,14 @@ footer p:last-child { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+/* At-a-glance chips and the signal-path figure (home page). */
+.chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 0; margin: 20px 0 0; }
+.chips li { margin: 0; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.9rem; }
+.path { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; padding: 0; margin: 32px 0; counter-reset: step; }
+.path li { position: relative; margin: 0; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: flex; flex-direction: column; gap: 6px; }
+.path li + li::before { content: "→"; position: absolute; inset-inline-start: -26px; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 650; }
+.path span { color: var(--secondary); font-size: 0.9rem; }
+@media (max-width: 700px) {
+  .path { grid-template-columns: 1fr; gap: 28px; }
+  .path li + li::before { content: "↓"; inset-inline-start: 50%; top: -26px; transform: translateX(-50%); }
+}

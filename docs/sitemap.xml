@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://fidenne.github.io/fidenne/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/install.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/install.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/install.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/install.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ko/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/install.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/install.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/install.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/install.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ja/install.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/install.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/install.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/install.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/install.html"/>
+  </url>
+</urlset>

@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <b>공개 베타 1 · 0.8.6 — <a href="https://github.com/fidenne/fidenne/releases/latest">내려받기</a> · <a href="https://fidenne.github.io/fidenne/">설치 · 사용 안내</a></b>
+  <b>공개 베타 1 · 0.8.7 — <a href="https://github.com/fidenne/fidenne/releases/latest">내려받기</a> · <a href="https://fidenne.github.io/fidenne/ko/">설치 · 사용 안내</a></b>
 </p>
 
 <br>
@@ -55,6 +55,13 @@ PCM Direct 는 Fidenne 이 소리를 처리하지 않고 macOS 를 거쳐 곧바
 
 <br>
 
+## 0.8.7 에서 달라진 것
+
+- 가사 탭에서 직접 맞춘 줄 시간이 시간 없는 가사에도 적용됩니다. 맞춘 줄은 재생 위치를 따라 강조되고 눌러서 이동할 수 있습니다.
+- 일본어 가사의 한글 발음 줄을 소리 나는 대로 적고 구절 단위로 붙여 씁니다.
+- 컬렉션 첫 안내가 어디서 처음 열든 한 번 나옵니다. 이 안내를 보기 전에는 Apple Music 재생이 세어지지 않아 **다시 꺼내기** · **새로 알게 된 아티스트** 선반이 거의 비어 있던 문제가 풀립니다.
+- 고친 것: Apple Music에서 곡이 바뀔 때 다시 시작하거나 5초쯤 멈추던 문제, 가사 싱크 −/+ 를 빨리 누르면 앱이 멈추던 문제, 지금 재생 표지에 다른 판의 표지가 나오던 문제, **초기화** 뒤에도 AutoEQ 페이지가 **적용됨**으로 남던 문제, 곡 정보 탭에 앞 곡의 사람 정보가 남던 문제.
+
 ## 0.8.6 에서 달라진 것
 
 **방으로 듣기와 컨볼루션**
@@ -83,7 +90,7 @@ PCM Direct 는 Fidenne 이 소리를 처리하지 않고 macOS 를 거쳐 곧바
 
 ## 설치
 
-공개 베타 1 의 0.8.6 입니다. 다음 순서로 설치합니다.
+공개 베타 1 의 0.8.7 입니다. 다음 순서로 설치합니다.
 
 1. 이 저장소의 [릴리스 페이지](https://github.com/fidenne/fidenne/releases/latest)에서 `.dmg` 파일을 받습니다.
 2. `.dmg` 를 열고 Fidenne 을 **응용 프로그램** 폴더로 끌어 넣습니다. 디스크 이미지 안이나 다운로드 폴더에서 바로 열지 않습니다(Safari 확장이 보이지 않습니다).
