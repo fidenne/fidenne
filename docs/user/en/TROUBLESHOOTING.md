@@ -11,14 +11,14 @@ Fidenne is meant for a **wired USB DAC** connected directly to the Mac (an exter
 ## Try these first
 
 1. Check that the DAC is plugged in over USB without a hub and that the amp and DAC volume are up.
-2. If the window shows a notice or a red line in its header, do what the sentence says. If the **Turn the volume down before starting (음량을 낮추고 시작하세요)** notice is up, lower the volume and press **I turned it down, start (낮췄어요, 시작)**.
+2. If the window shows a notice or a red line in its header, do what the sentence says. If the **Turn the volume down before starting (음량을 낮추고 시작하세요)** notice is up, lower the volume and press **I turned it down, start (낮췄습니다, 시작)**.
 3. Check that the engine button on the bottom playback bar says **Running (실행 중)** and that the volume of the playing app (Apple Music, Spotify and so on) is not 0.
 4. Press **Playback Chain** in the window header and check that the **Output device (출력 장치)** line shows your DAC. If it shows another name or `not in the list` (`목록에 없음`), choose the output DAC again in **Input/Output · Diagnostics (입출력 · 진단)** in the sidebar.
 5. Stop playback, wait a few seconds and play again. If nothing changes, quit Fidenne and open it again. An output format used for the first time on a DAC takes a moment to start.
 
 ## 1. No sound
 
-- **Pressing play starts nothing** — a **Turn the volume down before starting (음량을 낮추고 시작하세요)** (or **Using ○○ for the first time (○○을 처음 씁니다)**) card is up in the Fidenne window. Lower the DAC and amp volume and press **I turned it down, start (낮췄어요, 시작)**. If the window is closed, open it from the menu bar icon.
+- **Pressing play starts nothing** — a **Turn the volume down before starting (음량을 낮추고 시작하세요)** (or **Using ○○ for the first time (○○을 처음 씁니다)**) card is up in the Fidenne window. Lower the DAC and amp volume and press **I turned it down, start (낮췄습니다, 시작)**. If the window is closed, open it from the menu bar icon.
 - **`Sending DSD (DoP) to <DAC> for the first time` (`<DAC>로 DSD(DoP)를 처음 보냅니다`)** — if the DAC manual lists **DoP** support, lower the volume and press **DAC accepts DoP · Start (DoP를 받는 DAC · 시작)**; if unsure, press **Play as PCM 24-bit (PCM 24-bit로 재생)**. Details: [Manual «7.2 DAC format check (formerly "Engine output format")»](MANUAL.md#72-dac-format-check-formerly-engine-output-format)
 - **Loud hissing or crackling when starting with DoP** — stop at once, press **Ask again (다시 묻기)** on the DoP line of Input/Output · Diagnostics › DAC format check, then switch the output method to PCM oversampling. That DAC cannot unpack DoP. If the DAC shows DSD but is silent, check that the DAC is not muted in macOS (Fidenne follows the DAC's mute).
 - **`Output was muted … (출력을 음소거했습니다 …)` in the window header** — the engine's output watchdog blocked a signal that cannot be in music. Stop and play again. If it repeats on the same song, turn EQ, Ostrum and Crossfeed off one at a time to see which one it is, and send a diagnostic. If it appears on ordinary music, turn off **Mute if a signal that isn’t music comes out (음악에 없는 신호가 나오면 음소거)** in Settings › Sound safety and tell us. Details: [Manual «1. First launch — the five-step first-run setup»](MANUAL.md#1-first-launch--the-five-step-first-run-setup)
@@ -88,6 +88,8 @@ Before the first playback, start with the DAC and amplifier volume low.
 - **The `The saved DAC is not visible… ` (저장된 DAC가 보이지 않습니다…) question appears after I press a song** — it appears when the saved output device is gone and a DAC of the same model is connected. It shows at the top of the window on every page (over Album Mode and the video page too). **Switch and Play (바꾸고 재생)** (or **Use <device> · Play (<장치 이름> 사용 · 재생)**) switches the saved output device to that one and plays the song you pressed again (also for an Apple Music or Spotify song pressed from a home card or tile, Play Next or a station; if that song is already gone from the screen only the engine starts, so press the song again); when the saved DAC is missing, this question is shown before a player is paused or the sound output is moved; **Cancel (취소)** changes nothing. After you switch, the notice that the DAC did not reconnect is cleared.
 
 ## 4. Music services
+
+Items about the Spotify account connection (Client ID, login, search, playlists) apply to Mac. Windows 0.1.0 has no Spotify account connection; sound processing, song information and lyrics still work in the Spotify tab for songs you play in the Spotify app.
 
 - **A service will not connect** — check that you are online. If you did not allow internet access at first setup, or Spotify, album art or squig.link do not work, turn the destination on in Settings › Privacy › Network destinations (네트워크 목적지). If the service shows `Not connected` (`연결 안 됨`) press **Connect… (연결하기…)**; if only the lists are empty, refresh.
 - **Play and track-skip buttons do nothing · `control failed` (`제어에 실패했습니다`)** — allow Fidenne to control Music and Spotify in System Settings › Privacy & Security › Automation. The first-play permission window is waited for until you answer it. If you passed it without allowing, you can turn it on in the same place later; after you return to Fidenne the `…접근을 허용해 주세요` (please allow access) notice goes away and the lists are read again. Before the first-run setup is over nothing is sent to Music or Spotify, so having no permission prompt until then is normal. Details: [Manual «3. Streaming page»](MANUAL.md#3-streaming-page)
@@ -180,3 +182,13 @@ Before the first playback, start with the DAC and amplifier volume low.
 5. In the text box write in a line or two what happened. The window fills in the app version and macOS version for you.
 
 Details: [Manual «10. Sending a Support File»](MANUAL.md#10-sending-a-support-file)
+
+### On the Windows version
+
+**Windows version** — You can also send from the app; email is the alternative.
+
+1. In **Settings › Diagnostics & feedback**, at the bottom under **Problems and feedback**, press **Report a Problem** (the **Report a Problem · Send Feedback** button under **Settings › General › Help** opens the same window). Pressing **Ctrl+Win+Alt+K** at the moment something goes wrong marks that time in the diagnostic record, even while another app is in front, and opens the same window (when diagnostic recording is on).
+2. Choose **Something went wrong**, describe the problem, check it with **Show what will be sent** and press **Send**. It goes only when you press it, encrypted so that only the developer can open it. An exit report goes only when you press **Send diagnostics**, and carries a minidump if one remains. If it could not be sent for lack of a connection, send it again with **Retry All Waiting Reports** (up to 7 days).
+3. By mail: **Other ways, such as email** › **Create Bundle and View Contents** saves the diagnostic bundle in your **Downloads** folder as `Fidenne-support-date-time.zip`. Find it in File Explorer with **Show .zip File**, attach it and send it to **fidenne.support@gmail.com** (**Send by Email** · **Copy Email Form** fill in the address, subject and form). If you cannot see the file, open "Downloads" in the list on the left of File Explorer.
+
+Details: [How-To Guide «20. Send a support file when something goes wrong»](HOW-TO.md#20-send-a-support-file-when-something-goes-wrong)

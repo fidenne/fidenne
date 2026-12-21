@@ -6,7 +6,118 @@
 
 [한국어](../MANUAL.md) | English | [日本語](../ja/MANUAL.md)
 
-## One-page summary
+Fidenne processes sound from music files or streaming apps and sends it to speakers or an external DAC. Browse your library, read lyrics and review your listening history.
+
+**Signal path**　Music file or app → processing (EQ, Ostrum, crossfeed, convolution) → output device. Check the playback chain to see which effects are active.
+
+[Windows · 0.1.0-Beta](#windows)　·　[Mac · 0.8.7](#mac)　·　[Installation guide](GUIDE.md)
+
+AI lyrics translation works for Spotify tracks too, without anything received through the Mac's Spotify connection: Windows sends the lyrics and the title, artist and length Windows shows, and Mac only the lyrics, title and artist LRCLIB returned.
+
+## Windows
+
+At first launch the app shows a **Terms of Use** window. You can use the app once you agree.
+
+### Installation
+
+Windows 11 x64 is supported. The installer cannot run on ARM or 32-bit PCs. No administrator privileges are required.
+
+When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.
+
+1. Download `Fidenne-0.1.0-Beta.14649-win-x64-distribution-setup.exe` from [Releases](https://github.com/fidenne/fidenne/releases).
+
+   35,407,413 bytes · SHA-256 `890877856c28fa88dc72d6b0aab72b2b8575e323cc83ad3aab8d1d21a248d1d4`
+
+2. Open the installer and follow the prompts.
+
+   This beta installer is unsigned, so Windows SmartScreen may display a warning. Verify that the file came from the official release, then select **More info → Run anyway**. If you cannot verify the source, do not run it.
+
+   <!-- shot-windows-smartscreen -->
+
+3. Select **Launch Fidenne** on the last screen. The app opens.
+
+### First launch
+
+1. Review the network options and select **OK**.
+2. In **Input/Output**, select your output device.
+3. Lower the DAC and amplifier volume, then confirm the volume prompt to start.
+4. Play a music file and listen for sound from the selected device.
+
+[Windows overview](https://fidenne.github.io/fidenne/windows.html#shot-windows-guide)
+
+### How to use Fidenne
+
+Choose an input under **Input/Output › How streaming sound is taken**. **Automatic** (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. **Whole system** includes other apps and notifications.
+
+- **App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too.
+- Apple Music plays inside Fidenne without VB-Cable. Streaming DSP requires VB-Cable, installed separately. If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.
+- To route Spotify or your browser through VB-Cable, set the app’s output to **CABLE Input** in the Windows volume mixer.
+
+- Songs you play in the Spotify app work in the Spotify tab with no account connection. Use the Chrome or Edge extension for YouTube Music. Apple Music opens inside Fidenne.
+- Press **Ctrl+Shift+L** for a separate lyrics window. Pick an LRCLIB version to edit lyrics, pronunciation and translations line by line.
+- In Listening Stories, copy a listening history card as an image to share it.
+
+[Windows processing view](https://fidenne.github.io/fidenne/windows.html#shot-windows-dsp)
+
+Fidenne supports shared and exclusive output to external DACs. In exclusive mode, Fidenne can convert audio to DSD and send it to a compatible DAC via DoP. AI lyrics translation requires your own API key.
+
+Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
+
+Open **Video** in album view to register a search site.
+
+### Updates
+
+To check manually, choose **Settings › General › About › Check for Updates…**. With GitHub access and automatic checks enabled, Fidenne checks every 4 hours. It checks about 30 seconds after launch if it has never checked automatically or the last automatic check was at least 4 hours ago. To stop automatic checks, turn off **Check for new versions automatically (every 4 hours)** in **Settings › Services & privacy › Network destinations**. Fidenne asks before installing and verifies the update signature first.
+
+**Before uninstalling**　Settings and library history are kept by default. Selecting the removal option deletes them too.
+
+### Unavailable features
+
+Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking.
+
+### Troubleshooting
+
+- **A local track won’t play** — This beta plays only FLAC, MP3 and WAV files from your computer. Fidenne cannot play M4A (AAC-LC or ALAC), M4B or MP4 audio (AAC-LC), DSF, DFF, Ogg Vorbis (.ogg) or Ogg Opus (.ogg or .opus). These files won’t appear as playable tracks in your library. Support for these formats is planned for 0.2.
+- **Silent stream** — Exclusive use of the same DAC may silence the app input. See [Known limitations](KNOWN_LIMITATIONS.md).
+- **Apple Music window missing** — Check that Microsoft Edge WebView2 Runtime is installed.
+- The Windows beta can also send diagnostics and feedback from the app. In **Settings › Diagnostics & feedback**, **Report a Problem** shows what will be sent, and it is encrypted and sent to the developer only when you press **Send**. A problem report carries the diagnostic bundle (records of numbers and codes, with no song names, file paths or accounts) plus your text and reply address; feedback carries only your text and reply address. An exit report also includes a minidump if one remains, and the window tells you before you send. The storage server deletes a report once the developer collects it, and after 90 days at the latest. If you do not want to send, just do not press **Send**; you can also create a support file under **Other ways, such as email** in the same window and attach it to an email. fidenne.support@gmail.com · [GitHub Issues](https://github.com/fidenne/fidenne/issues)
+- Diagnostic logging is on by default and stays on this PC. Turn it off in **Settings › Diagnostics & feedback**.
+
+## Mac
+
+### Installation
+
+Use an Apple silicon Mac running macOS 15 or later. Follow the [installation guide](GUIDE.md#mac) to open the .dmg, move Fidenne to Applications and launch it there.
+
+### First launch
+
+#### 1. First launch — the five-step first-run setup
+
+On first launch the "Fidenne First-Time Setup" (Fidenne 처음 설정) window appears. Move between steps with **Back (뒤로) / Next (다음)**.
+
+1. **The DAC your sound goes to (소리가 나갈 DAC)** — pick the output device. "Choose later" (나중에 고르기) also works. If the device does not show, plug in the DAC and refresh.
+   Use a USB DAC with its **USB mode on UAC 2.0** and **its own EQ off**. UAC 1.0 stops at 96 kHz, too low to carry DSD; an EQ inside the DAC computes the PCM again, so it cannot pass DSD (DoP) untouched and lowers the rates the DAC takes (the FiiO K15 stops at 192 kHz with its EQ on). Then DSD and the selected PCM 352.8 kHz output do not start (PCM works if you lower the output rate to one the DAC takes). Fidenne's own EQ works together with DSD. Fidenne processes the sound and sends it to built-in speakers · the 3.5 mm jack · Bluetooth · HDMI too without these settings; macOS mixes the result through its system mixer before sending it to the device ([§7.1](#71-independent-output-control--output-mode)).
+2. **How sound is captured (소리를 가져오는 방법)**
+   - **Fidenne Inlet** (recommended, chosen from the start) — receives the playback app's source rate as is. If it is not installed, press **Install… (설치…)**. macOS asks once for the administrator password and restarts the audio service, so all sound stops for a moment. You can also install it later on the Input/Output page.
+   - **System tap (시스템 탭)** — works right away without installing. Receives at 48 kHz.
+   - If you already use another loopback app, pick it later under **+ Other input device (+ 다른 입력 장치)** on the Input/Output page.
+3. **What macOS will ask (macOS가 물어볼 것들)** — permissions are not asked now; macOS asks when you first use that feature (system audio · microphone · automation · media library). The screen says when each is asked and what does not work if you decline. Until the first-run setup is over, nothing is sent to Music or Spotify, so neither the automation prompt nor Music launching by itself happens before then.
+4. **What Fidenne Does and Doesn’t Do (Fidenne이 하는 것 · 하지 않는 것)** — read what Fidenne uses, what it does and what it does not do (the same text as in [§0](#what-fidenne-does-and-does-not-do)).
+5. Review network access.
+
+**Did it work** — the same window shows the sidebar and a page, and the setup does not appear again on later launches.
+
+**The first time you play — the volume notice.** Each time the app starts, the first press of play shows one sheet "Turn the volume down before starting" (음량을 낮추고 시작하세요) **before** any sound. Turn the DAC · amplifier volume to 0 or very low, press **I turned it down, start (낮췄습니다, 시작)** (Return), then raise it slowly while listening. **Cancel (취소)** (Esc) starts nothing. It also appears once when you start with a DAC used for the first time ("First time using ○○", ○○을 처음 씁니다). The only place to turn this notice off is Settings › **Sound safety (소리 안전)**, and even then it asks once for a new DAC.
+
+**Output watch.** If a signal appears that music cannot produce (sound stuck at one extreme · large DC · a large inaudible ultrasonic signal), Fidenne mutes the rest of that playback and shows "Output was muted — …" (출력을 음소거했습니다 — …) at the window's top. Stop and play again to get sound back. Ordinary sound is not changed.
+
+**Internet.** Features that use the internet are turned on and off one by one in Settings › Privacy › **Network destinations (네트워크 목적지)**. With all of them off, receiving sound · DSP · DSD conversion · DAC output · file playback still work, and sound never leaves the Mac.
+
+**When startup fails twice in a row** — on the third start a `Startup recovery` (시작 복구) window appears. **Start Safely (안전하게 시작)** enters with the engine · capture · browser extension · auto-play connections off for this one run (`Starting safely`, 안전 시작 중, is shown) and does not erase any setting. The next run goes back to normal. **Create Diagnostics… (진단 만들기…)** builds the material to send from the diagnostics already saved, and **Start Anyway (그대로 시작)** starts normally. A forced quit after a normal start, quitting yourself, and a restart for an update are not counted as failures.
+
+### How to use Fidenne
+
+#### One-page summary
 
 **What Fidenne is** — a Mac app that refines the sound of the music app you already use with DSP and sends it to your external DAC. Choose EQ, Ostrum, crossfeed, filters and an output mode suited to your DAC, and check the sound’s path in Playback Chain. Control the service app you already use from Fidenne and view track information and lyrics alongside it (playback stays in each service’s own app). It can also process music files on this Mac. It needs an an **Apple silicon Mac with macOS 15 or later** is required, and an **external DAC** is recommended (Fidenne processes the sound and sends it to built-in speakers · AirPods · HDMI too).
 
@@ -31,11 +142,11 @@ The app's screens come in Korean, English and Japanese (English and Japanese are
 
 **Where to get help** — step-by-step tasks are in the [task-by-task instructions](HOW-TO.md), the first install is in the [install and use guide](GUIDE.md), when something fails see the [Troubleshooting Guide](TROUBLESHOOTING.md), questions you may have are answered in [Questions and answers](EXPLANATIONS.md), and what the app cannot do yet is in [Known limitations](KNOWN_LIMITATIONS.md). To report a problem, see [§10](#10-sending-a-support-file) and [Beta notice and where to report](#beta-notice-and-where-to-report). **[Experimental]** (〔실험〕) marks an option the app itself labels "experimental".
 
-## 0. At a glance
+#### 0. At a glance
 
 The path the sound takes: the sound of a playback app (received through Fidenne Inlet or the system tap) or the music files on this Mac → Fidenne (EQ · Ostrum · crossfeed · convolution/IR) → DSD (DoP) or PCM (44.1 to 768 kHz) → DAC. Fidenne processes PCM sound with EQ · Ostrum · crossfeed · filters and sends it to built-in speakers · the 3.5 mm jack · AirPods · HDMI too. macOS mixes the result through its system mixer before sending it to the device, so it is not bit-perfect (**via system mixer · not bit-perfect**). **PCM Direct** is playback app → macOS → DAC and does not pass through Fidenne.
 
-### What Fidenne does and does not do
+##### What Fidenne does and does not do
 
 It is built to follow each music service's terms and policies, and is changed when they change. It sets out what Fidenne uses to do what. The same text is the fourth step of the first launch, and you can read it again from the app menu › **What Fidenne Does and Doesn’t Do (Fidenne이 하는 것 · 하지 않는 것)**.
 
@@ -58,7 +169,7 @@ It is built to follow each music service's terms and policies, and is changed wh
 - It does not use what the Spotify Web API gives for cross-service track links · listening statistics · sending to other services.
 - No ads and no sales. No analytics · advertising SDK.
 
-### What Fidenne uses
+##### What Fidenne uses
 
 Fidenne is a free app made by an individual and is not affiliated with Apple, Spotify or Google. Apple Music is a trademark of Apple Inc., Spotify of Spotify AB and YouTube Music of Google LLC.
 
@@ -75,33 +186,9 @@ The full list is in [Privacy](../../../PRIVACY.en.md).
 
 **Window layout** — the sidebar contains Streaming, Local, Listening history, DSP, Input/Output · Diagnostics and Lyrics. ⌘1, ⌘2, ⌘3, ⌘4 and ⌘5 open Streaming, Local, Listening history, EQ and Input/Output · Diagnostics respectively. Changing sidebar order does not change these shortcuts. The gear-shaped **Settings… (설정…)** row at the bottom opens the Settings window, and the **GitHub** row opens the public repository page. The sidebar header shows only the name Fidenne; the version and build number are in the app menu › About Fidenne and in Settings › General. The window reopens at its last size and position, on the page you last viewed.
 
-## 1. First launch — the five-step first-run setup
+#### 2. Always visible — header · bottom playback bar · menus
 
-On first launch the "Fidenne First-Time Setup" (Fidenne 처음 설정) window appears. Move between steps with **Back (뒤로) / Next (다음)**.
-
-1. **The DAC your sound goes to (소리가 나갈 DAC)** — pick the output device. "Choose later" (나중에 고르기) also works. If the device does not show, plug in the DAC and refresh.
-   Use a USB DAC with its **USB mode on UAC 2.0** and **its own EQ off**. UAC 1.0 stops at 96 kHz, too low to carry DSD; an EQ inside the DAC computes the PCM again, so it cannot pass DSD (DoP) untouched and lowers the rates the DAC takes (the FiiO K15 stops at 192 kHz with its EQ on). Then DSD and the selected PCM 352.8 kHz output do not start (PCM works if you lower the output rate to one the DAC takes). Fidenne's own EQ works together with DSD. Fidenne processes the sound and sends it to built-in speakers · the 3.5 mm jack · Bluetooth · HDMI too without these settings; macOS mixes the result through its system mixer before sending it to the device ([§7.1](#71-independent-output-control--output-mode)).
-2. **How sound is captured (소리를 가져오는 방법)**
-   - **Fidenne Inlet** (recommended, chosen from the start) — receives the playback app's source rate as is. If it is not installed, press **Install… (설치…)**. macOS asks once for the administrator password and restarts the audio service, so all sound stops for a moment. You can also install it later on the Input/Output page.
-   - **System tap (시스템 탭)** — works right away without installing. Receives at 48 kHz.
-   - If you already use another loopback app, pick it later under **+ Other input device (+ 다른 입력 장치)** on the Input/Output page.
-3. **What macOS will ask (macOS가 물어볼 것들)** — permissions are not asked now; macOS asks when you first use that feature (system audio · microphone · automation · media library). The screen says when each is asked and what does not work if you decline. Until the first-run setup is over, nothing is sent to Music or Spotify, so neither the automation prompt nor Music launching by itself happens before then.
-4. **What Fidenne Does and Doesn’t Do (Fidenne이 하는 것 · 하지 않는 것)** — read what Fidenne uses, what it does and what it does not do (the same text as in [§0](#what-fidenne-does-and-does-not-do)).
-5. **Licence and internet access (라이선스와 인터넷 연결)** — below the full terms are four boxes: **Agree to All (전체 동의)** · **[Required] I agree to the terms of use ([필수] 이용 약관에 동의합니다)** · **[Optional] Use features that connect to the internet ([선택] 인터넷 연결 기능 사용)** · **[Optional] Diagnostic records for problem reports (kept on this Mac only) ([선택] 문제 제보용 진단 기록(이 Mac에만 저장))**. **Start (시작)** works only after the required box. Without the optional boxes playback still works; only features that use the internet are off. **Quit Without Agreeing (동의하지 않고 종료)** quits the app. You can change the choices later in Settings › Privacy.
-
-**Did it work** — the same window shows the sidebar and a page, and the setup does not appear again on later launches.
-
-**The first time you play — the volume notice.** Each time the app starts, the first press of play shows one sheet "Turn the volume down before starting" (음량을 낮추고 시작하세요) **before** any sound. Turn the DAC · amplifier volume to 0 or very low, press **I turned it down, start (낮췄어요, 시작)** (Return), then raise it slowly while listening. **Cancel (취소)** (Esc) starts nothing. It also appears once when you start with a DAC used for the first time ("First time using ○○", ○○을 처음 씁니다). The only place to turn this notice off is Settings › **Sound safety (소리 안전)**, and even then it asks once for a new DAC.
-
-**Output watch.** If a signal appears that music cannot produce (sound stuck at one extreme · large DC · a large inaudible ultrasonic signal), Fidenne mutes the rest of that playback and shows "Output was muted — …" (출력을 음소거했습니다 — …) at the window's top. Stop and play again to get sound back. Ordinary sound is not changed.
-
-**Internet.** Features that use the internet are turned on and off one by one in Settings › Privacy › **Network destinations (네트워크 목적지)**. With all of them off, receiving sound · DSP · DSD conversion · DAC output · file playback still work, and sound never leaves the Mac.
-
-**When startup fails twice in a row** — on the third start a `Startup recovery` (시작 복구) window appears. **Start Safely (안전하게 시작)** enters with the engine · capture · browser extension · auto-play connections off for this one run (`Starting safely`, 안전 시작 중, is shown) and does not erase any setting. The next run goes back to normal. **Create Diagnostics… (진단 만들기…)** builds the material to send from the diagnostics already saved, and **Start Anyway (그대로 시작)** starts normally. A forced quit after a normal start, quitting yourself, and a restart for an update are not counted as failures.
-
-## 2. Always visible — header · bottom playback bar · menus
-
-### 2.1 Page header
+##### 2.1 Page header
 
 The **Playback Chain** button next to the page name shows the order the sound passes — **source → capture → conversion → band → DSP → filter → output → device** — one line each, with the current values.
 
@@ -114,7 +201,7 @@ The **Playback Chain** button next to the page name shows the order the sound pa
 
 When something goes wrong, a red notice band appears at the window's top (for example `Playback stopped because the DAC was disconnected. Reconnect it, then press play.` — the DAC was disconnected, so playback stopped; reconnect it and press play). It closes by itself when the DAC comes back, or with ×.
 
-### 2.2 Bottom playback bar
+##### 2.2 Bottom playback bar
 
 The bar floats on every page. It is one row at any window width and its height never changes: service icon · album cover · track (title · heart / artist · album) · playback buttons (shuffle · previous · play/pause · next · repeat) | ⋯ · volume (speaker) · **Up next (다음 재생)**. In a narrower window the cover becomes square, and in a still narrower one shuffle and repeat leave the bar and move into the ⋯ menu. The engine switch and the output mode are not in the bar: they are in the **Playback Chain** pill at the right end of the page header (below).
 
@@ -150,7 +237,6 @@ The bar floats on every page. It is one row at any window width and its height n
 - For a track you started in the Music app, Fidenne reads which playlist · album it came from and shows the next tracks. If it cannot tell, **Continue this album (이 앨범 이어 듣기)** · **Back to the Fidenne list (Fidenne 목록으로 돌아가기)** · **Leave it to Apple Music autoplay (Apple Music 자동 재생에 맡기기)** appear.
 - When Music picks another track by itself, **`Song chosen by Apple Music Autoplay`** appears. The whole Fidenne list is in Music's playlist, so this does not happen before the list ends even with autoplay (∞) on; if it still does, turn autoplay (∞) off.
 
-
 **If Fidenne controls Apple Music playback, turn these off in the Music app**
 
 - **Autoplay (∞)** — the ∞ button above Music's Up Next. Music picks tracks only after the Fidenne list has ended (with "When the current list ends, continue with Apple Music autoplay" (현재 재생 목록이 끝나면 Apple Music 자동 재생으로 이어 듣기) on, it carries on from there).
@@ -158,7 +244,7 @@ The bar floats on every page. It is one row at any window width and its height n
 - **Song transitions (AutoMix · Crossfade)** — Music › Settings › Playback. Overlapping tracks blur when a track changes, so track changes and rate matching can go wrong.
 - Things that change the sound first (**Sound Check** · **Equalizer** · **Sound Enhancer**) are best turned off too; they change the sound before Fidenne shapes it.
 
-### 2.3 Lyrics
+##### 2.3 Lyrics
 
 When a track plays, the lyrics panel shows its lyrics. Internet lyrics (lrclib.net) need your consent once — "Agree and Search" (동의하고 찾기) / "Don’t Send" (보내지 않음). Only the title · artist · album · length are sent.
 
@@ -182,7 +268,7 @@ When a track plays, the lyrics panel shows its lyrics. Internet lyrics (lrclib.n
 - **Previous Translations** — when **Retry AI Translation** changes a translation, the one from before stays in **Previous Translations**. Choose one (`Restore a previous translation?`) to bring it back, and Undo cancels that. Lines you edited yourself change with it, and if you use an AI provider the cost of requests already made is not refunded.
 - Even when an app spells a track differently (a Korean artist name · "- Remastered" etc.), it finds the lyrics if the title · length and the artist or album match. Another person's song with only the same title and length is not shown.
 
-### 2.4 Menu bar icon · menus
+##### 2.4 Menu bar icon · menus
 
 - **Menu bar icon** (waveform) — status · start · stop · play/pause · open window · output device · **EQ presets ▸** (the last five; choosing one is heard at once) · quit. Start · stop are the same as the engine switch.
 - **Sleep Timer (취침 타이머)** — in the Playback menu, the menu bar menu and the playback bar's menu, choose **15 · 30 · 45 · 60 min · When This Song Ends (이 곡이 끝나면) · Custom… (직접 입력…)** (1 to 720 minutes). At the end it pauses once, like pressing pause yourself (the sound fades as that service's pause does); it never plays again or clears the queue. While time remains the menu title reads `Sleep Timer · ○ min left`; **Turn Off Timer (타이머 끄기)** ends it. Pausing or playing yourself does not cancel it, and quitting the app removes it. The same for the three services and Local.
@@ -196,13 +282,13 @@ When a track plays, the lyrics panel shows its lyrics. Internet lyrics (lrclib.n
   **⌘S** saves the Equalizer or Ostrum on screen, and **⌘F** goes to the page's search field on Library · Listening History, otherwise to the Music search field.
   The keys that turn EQ · Ostrum on and off are heard at once but do not save.
 
-### 2.5 Explanations · how to read graphs · glossary
+##### 2.5 Explanations · how to read graphs · glossary
 
 - The line under a section title says what that feature does. Pressing **ⓘ** at its end opens a bubble: when to use it · what to put in · what changes · the cost. **Esc** or a click outside closes it.
 - **Glossary (n) (용어 풀이)** in an explanation shows that part's terms, and **Show the whole glossary (용어집 전체 보기)** shows all of them, including IR (impulse response), convolution and true stereo. Under each graph the axes and line names are always visible; **ⓘ** at the end of that line explains each line, how to read it and what the graph cannot tell.
 - Numbers in the app come from measurements, and the app never judges that a setting makes the sound better.
 
-### 2.6 Handling knobs · sliders · EQ points
+##### 2.6 Handling knobs · sliders · EQ points
 
 The first time you open Equalizer and Ostrum, a tip **Using the EQ** · **Using the knobs** appears next to the control once. To see it again: **Help › Show controls**, or Settings › Controls and shortcuts › **Show tips again (팁 다시 보기)**.
 
@@ -219,7 +305,7 @@ The first time you open Equalizer and Ostrum, a tip **Using the EQ** · **Using 
 - **Streaming page back · forward** — the ‹ › buttons, ⌘[ ⌘], a sideways trackpad swipe and the **mouse side buttons** (back · forward) all make the same step. The side buttons work only while the Fidenne window is in front.
 - **⌘Z / ⇧⌘Z** — step back and forward through changes made on the DSP page (one whole drag is one step). Undone values are heard at once.
 
-### 2.7 Track menu — ⋯ and right-click
+##### 2.7 Track menu — ⋯ and right-click
 
 Wherever a track is a row (Music · Up next · Library · Listening History), **⋯** at the row's end or a **right-click** opens the same menu. Items that cannot be done for that row are not shown.
 
@@ -232,7 +318,7 @@ Spotify tracks have **Open in Spotify (Spotify에서 열기)** · **Copy link**.
 **Choosing rows** — a row in a track list is selected by one click (no playback); a double-click or Return plays it. The ▶ that appears when you point at a row plays with one click. ⌘-click adds or removes one, ⇧-click selects a range, and typing jumps to that title. With several rows selected, the menu keeps only items that fit many tracks (**Add to Playlist** only when they are from the same service). In Fidenne lists and Up next, Delete removes and ⌘Z undoes; in lists a service owns (Apple Music · Spotify · YouTube Music) Delete does nothing. The same for the three services and Local.
 
 <a id="3-music-page"></a>
-## 3. Streaming page
+#### 3. Streaming page
 
 Where you search and open Apple Music · Spotify · YouTube Music in one place.
 
@@ -260,7 +346,7 @@ Where you search and open Apple Music · Spotify · YouTube Music in one place.
 
 **Connecting Spotify (optional)** — even without a key, when you pick a track in the Spotify app Fidenne shapes its sound and shows the current track. Search · playlists · playback control turn on only with **the key of your own Spotify developer app** and a Spotify Premium account, whose terms you agreed to.
 
-The connection screen shows `By connecting, you agree to Section 9 (Spotify) of the Terms of Use.`; if you connected earlier, the same notice appears once. Information from Spotify is kept only on this Mac, for up to 30 days. **Disconnect (연결 해제)** asks for confirmation and then deletes tokens immediately and hides Spotify information on this Mac (Spotify tracks in listening history, Fidenne lists, track links and caches) for four days before deleting it. Reconnect within four days to restore remaining data, or use **Erase All Now (지금 모두 지우기)** to erase it immediately. Tracks heard through Spotify are left out of the listening statistics, and the explicit mark (`E`) that Spotify supplies shows in the same place as for the other services. No button is placed on a Spotify cover; press the cover to open it. Spotify covers on the home and in listening history are fetched one song at a time; a song whose cover could not be fetched stays a grey placeholder and is tried again. A refused cover request does not block reading your Spotify library. Closing the login window part-way through connecting leaves an already-connected account connected.
+Information from Spotify is kept only on this Mac, for up to 30 days. **Disconnect (연결 해제)** asks for confirmation and then deletes tokens immediately and hides Spotify information on this Mac (Spotify tracks in listening history, Fidenne lists, track links and caches) for four days before deleting it. Reconnect within four days to restore remaining data, or use **Erase All Now (지금 모두 지우기)** to erase it immediately. Tracks heard through Spotify are left out of the listening statistics, and the explicit mark (`E`) that Spotify supplies shows in the same place as for the other services. No button is placed on a Spotify cover; press the cover to open it. Spotify covers on the home and in listening history are fetched one song at a time; a song whose cover could not be fetched stays a grey placeholder and is tried again. A refused cover request does not block reading your Spotify library. Closing the login window part-way through connecting leaves an already-connected account connected.
 
 1. Press **Open developer dashboard (개발자 대시보드 열기)** in the connection window (press the dot beside Spotify on the Streaming page, or **Connect (연결하기)** on the Spotify screen) and create an app.
 2. Put the address shown in the box into that app's Redirect URI (the **Copy (복사)** button beside it).
@@ -276,7 +362,7 @@ After connecting you see "Refresh playback permission (재생 권한 갱신)" ·
 **The end of a list** — in a list Fidenne holds, Next on the last song goes to the first and Previous on the first goes to the last. Pressing play on a list that finished by itself starts it from the beginning, and a list that ends by itself still stops. YouTube Music plays a Fidenne list's songs to the end and moves to the next. To carry on after the list with YouTube Music autoplay, turn on **When the current playlist ends, continue with YouTube Music autoplay** on the list.
 
 <a id="4-library-page"></a>
-## 4. Local page
+#### 4. Local page
 
 Where you listen to music files on this Mac. Formats read: WAV · AIFF · FLAC · ALAC · AAC · MP3 · Opus (when macOS can read it). `.ogg` · `.oga` do not play yet.
 
@@ -297,10 +383,11 @@ Where you listen to music files on this Mac. Formats read: WAV · AIFF · FLAC �
 **YouTube Music playlists** collect not on this page but in `Streaming › YouTube Music › My playlists`. There are two ways in — opening a list screen in the browser ([§8.1](#81-using-youtube-music-chrome-extension)) and a Google Takeout file ([§4.1](#41-importing-youtube-music-playlists)). Fidenne never walks the YouTube Music site by itself. What you can do on an imported track row:
 
 - **Kind** — each track is seen as a song · `Music video` · `Music-related video` · `Not music` · `Unknown type`. By default **only `Not music` is left out**.
+
 - **Include · exclude** — the button at the row's end. Turn on **Show filtered (걸러진 것 보기)** to see left-out tracks too. Your choices stay even when you import again.
 - **Track menu** — **Open in YouTube Music (YouTube Music에서 열기)** · **Copy link** · add to / remove from a playlist. These tracks play in a YouTube Music tab.
 
-### 4.1 Importing YouTube Music playlists
+##### 4.1 Importing YouTube Music playlists
 
 Imports YouTube Music playlists and library songs from a **Google Takeout** file. Fidenne asks nothing on the internet and reads only the file you received.
 
@@ -317,7 +404,7 @@ Imports YouTube Music playlists and library songs from a **Google Takeout** file
 - Importing the same list again replaces it. **Delete…** removes only the list imported into Fidenne.
 
 <a id="collection-tab"></a>
-## Collection tab
+#### Collection tab
 
 **Collection** (⌘6), the first row of the sidebar, is where you bring back albums and people you already own. It reads your Local, Apple Music and YouTube Music libraries, and the Local and Streaming pages and playback stay as they are. Pick **Home** or **Credits** on the bar at the top (⌃Tab and ⌃⇧Tab also move between them); the gear at the right end of the bar (**Collection settings**) opens the Collection tab of Settings.
 
@@ -335,11 +422,12 @@ Imports YouTube Music playlists and library songs from a **Google Takeout** file
 
 **Look up information** — the first time the Collection is used, the sheet **Look up information about your albums and artists** appears once. The **Look up at MusicBrainz** switch is shown off; only if you turn it on and press **Continue** are album names and artist names sent to MusicBrainz (listening history, file paths and accounts are not sent); nothing is sent before you press **Continue**. Pressing **Continue** with it off is an answer too, and you are not asked again; you can turn it on any time in Settings › Collection. You can change the switch at any time there; turning it off stops further lookups and keeps what was fetched. **Erase…** under **Erase fetched information** deletes the fetched information from this Mac.
 
-## 5. Listening History page
+#### 5. Listening History page
 
 Where you see what you listened to on this Mac. Nothing is uploaded automatically; you can only export it yourself.
 
 - **What counts as one play** — while Fidenne is open, 30 seconds of actual playback or half the track (whichever is shorter). Nothing is recorded while the app is closed.
+
 - **Entries removed from Home** — a song hidden with **Remove from History** on the music home page is still counted in this page's statistics. To remove it from statistics too, use **Delete listening history** below.
 - **Local files** — only the tags (title · artist · album) are kept; file paths · folder names · file names are not.
 - **Export** — JSON · CSV (the chosen source only). **Delete** — **Delete listening history (청취 기록 지우기)** in the fold **History settings and counting rules (기록 설정과 집계 기준)** → **Delete all (모두 지우기)**. This cannot be undone. Turning off **Keep listening history on this Mac (이 Mac에 청취 기록 저장)** stops recording.
@@ -347,14 +435,14 @@ Where you see what you listened to on this Mac. Nothing is uploaded automaticall
 - **Spotify-provided lists (Spotify 에서 제공한 목록)** — switch the tab to see Spotify's own top tracks · top artists (period **4 weeks · 6 months · 1 year**) and recently played, as Spotify gives them. You must be connected with your own Client ID; Fidenne computes no counts · shares · genres from this list and discards it when you leave the screen. The order is not play-count order. Pressing a row opens that track in Spotify (**OPEN SPOTIFY**).
 
 <a id="6-dsp-page"></a>
-## 6. DSP pages
+#### 6. DSP pages
 
 Choose a page such as **EQ**, **Ostrum** or **Crossfeed** in the sidebar’s **DSP** group. The input rate is shown in the header (the last playback rate while stopped). The Response graph is above the controls; open **Advanced** to edit individual bands.
 
 - **Changes are heard at once; save (⌘S) to keep them for the next launch.** The same for EQ and Ostrum. Edits stay when you visit another page and come back.
 - Button and field names, notices and warnings follow the language the app is set to (English here); product terms such as Ostrum and PCM Direct stay as they are. DSP is heard only on outputs Fidenne processes (DSD · PCM oversampling); PCM Direct does not pass through it.
 
-### 6.1 Response graph
+##### 6.1 Response graph
 
 The lines are **Target (타깃)** (orange dashes, the goal) · **My headphone (내 헤드폰)** (grey, the measurement) · **After correction (보정 뒤)** (the darkest line = my headphone + EQ + Ostrum) · **EQ curve (EQ 곡선)** (blue; the band points sit on it), and the **More (더 보기)** menu has EQ + Ostrum · Ostrum. Fitting the EQ means bringing **After correction** onto **Target**.
 
@@ -367,7 +455,7 @@ The lines are **Target (타깃)** (orange dashes, the goal) · **My headphone (�
   - A correction that changes bands happens only when you press **Apply fix (보정 적용)** in **Suggest a fix… (보정 제안…)**. The window opens on **Industry practice (업계 관례)** (lower the Preamp only); **Improved (개선)** (the smallest change to the bands that make the overflowing boost or steep slope) is used only when you pick it (it opens on Improved when industry practice cannot remove what was found). See the table of bands that change and press **Apply fix (보정 적용)** to change them. Improved trims the curve, so the sound may differ from what you wanted. **Undo fix (보정 되돌리기)** goes back once.
   - The only automatic part is **Prevent clipping — lower Preamp automatically (클리핑 막기 — Preamp 자동 낮춤)** (off by default). When on, it lowers only the Preamp as much as needed when the sum goes over 0 dB, and never changes a band.
 
-### 6.2 Equalizer
+##### 6.2 Equalizer
 
 Turn EQ on and off with **Turn On EQ (EQ 켜기)** on the EQ page. Choose saved settings in **My EQ**, or headphones and a target in **AutoEQ**. The save row contains **Revert to Saved (저장본으로 되돌리기)**, **Reset** and **Save** (⌘S).
 
@@ -389,7 +477,7 @@ Turn EQ on and off with **Turn On EQ (EQ 켜기)** on the EQ page. Choose saved 
 - **EQ method** — **Parametric** (default, no delay) / **Minimum phase (Minimum Phase)** / **Linear Phase** (about 0.2 s delay, from the next playback start). With linear phase, **Linear Phase length** chooses the length. Which sounds better has never been checked.
 - If the engine cannot build the EQ at that rate, an orange line says so and it plays without EQ (the saved EQ stays). Right after turning EQ off it may sound a little quieter for 0.1–0.3 s before coming up — this prevents a loud jump.
 
-### 6.3 Ostrum
+##### 6.3 Ostrum
 
 Fidenne's tone shaper for bass · presence · width · harmonics together. Knobs are heard as you move them; to keep them, press **Save** (⌘S) in the header.
 
@@ -414,7 +502,7 @@ Fidenne's tone shaper for bass · presence · width · harmonics together. Knobs
 - **Neutral Tune** leaves out Bass · Presence and uses only Width · Harmonics · Output. **ⓘ** beside each item gives when to use it and the cost.
 - While the Bass compression is pressing down, the graph shows a faint purple hatching and `Compressing −x dB`.
 
-### 6.4 Crossfeed
+##### 6.4 Crossfeed
 
 When left and right sound too far apart on headphones, it mixes in a little of the other side.
 
@@ -427,7 +515,7 @@ When left and right sound too far apart on headphones, it mixes in a little of t
 - The **My settings (내 설정)** menu saves · loads · deletes the current values by name (up to twenty). **ⓘ** under the knobs says which way to turn when the sound feels stuck inside your head · when left and right feel too narrow.
 - Turned on together with Ostrum's Width, "Width is being adjusted in two places" appears. The two partly cancel each other in the same band.
 
-### 6.5 Headphone ▾ · Target ▾ (the Auto EQ row of Equalizer) · Advanced — files · treble · Generative AI (collapsible)
+##### 6.5 Headphone ▾ · Target ▾ (the Auto EQ row of Equalizer) · Advanced — files · treble · Generative AI (collapsible)
 <a id="65-headphone---target--the-auto-eq-row-of-equalizer--advanced--files--treble--llm-collapsible"></a>
 
 Where an EQ is made automatically to fit a headphone measurement. On the EQ page, choose **My headphones (내 헤드폰)** and **Target (목표)** in **AutoEQ**. Band editing is in **Advanced (고급)**.
@@ -449,7 +537,7 @@ At the top of the DSP page's EQ section, **My EQ** (pick a saved EQ) and **AutoE
   - **Treble (Auto fit)** — how far to correct the treble (all · none above the boundary · half above 6–8 kHz etc.). Applied when you press Apply.
   - **Refine with generative AI (생성형 AI로 다듬기)** — **Copy text for the AI (AI에 줄 글 복사)** or export a file, refine it in the generative AI you use (ChatGPT · Claude etc.), paste the answer and press **Import the pasted answer (붙여 넣은 답 가져오기)**. The app sends nothing.
 
-### 6.6 Bands · Strength · Auto fit (the Auto EQ row of Equalizer) · What auto fit did (collapsible)
+##### 6.6 Bands · Strength · Auto fit (the Auto EQ row of Equalizer) · What auto fit did (collapsible)
 <a id="66-auto-fit-the-auto-eq-row-of-equalizer--auto-fit--refinement-collapsible"></a>
 
 - **Bands** — the number of bands. AutoEQ offers **10 · 16**, while Advanced offers **5 · 10 · 15 · 32** and **Other** (1–32). 10 is the default. If a narrow wiggle remains at 4–8 kHz after fitting, raise it to 12–16 and fit again.
@@ -458,11 +546,11 @@ At the top of the DSP page's EQ section, **My EQ** (pick a saved EQ) and **AutoE
 - **What auto fit did (자동 맞춤이 한 일)** (fold) — one sentence per band (for example "3 kHz 부근 4.0 dB 줄임 — 중고역 …", cut 4.0 dB near 3 kHz — upper mids …) and the error figures. It is not a judgment that the sound is good.
 - With Ostrum on, Auto fit fits only the EQ, so the **After correction** line may look off the target.
 
-### 6.7 The A/B button's panel — A/B · ABX · Auto Bypass · Loop · Level-matched Comparison (음량 맞춤)
+##### 6.7 The A/B button's panel — A/B · ABX · Auto Bypass · Loop · Level-matched Comparison (음량 맞춤)
 
 A/B · ABX · Auto Bypass · Loop comparison is **hidden in this beta** — the DSP page shows no A/B button. It comes back once it is fixed ([Known limitations](KNOWN_LIMITATIONS.md)).
 
-### 6.8 Convolution (IR) page
+##### 6.8 Convolution (IR) page
 
 Open **Convolution (컨볼루션)** in the sidebar's **DSP** group to apply an IR (impulse response) file to music. You can use a correction IR or a four-channel BRIR.
 
@@ -472,7 +560,7 @@ Open **Convolution (컨볼루션)** in the sidebar's **DSP** group to apply an I
 - After editing **Gain (게인)**, press **Apply (적용)** or Return. **Suggested value (제안값)** applies the suggested gain immediately. **Response peak · suggested gain · gain ceiling** come from the engine. The ceiling uses **the full response from 0 Hz through Nyquist plus a 1 dB margin**, beyond the display graph's range. The suggestion leaves 0.2 dB of headroom against that response bound. The IR itself is not automatically normalized.
 - While the IR is actually being applied, **Compare without the IR, at the same latency (IR 없이 같은 지연으로 비교)** removes just the IR for comparison. Convolution is the last PCM processing stage, after EQ · Ostrum · crossfeed and before the modulator. The IR is converted to the engine rate if needed. Turning it on adds about 24–49 ms of latency; check the panel for actual latency and processing state.
 
-### 6.9 Plug-in page
+##### 6.9 Plug-in page
 
 On the **Plug-in (플러그인)** page in the sidebar's **DSP** group, put Audio Unit (AU) effect plug-ins in the path the sound takes. Changes are heard from the next playback; when off, the sound passes through unchanged.
 
@@ -490,9 +578,9 @@ On the **Plug-in (플러그인)** page in the sidebar's **DSP** group, put Audio
 
 **How to tell it worked** — during playback the card shows `Working · Delay ○ ms`, and the plug-in chip in Playback Chain is on.
 
-## 7. Input/Output · Diagnostics Page
+#### 7. Input/Output · Diagnostics Page
 
-### 7.1 Independent output control · Output mode
+##### 7.1 Independent output control · Output mode
 
 Choose one of three in **Output method (출력 방식)** at the top of the page (**PCM Direct** · **PCM oversampling (PCM 오버샘플)** · **DSD**). A line on each card says what the sound passes through, and a **Settings used (쓰는 설정)** line says which settings that mode reads. The detailed values (filter · DSD conversion · PCM · headroom) are in the **Advanced (고급)** fold; a row the current mode does not use stays greyed and keeps its saved values.
 
@@ -527,7 +615,7 @@ The chosen output mode stays for the next launch. DSD · PCM oversampling are re
 
 - **Output DAC** — choose · refresh · reconnect. Devices that take none of the engine's PCM rates (44.1 to 768 kHz), or have no 2-channel format (most dongles · 4- and 8-channel interfaces · some monitors), get `· PCM Direct only` after the name; DSP and library playback do not work on them and they play only in PCM Direct. Fidenne processes the sound and sends it to built-in speakers · AirPods · HDMI too, so they do not get this mark; macOS mixes the result through its system mixer before sending it to the device. A USB DAC plugged into another port is still recognised; when unsure it asks once: **Use as the same device (같은 장치로 쓰기)** / **Use as a different device (다른 장치로 쓰기)**.
 
-### 7.2 DAC format check (formerly "Engine output format")
+##### 7.2 DAC format check (formerly "Engine output format")
 
 A table of which formats your DAC takes (DSD128 · DSD256 · PCM 24 · 16-bit). Each shows **Confirmed (확인됨)** (✓) · **Refused by the engine (엔진이 거절함)** (⚠ + reason) · **Not yet checked** · **Unknown (모름)**, remembered per DAC.
 
@@ -541,7 +629,7 @@ A table of which formats your DAC takes (DSD128 · DSD256 · PCM 24 · 16-bit). 
 - It starts even if another app is using the DAC. If that app does not let go, `<app> has not released the DAC, so exclusive control could not be taken. …` shows once and it does not retry. Meanwhile the other app's sound may move to the Mac speakers.
 - If `The DAC playback path stopped inside macOS. Unplug and replug the USB cable, or restart Fidenne.` appears, unplug and replug the USB cable or restart Fidenne ([Troubleshooting Guide](TROUBLESHOOTING.md)).
 
-### 7.3 Streaming-app autoplay · Input and output devices
+##### 7.3 Streaming-app autoplay · Input and output devices
 
 **After the engine starts (엔진 시작 후)** — what to do when the engine turns on. **Auto-detect (자동 감지)** starts no track and follows the app that is playing (for browser sound, keep this and play in the browser). **Apple Music** · **Spotify** play that app's current item, **YouTube Music (browser)** sends ▶ to the open tab. **No autoplay (자동재생 안 함)** only turns the engine on. When Music and Spotify play at once, Fidenne follows the one started last and pauses the other.
 
@@ -554,7 +642,7 @@ A table of which formats your DAC takes (DSD128 · DSD256 · PCM 24 · 16-bit). 
 
 **Apple Music source rate** — the input rate follows each Apple Music track's source rate. Fidenne remembers on this Mac the rate of tracks you played, so next time they start at the right rate. For a track heard for the first time, the first sound is held briefly (usually under 1 s, at most 2 s) until the rate is known. Spotify does not report its source rate, so it is set to 44.1 kHz. A YouTube Music tab plays at YouTube Music's rate (the value this Mac remembered, or 48 kHz) and does not stay at the rate of the song before it — when the engine runs at another rate and you start YouTube Music in the tab, it restarts once, and it does not restart for the next song in the same tab.
 
-### 7.4 Filter · Modulator · Output gain (card) — sound settings for the DSD path
+##### 7.4 Filter · Modulator · Output gain (card) — sound settings for the DSD path
 <a id="74-filter--modulator--output-gain-card--sound-settings-of-the-dsd-path"></a>
 
 The sound settings are in **Input/Output · Diagnostics › Advanced**. Open **Filter**, **DSD conversion**, **PCM**, **Headroom** or **Buffer** separately. Recommendations and **Save Current Settings as a Preset…** are in the **Sound presets** card.
@@ -571,14 +659,14 @@ The **Recommended combinations N (추천 조합 N개)** fold in the **Where shal
 - **Current selection guide (현재 선택 가이드)** — what the chosen filter changes, where to listen, what it costs, and its frequency response graph.
 - If the Precise modulator needed stabilising, it shows the count and suggests "Switch to Safe" · "Switch to DSD256".
 
-### 7.5 Playback Chain · Actual behavior · Diagnostics
+##### 7.5 Playback Chain · Actual behavior · Diagnostics
 
 - **Playback Chain › Filter · Output panels** — the **Filter** row's panel first picks the processing method (Basic SRC · Extended long-tap · Ultra long-tap); the fold **Change type · length (종류 · 길이 바꾸기)** holds **Type (종류)**, **Length (길이)** and the **Follow source (레이트 연동)** switch. It shows **length · latency · CPU** figures and a **Back to recommended (추천 필터로)** button, and choosing while playing shows `Playback stops briefly and restarts to change the filter`. The **Output** row's panel picks the **Conversion method (변환 방식)** (Safe · Precise) and the fold **Experimental features (실험 기능)** (CLANS · Trellis · Dither) in one place; changing while playing stops playback briefly and restarts it. When Trellis stopped playback because it could not finish in time, press **Restart with Precise (정밀로 다시 시작)**. Both change only what you choose.
 
 - **Playback Chain** card — the same as in the window header ([§2.1](#21-page-header)). If "Output was stopped safely." appears, press **Reconnect DAC (DAC 다시 연결)**.
 - **Actual behavior · diagnostics (실제 동작 · 진단)** (fold) — requested and actual rate, remaining headroom, estimated output delay, dropped-sound · underrun counts. The delay is a software estimate, not a measurement of the DAC's analogue output.
 
-## 8. Settings Window
+#### 8. Settings Window
 
 Open it with **⌘,** · **Settings… (설정…)** in the app menu · the **Settings…** row at the bottom of the sidebar. Changes apply at once and stay for the next launch.
 
@@ -592,13 +680,14 @@ Open it with **⌘,** · **Settings… (설정…)** in the app menu · the **Se
 - **Privacy (개인정보)**
   - **YouTube Music** — Connect with browser extensions (Safari · Chrome · Edge) (브라우저 확장과 연결 (Safari · Chrome · Edge)) (for the Chrome · Edge connection, off by default; Safari is separate) · **Open extension folder (확장 폴더 열기)** ([§8.1](#81-using-youtube-music-chrome-extension)).
   - **Lyrics internet search (가사 인터넷 검색)** — lrclib.net on/off in **Lyrics source (가사 출처)** in the sidebar's **Lyrics** tab (the **Change in Lyrics Tab ›** link on the network-destination row here also goes there).
-  - **AI lyrics translation (AI 가사 번역)** — found in the collapsed **AI provider settings** under **Translation steps (번역 단계)** in the sidebar's **Lyrics** tab. Off by default. **Provider (제공자)** (one of Anthropic Claude · OpenAI · Google Gemini) · **Model (모델)** · **API key (API 키)** (your own key; **Save Key** save · **Delete Key** delete; kept only in this Mac's login keychain) · **Turn on AI lyrics translation (AI 가사 번역 켜기)** · **Use a daily request limit (하루 요청 상한 사용)** · **Request size (요청 크기)** · **Test connection… (연결 시험…)** · **Delete all AI translations… (AI 번역 전부 지우기…)**. Pressing **Turn On** shows a confirmation that says what goes where: the lyric lines and the title · artist go directly to the provider you chose. Charges go to your own API account, and the connection test counts as one request. With AI translation enabled and translation lines visible, a request is made after the track settles; connection tests and retries also make requests. Charges from the AI provider are settled between you, the owner of the key, and the provider, and request counts and charges include per-track requests made while translation is enabled. The developer does not bear the charges for requests you pressed. This does not apply when an error in the app sends requests you did not press. When a request cap (daily or monthly) is reached the app says so on screen and continues with on-device translation, and it says so once at 80 % of a cap. A failed request is never retried automatically, stored translations are reused, and asking again for the same song within 10 minutes sends nothing. After 3 provider errors in a row it stops for the day. We recommend setting a monthly spending limit in your provider's console. Translations are for your own listening on this Mac; if you publish lyrics or translations elsewhere, that is your responsibility. Lyrics remain the property of their rights holders.
+  - **AI lyrics translation (AI 가사 번역)** — for Spotify tracks only the lyrics, title and artist LRCLIB returned are sent (without an LRCLIB lyric, the Mac's own translation takes over). Found in the collapsed **AI provider settings** under **Translation steps (번역 단계)** in the sidebar's **Lyrics** tab. Off by default. **Provider (제공자)** (one of Anthropic Claude · OpenAI · Google Gemini) · **Model (모델)** · **API key (API 키)** (your own key; **Save Key** save · **Delete Key** delete; kept only in this Mac's login keychain) · **Turn on AI lyrics translation (AI 가사 번역 켜기)** · **Use a daily request limit (하루 요청 상한 사용)** · **Request size (요청 크기)** · **Test connection… (연결 시험…)** · **Delete all AI translations… (AI 번역 전부 지우기…)**. Pressing **Turn On** shows a confirmation that says what goes where: the lyric lines and the title · artist go directly to the provider you chose. Charges go to your own API account, and the connection test counts as one request. With AI translation enabled and translation lines visible, a request is made after the track settles; connection tests and retries also make requests. Charges from the AI provider are settled between you, the owner of the key, and the provider, and request counts and charges include per-track requests made while translation is enabled. The developer does not bear the charges for requests you pressed. This does not apply when an error in the app sends requests you did not press. When a request cap (daily or monthly) is reached the app says so on screen and continues with on-device translation, and it says so once at 80 % of a cap. A failed request is never retried automatically, stored translations are reused, and asking again for the same song within 10 minutes sends nothing. After 3 provider errors in a row it stops for the day. We recommend setting a monthly spending limit in your provider's console. Translations are for your own listening on this Mac; if you publish lyrics or translations elsewhere, that is your responsibility. Lyrics remain the property of their rights holders.
     The provider list also has **Translate on this Mac (Apple Intelligence) (Mac 안에서 번역 (Apple Intelligence))**, which translates with the Apple model on this Mac and needs no key. The lyrics never leave the Mac and it costs nothing; it needs macOS 26 or later, an Apple silicon Mac and Apple Intelligence turned on. When it cannot be used it is dimmed with the reason, and even with no provider chosen it is used first, automatically, when it is available.
+
   - **Network destinations (네트워크 목적지)** — each internet destination on and off, with what goes out · when · what is lost when off.
   - **Apple Music** — **Use Fidenne playlists for track transitions (곡 넘김을 Fidenne 플레이리스트로)** (on by default, [§2.2](#22-bottom-playback-bar)).
   - **Beta diagnostics log (베타 진단 기록)** (whether to record diagnostics for problem reports automatically) · **Licences · third-party notices (라이선스 · 제3자 고지)** (read in the app with **View… (보기…)**).
 
-### 8.1 Using YouTube Music (Chrome extension)
+##### 8.1 Using YouTube Music (Chrome extension)
 
 Listen to YouTube Music in Safari, Chrome or Edge. The sound is received by Fidenne Inlet and goes to Fidenne; the extension adds **track info and control** — the track shows in the bottom bar, and the bar's play · pause · next · previous control that tab. This is an **experimental feature** and may stop working when YouTube Music changes its pages. If another service is playing and a YouTube Music tab starts by itself (autoplay · resume), Fidenne stops that tab and leaves the song you were hearing (`Stopped a YouTube Music tab that started playing by itself — the song you were hearing is unchanged`, "stopped a YouTube Music tab that started playing by itself — your song is unchanged"). When you press play in that page yourself, or play a YouTube Music song from Fidenne, YouTube Music takes over the sound.
 
@@ -632,7 +721,7 @@ The store is the easiest way — install **Fidenne for YouTube Music** from the 
 - What passes is the track name · artist · album · length · position · queue · album art and the like, only inside this Mac. Developer-mode install is the way for Chrome and Edge, and Safari's extension is inside the app ([Using Safari](#using-safari)).
 - **Saving** — **Save to YouTube Music** in an album's header presses the save control on the open album page once ([§3](#3-streaming-page)). With an old extension only **Open in YouTube Music** shows instead of saving; do **After updating the app** above.
 
-#### Using Safari
+###### Using Safari
 
 The Safari extension is bundled with Fidenne. Turn on **YouTube Music (experimental)** in Settings › General and allow the extension in Safari. The **Connect with browser extensions (Safari · Chrome · Edge)** switch controls Chrome and Edge; Safari connects separately.
 
@@ -643,11 +732,21 @@ The Safari extension is bundled with Fidenne. Turn on **YouTube Music (experimen
 
 **How to tell it worked** — when you play a track on music.youtube.com, the bottom bar shows it. Safari 18.4 or later is required. The Fidenne app can be in the Applications folder or in the Applications folder inside your home folder (not an app opened from inside the .dmg or from the Downloads folder). Safari can put an unused extension to sleep; if the bar stops, reload that tab once. **After Fidenne updates**, Safari reloads the extension; Fidenne reloads an open YouTube Music tab that is not playing sound once, and leaves a tab that was playing sound alone, so reload that tab once (⌘R). If the link is out of step, a line under the extension row on the music page says `Safari is playing sound but its extension is not linked to Fidenne · If it is a YouTube Music tab, reload that tab` or `The Safari extension is linked but its YouTube Music tab is not answering · Reload that tab`. A quiet Safari that you are not using gets no message.
 
-### 8.2 YouTube Music app window — not available now
+##### 8.2 YouTube Music app window — not available now
 
 Logging in to YouTube Music inside a Fidenne window is not available now. Use YouTube Music through the extension in [§8.1](#81-using-youtube-music-chrome-extension). If you once logged in through that window, quit Fidenne and delete the leftover web storage in Terminal with `rm -rf ~/Library/WebKit/*/WebsiteDataStore/5c0f7e2a-3b1d-4e8f-9a6c-2d7b8e1f4a90`, then sign out under "Your devices" in your Google account.
 
-## 10. Sending a Support File
+### Updates
+
+Choose **Fidenne › Check for updates…**. If an update is available, review the changes and choose to install it. Fidenne verifies the signature and reopens.
+
+### Unavailable features
+
+The public Mac release cannot isolate a single streaming app. It captures system audio, which can include notifications from other apps.
+
+### Troubleshooting
+
+#### 10. Sending a Support File
 When something goes wrong, or you have something to say, you can send it to the developer from one window. You do not need a mail app or an attachment.
 
 1. Press **Help › Report a Problem or Send Feedback…**. The same button is in Settings › General › Help on the **Problems and feedback** line, and a small **Report a Problem** button sits on lines that tell you something failed, such as an output that would not start. If you press ⌃⌥⌘K at the moment something goes wrong, the same window opens on **Something went wrong**, with the time you pressed on the first line of the text box.
@@ -665,7 +764,7 @@ When something goes wrong, or you have something to say, you can send it to the 
 - **Please do not post the diagnostics bundle in a GitHub issue.** The app sends only when you press **Send**, and whether to send by mail is up to you. Reports and bundles you send may be read with AI tools (Anthropic’s Claude and others) ([Privacy](../../../PRIVACY.en.md)). **Export support diagnostics…** in the Diagnostics menu makes the same bundle.
 - What to write along with it is in [Troubleshooting Guide §9](TROUBLESHOOTING.md#9-if-that-still-does-not-work--what-to-collect-and-send).
 
-## Beta notice and where to report
+#### Beta notice and where to report
 
 Fidenne is in **public beta**. Download it from `https://github.com/fidenne/fidenne/releases`. It needs an Apple silicon Mac and macOS 15 or later.
 

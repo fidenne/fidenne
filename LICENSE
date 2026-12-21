@@ -59,7 +59,8 @@ Cover Art Archive 같은 공개 자료에서 가져오며, 그 자료에는 각 
 
 12. 본인 키로 쓰는 AI
 가사 번역이나 DSP 도우미처럼 사용자가 직접 넣은 키로 외부 AI 서비스를 쓰면, 그 이용에는 해당 서비스의 약관과
-요금이 적용되고 요금은 사용자가 냅니다. 키는 이 Mac 의 로그인 키체인에만 저장되며 iCloud 로 동기화하지 않습니다.
+요금이 적용되고 요금은 사용자가 냅니다. 키는 이 기기의 보안 저장소(Mac 은 로그인 키체인, Windows 는 Windows 자격 증명
+관리자)에만 저장되며 다른 기기로 동기화하지 않습니다.
 
 아래 영어 번역과 일본어 번역은 읽는 편의를 위한 것입니다. 번역과 뜻이 다르면 위의 한국어 본문을 따릅니다.
 
@@ -132,8 +133,9 @@ source's own terms of use apply to that data. The accuracy of that content is no
 
 12. AI with your own key
 If you use an external AI service with a key you enter yourself, as in lyric translation or the DSP assistant, that
-use is governed by the service's own terms and pricing, and you pay any charges. The key is stored only in this Mac's
-login keychain and is not synced to iCloud.
+use is governed by the service's own terms and pricing, and you pay any charges. The key is stored only in this device's
+secure store (the login keychain on a Mac, Windows Credential Manager on Windows) and is not synced to other
+devices.
 
 This English translation is provided for convenience. Where the two texts differ in
 meaning, the Korean text above prevails.
@@ -203,7 +205,7 @@ Wikidata、Wikipedia、Cover Art Archive などの公開データから取得し
 
 12. ご自身のキーで使う AI
 歌詞の翻訳や DSP アシスタントのように、ユーザーが自分で入力したキーで外部の AI サービスを使う場合、その利用には
-該当サービスの規約と料金が適用され、料金はユーザーが負担します。キーはこの Mac のログインキーチェーンにのみ保存され、
-iCloud とは同期されません。
+該当サービスの規約と料金が適用され、料金はユーザーが負担します。キーはこのデバイスの安全な保管場所
+(Mac ではログインキーチェーン、Windows では Windows 資格情報マネージャー)にのみ保存され、他のデバイスとは同期されません。
 
 この日本語訳は読みやすさのためのものです。韓国語の本文と意味が異なる場合は、上の韓国語の本文に従います。

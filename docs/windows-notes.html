@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 The Aural Authors -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Fidenne Windows 0.1.0 notes · What is included and known limits</title>
+  <meta name="description" content="Fidenne for Windows 0.1.0-Beta: download and verification, what is and is not included, the Spotify account connection, and known limits.">
+  <link rel="canonical" href="https://fidenne.github.io/fidenne/windows-notes.html">
+  <link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows-notes.html">
+  <link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows-notes.html">
+  <link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/windows-notes.html">
+  <link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows-notes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fidenne">
+  <meta property="og:title" content="Fidenne Windows 0.1.0 notes · What is included and known limits">
+  <meta property="og:description" content="Fidenne for Windows 0.1.0-Beta: download and verification, what is and is not included, the Spotify account connection, and known limits.">
+  <meta property="og:url" content="https://fidenne.github.io/fidenne/windows-notes.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:image" content="https://fidenne.github.io/fidenne/img/0.1/windows-guide-light-en.png">
+  <meta property="og:image:width" content="1680">
+  <meta property="og:image:height" content="1250">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fidenne Windows 0.1.0 notes · What is included and known limits">
+  <meta name="twitter:description" content="Fidenne for Windows 0.1.0-Beta: download and verification, what is and is not included, the Spotify account connection, and known limits.">
+  <meta name="twitter:image" content="https://fidenne.github.io/fidenne/img/0.1/windows-guide-light-en.png">
+  <link rel="icon" href="img/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="img/icon.png" alt="" width="28" height="28">
+        <span class="brand-wordmark">Fidenne</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main">
+        <a class="nav-link" href="index.html">Home</a><a class="nav-link" href="windows.html"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a><a class="nav-link" href="install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a><a class="nav-link" href="android.html">Android</a><a class="nav-link" href="help.html">Help</a>
+      </nav>
+
+      <div class="header-utilities">
+        <nav class="lang-switch" aria-label="Language">
+          <a class="lang-link" href="ko/windows-notes.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="windows-notes.html" hreflang="en" lang="en" aria-current="page">English</a><a class="lang-link" href="ja/windows-notes.html" hreflang="ja" lang="ja">日本語</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark" data-label-dark="Dark" data-label-light="Light">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="theme-toggle-text">Dark</span>
+        </button>
+        <details class="mobile-nav">
+          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></summary>
+          <div class="mobile-nav-panel">
+            <ul class="mobile-nav-list"><li><a class="nav-link" href="index.html">Home</a></li><li><a class="nav-link" href="windows.html"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a></li><li><a class="nav-link" href="install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a></li><li><a class="nav-link" href="android.html">Android</a></li><li><a class="nav-link" href="help.html">Help</a></li></ul>
+            <nav class="mobile-nav-langs" aria-label="Language"><a class="lang-link" href="ko/windows-notes.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="windows-notes.html" hreflang="en" lang="en" aria-current="page">English</a><a class="lang-link" href="ja/windows-notes.html" hreflang="ja" lang="ja">日本語</a></nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="platform-win"><span class="legacy-anchor" id="main"></span>
+
+    <section class="hero hero-guide">
+      <div class="container">
+        <p class="eyebrow">Windows · 0.1.0 · Notes</p>
+        <h1 id="hero-title">Windows 0.1.0 notes</h1>
+        <p class="lead"><span class="sent">The first public (beta) Windows version of Fidenne, with screens built anew for Windows.</span><span class="sent">Windows versions are numbered separately from the Mac's and start at 0.1.0.</span></p>
+        <nav class="toc-nav" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <ul class="toc-list"><li><a href="#download">Download and requirements</a></li><li><a href="#smartscreen">When installing: the "Windows protected your PC" screen</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#platforms">Platform status</a></li><li><a href="#included">What is included</a></li><li><a href="#not-included">What is not in this version</a></li><li><a href="#spotify">Spotify account connection</a></li><li><a href="#limits">Known limits and a request</a></li><li><a href="#unchecked">Not yet checked</a></li><li><a href="#translation">Translation notice</a></li></ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container step-list">
+        <article class="step-card" id="download">
+          <div class="step-header"><h3>Download and requirements</h3></div>
+          <p>Fidenne is an independent app. It is neither affiliated with nor endorsed by Spotify, Apple or YouTube. All trademarks belong to their respective owners and are used solely for identification.</p>
+<p><b>Download</b>　<a href="https://github.com/fidenne/fidenne/releases" target="_blank" rel="noopener">Releases<span aria-hidden="true"> ↗</span></a></p>
+<ul><li><code>0.1.0-Beta (15281)</code> · <code>Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe</code> · 35,575,322 bytes</li><li>SHA-256 <code>2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210</code></li></ul>
+<p>Run <code>Get-FileHash .\Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe</code> in PowerShell and compare the result with the SHA-256 above. If they differ, do not install the file.</p>
+<p><b>You need</b>: Windows 11, 64-bit (x64), is recommended and is the only supported system. Fidenne may also run on Windows 10, but some features may not work there and Windows 10 is not supported. There is no 32-bit (x86) version and no ARM version. The installer installs only on x64 Windows; it does not install on ARM PCs. No administrator rights (it installs into your user folder). Apple Music needs the Microsoft Edge WebView2 Runtime (included with Windows 11).</p>
+        </article>
+        <article class="step-card" id="smartscreen">
+          <div class="step-header"><h3>When installing: the "Windows protected your PC" screen</h3></div>
+          <p>This beta installer is unsigned. If Windows SmartScreen warns you, choose <b>More info → Run anyway</b> only after verifying that the file came from the official release.</p>
+        </article>
+        <article class="step-card" id="highlights">
+          <div class="step-header"><h3>Highlights</h3></div>
+          <ul><li><b>App only</b> captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too.</li><li><b>Lyrics editing</b>: find a song per service, pick an LRCLIB version, then fix the original, pronunciation and translation line by line. Lyrics can also open in their own window (Ctrl+Shift+L).</li><li><b>Listening stories</b>: see your listening history as cards and copy them as pictures to share.</li><li><b>Apple Music inside the app</b>: open and play Apple Music in a screen inside Fidenne (uses Microsoft Edge WebView2).</li><li><b>Automatic updates</b>: updates inside the app from the first version (see "What is included" below).</li></ul>
+        </article>
+        <article class="step-card" id="platforms">
+          <div class="step-header"><h3>Platform status</h3></div>
+          <div class="table-wrap"><table><thead><tr><th scope="col">Platform</th><th scope="col">Version</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Windows</td><td>0.1.0-Beta</td><td>Public beta (this version)</td></tr><tr><td>Mac</td><td>0.8.7</td><td>Public beta</td></tr><tr><td>Fidenne Remote (iPhone · iPad)</td><td>App Store</td><td>Connect on the same network as your Windows PC or Mac</td></tr></tbody></table></div>
+        </article>
+        <article class="step-card" id="included">
+          <div class="step-header"><h3>What is included</h3></div>
+          <ul><li>The sound processing (EQ, Ostrum, crossfeed, convolution/IR) and the playback chain.</li><li>The library (albums, artists, songs, playlists and more) and listening history.</li><li>Local file playback and external DAC output (shared and exclusive modes). In exclusive mode, Fidenne can convert audio to DSD and send it to a compatible DAC via DoP.</li><li>The Spotify tab (songs you play in the Spotify app, no account connection), YouTube Music (Chrome / Edge extension) and Apple Music (a web view inside the app) screens and connections.</li><li>Choose an input under <b>Input/Output › How streaming sound is taken</b>. <b>Automatic</b> (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. <b>Whole system</b> includes other apps and notifications.</li><li>Lyrics and AI lyrics translation (with your own API key).</li><li>Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in <b>Settings › Services &amp; privacy</b> and pair your device.</li><li>Open <b>Video</b> in album view to register a search site.</li><li>Korean, English and Japanese screens. The Installation &amp; User Guide has a Windows section.</li><li>Uninstalling keeps your settings and library records by default; ticking "Also remove my settings, library records, sign-ins and cookies" deletes them together with sign-ins and cookies.</li><li>To check manually, choose <b>Settings › General › About › Check for Updates…</b>. With GitHub access and automatic checks enabled, Fidenne checks every 4 hours. It checks about 30 seconds after launch if it has never checked automatically or the last automatic check was at least 4 hours ago. To stop automatic checks, turn off <b>Check for new versions automatically (every 4 hours)</b> in <b>Settings › Services &amp; privacy › Network destinations</b>. Fidenne asks before installing and verifies the update signature first.</li></ul>
+        </article>
+        <article class="step-card" id="not-included">
+          <div class="step-header"><h3>What is not in this version</h3></div>
+          <ul><li>Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking.</li></ul>
+        </article>
+        <article class="step-card" id="spotify">
+          <div class="step-header"><h3>Spotify account connection</h3></div>
+          <p>The Windows version has no Spotify account connection, and the Mac version will remove it in its next update. Spotify’s developer terms are changing (effective January 2027), which narrows what other apps can offer through a Spotify account. Within that scope we could not offer anything better than the official Spotify app, so we saw no reason to keep it. Fidenne’s sound processing, lyrics and song information work without an account connection for the song playing now in any app. In this version you can keep using the Spotify tab for songs you listen to in the Spotify app; from the next update, the same features are under “External apps”.</p>
+        </article>
+        <article class="step-card" id="limits">
+          <div class="step-header"><h3>Known limits and a request</h3></div>
+          <ul><li>When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.</li><li><b>Streaming DSP</b> — Streaming DSP needs the original audio kept apart from the processed sound. If you have a spare output device, choose it under <b>Input/Output</b> as <b>Auxiliary output for DSP (unused device)</b> — nothing to install. Turn off any speakers on that device, but leave it unmuted in Windows. Without a spare device you can use VB-Cable (free). If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.</li><li><b>Spotify</b> — Sometimes a song plays in the Spotify app but the player bar at the bottom of Fidenne does not show it, or playback stops right after you press play. Turn <b>Engine</b> off and on again under <b>Input/Output</b> to bring it back. We plan to fix this in the next update.</li><li><b>Local files</b> — This beta plays only FLAC, MP3 and WAV files from your computer. Fidenne cannot play M4A (AAC-LC or ALAC), M4B or MP4 audio (AAC-LC), DSF, DFF, Ogg Vorbis (.ogg) or Ogg Opus (.ogg or .opus). These files won’t appear as playable tracks in your library. Support for these formats is planned for 0.2.</li><li>The Windows beta can also send diagnostics and feedback from the app. In <b>Settings › Diagnostics &amp; feedback</b>, <b>Report a Problem</b> shows what will be sent, and it is encrypted and sent to the developer only when you press <b>Send</b>. A problem report carries the diagnostic bundle (records of numbers and codes, with no song names, file paths or accounts) plus your text and reply address; feedback carries only your text and reply address. An exit report also includes a minidump if one remains, and the window tells you before you send. The storage server deletes a report once the developer collects it, and after 90 days at the latest. If you do not want to send, just do not press <b>Send</b>; you can also create a support file under <b>Other ways, such as email</b> in the same window and attach it to an email. fidenne.support@gmail.com · <a href="https://github.com/fidenne/fidenne/issues" target="_blank" rel="noopener">GitHub Issues<span aria-hidden="true"> ↗</span></a></li><li>Diagnostic logging is on by default and stays on this PC. Turn it off in <b>Settings › Diagnostics &amp; feedback</b>. After a normal shutdown, the diagnostic bundle omits the previous session’s log.</li><li>Some assistive tools may be unable to set the value of the search box or DSP answer field. Type with the keyboard or paste with <b>Ctrl+V</b>.</li><li>If the player and Fidenne use the same DAC, exclusive mode can cause silence and shared mode can produce a double sound.</li><li>Playing at DSD256 (DoP 705.6 kHz) and switching the EQ method several times can leave the DAC silent (seen on some DACs). Lower the app volume by about 10 dB or the EQ preamp by about 6 dB. If that does not help, set the EQ method to Parametric and reconnect the DAC's power or USB. If you need sound right away, play as PCM.</li><li>Turn the DAC / amplifier volume down before sending sound to a device for the first time.</li></ul>
+        </article>
+        <article class="step-card" id="unchecked">
+          <div class="step-header"><h3>Not yet checked</h3></div>
+          <ul><li>Installing, removing and reinstalling on a physical PC, pairing an iPhone or iPad and installing an update.</li><li>Long listening with real service accounts, and listening by ear on many DACs.</li><li>Real playback of streaming-app capture for each service and route.</li></ul>
+        </article>
+        <article class="step-card" id="translation">
+          <div class="step-header"><h3>Translation notice</h3></div>
+          <ul><li>en: This translation was made with AI and hasn't been reviewed by a native speaker yet. Some wording may read awkwardly.</li></ul>
+        </article>
+        <p class="tile-links"><a href="windows.html">Back to Install and use on Windows <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand brand-footer" href="index.html">
+            <img class="brand-icon" src="img/icon.png" alt="" width="24" height="24">
+            <span class="brand-wordmark">Fidenne</span>
+          </a>
+          <p class="meta-line">Windows 0.1.0-Beta · Mac 0.8.7 · iPhone and iPad remote</p>
+          <p class="meta-line">Fidenne is a free, closed-source app. On Windows, the app shows its “Terms of Use” at first launch, and you can use it once you agree.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Platforms</h2>
+          <ul class="footer-links">
+            <li><a href="windows.html">Windows (0.1.0-Beta)</a></li>
+            <li><a href="install.html">Mac (0.8.7)</a></li>
+            <li><a href="android.html">Android (Coming soon)</a></li>
+            <li><a href="https://apps.apple.com/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">iPhone · iPad (App Store)<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Help and policies</h2>
+          <ul class="footer-links">
+            <li><a href="help.html">Help</a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/MANUAL.md" target="_blank" rel="noopener">Manual<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/KNOWN_LIMITATIONS.md" target="_blank" rel="noopener">Known limitations<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.en.md" target="_blank" rel="noopener">Privacy policy<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/SECURITY.en.md" target="_blank" rel="noopener">Reporting a security issue<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="mailto:fidenne.support@gmail.com">Email support</a></li>
+            <li><a href="https://github.com/fidenne/fidenne/releases" target="_blank" rel="noopener">GitHub Releases<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener">Support the developer (Buy Me a Coffee)<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <p class="trademark-notice">Fidenne is an independent app. It is neither affiliated with nor endorsed by Spotify, Apple or YouTube. All trademarks belong to their respective owners and are used solely for identification.</p>
+        <p>The album, track and people names, covers and lyrics in the screenshots are all invented for this page. Check the release page for availability and installation files.</p>
+        <p>This translation was made with AI and has not yet been reviewed by a native speaker. Some wording may read awkwardly.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="bmc-float" href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener" aria-label="Support the developer on Buy Me a Coffee (opens in a new tab)">
+    <svg class="bmc-cup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h12v4.5A5.5 5.5 0 0 1 10.5 20h-1A5.5 5.5 0 0 1 4 14.5V10Z" fill="currentColor" stroke="none"/><path d="M16 11.5h1.25a2.75 2.75 0 0 1 0 5.5H15.6"/><path d="M8 3.5c-.8.9-.8 1.9 0 2.8M11.5 3.5c-.8.9-.8 1.9 0 2.8"/><line x1="3" y1="22" x2="17" y2="22"/></svg>
+    <span class="bmc-label">Support the developer</span>
+  </a>
+
+  <script src="assets/enhance.js" defer></script>
+</body>
+</html>

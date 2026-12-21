@@ -32,7 +32,7 @@ Hardware, operating system and service limits of this version.
 - **YouTube Music**: the cover of a song in the play queue is sometimes missing. Playback is not affected.
 - DSD in the 48 kHz family is not opened.
 - Screens are tuned for the **default 100% interface scale**. At 75, 125 and 150% some screens are less polished. 100% is what development is measured against; please report a screen that breaks at another scale and we will fix it.
-- System audio is received as the **whole system** only. Picking a single app to receive is not in this version.
+- **Mac** · System audio is received as the **whole system** only. Picking a single app to receive is not in this version.
 - The beta was tested mainly on the maker's one Mac and three external DACs.
   If something is wrong on another DAC, a Bluetooth device or an HDMI output, please tell us.
 - The longer a linear-phase filter is, the longer the delay before the sound comes out. Enlarging the buffer does not shorten it.
@@ -42,7 +42,7 @@ Hardware, operating system and service limits of this version.
 - Following each **Apple Music** track's sample rate reads the playback record the Music app leaves behind.
   If it cannot be read, the app follows only the track information it polls about once a second, and switches may come late.
   On a non-administrator standard account macOS may block it (still being confirmed).
-- **Spotify** depends on the network and your login state. If your login expires or a permission is denied, you may have to handle the macOS authorization window yourself.
+- **The Mac Spotify connection** depends on the network and your login state. If your login expires or a permission is denied, you may have to handle the macOS authorization window yourself.
 - The **YouTube Music** extension works only in Google Chrome, Microsoft Edge and Safari. Safari needs version 18.4 or later.
   The Safari extension appears in Safari only for a Fidenne opened from the **Applications folder** (or the Applications folder in your home folder); an app opened from inside the downloaded .dmg or from the Downloads folder does not show it.
   When several browsers are connected, Fidenne follows the browser where you started playback yourself.
@@ -68,12 +68,42 @@ Limits that come from how macOS and the music apps work, which Fidenne cannot ch
 - **Few DACs have been tested** — only the few the developer owns. Please report anything odd on other DACs.
 - **Answers and fixes can take time.** Reports come through the app's Help › Report a Problem or Send Feedback…, by mail and by GitHub issues; a reply may not be immediate.
 - **The interface comes in Korean, English and Japanese.** The English and Japanese sentences are AI-translated drafts that no native speaker has reviewed.
-- **No Windows or Intel Mac versions.**
+- **There is no Intel Mac version.** A Windows version exists (see "Limits of the Windows version" below).
 - **Versions older than macOS 15 are not supported.** The Liquid Glass screen effects and translating lyrics with Apple Intelligence need macOS 26 or later. On macOS 15 Fidenne uses the earlier surface material (the playback capsule is always opaque) and the other translation routes instead.
 - **When a music service changes its pages or rules,** that connection (especially the YouTube Music extension) can stop suddenly, and a fix can take a few days.
 - **Sound measurements are digital only.** There is no equipment to measure a DAC's analogue output.
-- **No paid service keys inside the app,** so Spotify search and playlists need a Spotify developer key you create yourself (optional).
+- **No paid service keys inside the app,** so on Mac, Spotify search and playlists need a Spotify developer key you create yourself (optional). Windows 0.1.0 has no Spotify account connection.
 - **AI lyrics translation has been confirmed working with Claude (Anthropic) only.** OpenAI and Gemini follow each company's public API documentation and current model names but have not yet been tried with a real account. If **Connection Test… (연결 시험…)** shows an error, please report it with the message.
+
+## Limits of the Windows version
+
+- **Windows 11, 64-bit (x64), is recommended and is the only supported system.** Fidenne may also run on Windows 10, but some features may not work there and Windows 10 is not supported. There is no 32-bit (x86) version and no ARM version. The installer installs only on x64 Windows; it does not install on ARM PCs. Apple Music sign-in and playback need the Microsoft Edge WebView2 Runtime (it comes with Windows 11).
+- To check manually, choose **Settings › General › About › Check for Updates…**. With GitHub access and automatic checks enabled, Fidenne checks every 4 hours. It checks about 30 seconds after launch if it has never checked automatically or the last automatic check was at least 4 hours ago. To stop automatic checks, turn off **Check for new versions automatically (every 4 hours)** in **Settings › Services & privacy › Network destinations**. Fidenne asks before installing and verifies the update signature first.
+- Choose an input under **Input/Output › How streaming sound is taken**. **Automatic** (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. **Whole system** includes other apps and notifications.
+- Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking. Open **Video** in album view to register a search site.
+- There is no Spotify account connection (Client ID setup, login, Spotify search, playlists). Sound processing, song information and lyrics still work in the Spotify tab for songs you play in the Spotify app.
+- Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
+- **Few environments have been tested.** It was checked on a few PCs and the few DACs the developer owns. Please tell us if something is off.
+
+## Windows 0.1.0-Beta
+
+- When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.
+- This beta plays only FLAC, MP3 and WAV files from your computer.
+- This beta installer is unsigned. If Windows SmartScreen warns you, choose **More info → Run anyway** only after verifying that the file came from the official release.
+- Some assistive tools may be unable to set the value of the search box or DSP answer field. Type with the keyboard or paste with **Ctrl+V**.
+- After a normal shutdown, the diagnostic bundle omits the previous session’s log.
+- Apple Music plays inside Fidenne without VB-Cable. Streaming DSP needs the original audio kept apart from the processed sound. If you have a spare output device, choose it under **Input/Output** as **Auxiliary output for DSP (unused device)** — nothing to install. Turn off any speakers on that device, but leave it unmuted in Windows. Without a spare device you can use VB-Cable (free). If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.
+- **Spotify** — Sometimes a song plays in the Spotify app but the player bar at the bottom of Fidenne does not show it, or playback stops right after you press play. Turn **Engine** off and on again under **Input/Output** to bring it back. We plan to fix this in the next update.
+- To route Spotify or your browser through VB-Cable, set the app’s output to **CABLE Input** in the Windows volume mixer.
+- **Using the same DAC in exclusive mode can make the app's sound arrive as silence.** While Fidenne uses a DAC in exclusive mode (DSD included), an app such as Spotify that is set to play to the same DAC has nowhere to send its sound, and Fidenne may receive silence.
+- **In shared mode you may hear the sound twice.** When the app's own sound and the sound Fidenne processed go to the same device, they overlap.
+- An open input does not guarantee a signal. Check the input level in **Input/Output**.
+- **Lowering the app's volume also lowers the captured sound.** "App only" receives the app's sound with its volume (the volume mixer included) applied. Leave the app's volume as it is and adjust the volume in Fidenne or on the DAC.
+- **App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too.
+- **A change of capture method takes effect the next time capture starts.**
+- Closing the captured app stops capture. Reopen the app and start playback again.
+- Diagnostic logging is on by default and stays on this PC. Turn it off in **Settings › Diagnostics & feedback**.
+- The Windows beta can also send diagnostics and feedback from the app. In **Settings › Diagnostics & feedback**, **Report a Problem** shows what will be sent, and it is encrypted and sent to the developer only when you press **Send**. A problem report carries the diagnostic bundle (records of numbers and codes, with no song names, file paths or accounts) plus your text and reply address; feedback carries only your text and reply address. An exit report also includes a minidump if one remains, and the window tells you before you send. The storage server deletes a report once the developer collects it, and after 90 days at the latest. If you do not want to send, just do not press **Send**; you can also create a support file under **Other ways, such as email** in the same window and attach it to an email. fidenne.support@gmail.com
 
 ## Left out of beta 1
 
@@ -84,7 +114,7 @@ Things that exist in the code or are built, but are off or not shipped in beta 1
   If you already used it, it stays on.
 - **Playlists imported through a YouTube account connection** — not in this version. Lists imported that way earlier are not shown.
   Importing a Google Takeout file still works.
-- **Receiving a single app's sound (per-app system tap)** — not in this version (whole system only).
+- **Mac** · **Receiving a single app's sound (per-app system tap)** — not in this version (whole system only).
 - **The "Link candidates" screen for joining similar songs** — hidden. Songs that are certainly the same are still merged into one row in the listening history.
 - **Finding lyrics on Chinese lyrics servers** — not in this version. Lyrics come from LRCLIB only.
 - **Light theme** — not fully supported yet. The app is tuned for the dark theme, so some screens may look off in light.
@@ -104,7 +134,7 @@ Symptoms you may meet. We have no reliable workaround to offer yet.
 - **Starting a track across services can break the sound once, 1–4 seconds in** — the track's rate changes and the engine restarts.
 - **Tapping a track in Apple Music seems to play a different track briefly first** — not fixed yet.
 - **Sound from a browser (Edge) is labelled as the Spotify track played just before** — a labelling problem.
-- **Spotify repeat and the next-up list** — the repeat display can disagree with the Spotify app, and the next track may not show at the end of the list.
+- **Spotify repeat and the next-up list (Mac)** — the repeat display can disagree with the Spotify app, and the next track may not show at the end of the list.
 - **On some DACs integer PCM (24 · 16-bit) output is refused, or PCM Direct waits for a connection** — we are confirming the fix on a real DAC.
 - **Crossfeed sounds different from day to day** — one cause is fixed. Tell us if there is more.
 - **The narrow album mode is slightly asymmetric left to right** — no effect on the sound.
@@ -135,7 +165,7 @@ No dates are promised. The order may change after beta feedback.
 
 - **Planned** — small details fixed right after release (alignment, filling the empty space on the music home, wider YouTube Music search).
 - **Planned** — a global "follow the source" switch for filters, dither for every modulator.
-- **Planned** — a Spotify queue playlist; the same home screen for the local library as for services.
+- **Planned** — a Spotify queue playlist on Mac; the same home screen for the local library as for services.
 - **Under consideration** — rolling back to the previous version if an update fails; making diagnostic files smaller.
 - **Planned** — changing filters and modulators within DSD without a gap.
 - **Planned** — EQ · Ostrum · crossfeed on USB dongles that cannot take any supported PCM rate from 44.1 to 768 kHz.
@@ -145,4 +175,4 @@ No dates are promised. The order may change after beta feedback.
 - **Under consideration** — moving tracks between services (Spotify · YouTube Music tracks into the Apple Music library).
 - **Under consideration** — enriching the library with album notes, credits and artist information (file tags stay untouched; added from a public music database).
 - **Under consideration** — grouping an untidy music folder into albums · artists · covers automatically; syncing untimed lyrics by hand.
-- **Under consideration** — bringing back A/B · ABX, a remote control, processing of multichannel sound for home theatre (for now, multichannel local files are sent unprocessed).
+- **Under consideration** — bringing back A/B · ABX, processing of multichannel sound for home theatre (for now, multichannel local files are sent unprocessed).

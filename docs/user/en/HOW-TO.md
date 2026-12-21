@@ -10,6 +10,8 @@ Each task is **steps → how to tell it worked**. If it does not work, see the [
 Screen locations are written as `Page › Section › Control`. Pages are chosen in the sidebar (⌘1 Streaming (스트리밍) · ⌘2 Local (로컬) · ⌘3 Listening History (청취 기록) · ⌘4 EQ · ⌘5 Input/Output · Diagnostics (입출력 · 진단)). Open Settings (설정) with ⌘,.
 For what cannot be done, see [Known limitations](KNOWN_LIMITATIONS.md).
 
+The Spotify connection, search and playlist instructions in this guide are for Mac. Windows 0.1.0 has no Spotify account connection; sound processing, song information and lyrics still work in the Spotify tab for songs you play in the Spotify app.
+
 **Contents** — Listening: [1](#1-listen-to-apple-music-and-spotify-through-fidenne) · [2](#2-capture-only-a-specific-apps-sound) · [3](#3-listen-to-music-files-on-this-mac) · [26](#26-play-youtube-music-tracks-from-the-streaming-page) · [27](#27-search-once-add-a-track-that-is-not-in-your-library-to-the-apple-music-library-and-play-it) · [28](#28-continue-a-track-started-in-the-music-app-in-fidennes-queue) · Output: [4](#4-change-the-output-device-dac) · [5](#5-change-the-output-format--dsd--pcm-integer--pcm-direct) · [6](#6-pick-a-filter-and-dsd-conversion-and-save-it-as-a-sound-preset) · Shaping the sound: [7](#7-load-a-headphone-measurement-and-target) · [8](#8-auto-eq-for-your-headphones) · [9](#9-build-an-eq-by-hand-apply-it-and-save-it) · [10](#10-fix-excessive-settings-boost--clipping) · [11](#11-shape-bass--presence--width-with-ostrum) · [12](#12-reduce-the-left-right-separation-in-headphones--crossfeed) · [13 IR](#13-apply-a-measured-headphone--speaker--room-response--ir-convolution) · Comparing: [14](#14-compare-at-the-same-volume-with-ab) · [15](#15-test-blind-whether-you-can-really-hear-a-difference--abx) · [16](#16-alternate-on-and-off-automatically--auto-bypass--loop) · Other: [17](#17-view-lyrics) · [18](#18-view-and-export-listening-history) · [19](#19-turn-off-what-goes-out-to-the-internet) · [20](#20-send-a-support-file-when-something-goes-wrong) · [21](#21-adjust-sliders-and-playback-position-with-two-fingers) · [22](#22-read-feature-and-graph-explanations-in-detail) · [23](#23-check-whether-a-new-version-is-out) · [24](#24-volume-notice-before-sound-starts--turning-output-monitoring-on-and-off) · [25](#25-see-and-control-youtube-music-chrome-from-fidenne) · [29](#29-connect-spotify-for-the-first-time-your-own-key) · [30](#30-get-the-beta-and-report-a-problem) · 0.6: [31](#31-use-youtube-music-in-safari) · [32](#32-save-an-album-to-your-library) · [33](#33-reorder-songs-your-way) · [34](#34-translate-lyrics-with-ai) · [35](#35-change-the-loudness-with-the-dac-volume-slider) · [36](#36-when-fidenne-stops-while-opening) · 0.7: [37 Output rate](#37-choose-the-pcm-output-rate--follow-the-sources-rate-family) · [38 Between songs](#38-choose-how-songs-join--when-the-dac-cuts-the-first-sound) · [39 Speakers and AirPods](#39-process-built-in-speakers--airpods--hdmi-with-fidenne) · [40 Plug-ins](#40-put-an-audio-unit-plug-in-in-the-path) · [41 EQ import](#41-import-an-eq-file-rew--equalizer-apo--autoeq) · [42 Home drag](#42-add-songs-to-a-playlist-group-them-and-remove-them-from-history-on-home) · [43 Shortcuts](#43-call-play-and-bypass-of-sound-processing-from-shortcuts) · [44 Pronunciation line](#44-turn-on-the-lyrics-pronunciation-line-and-reorder-the-lines) · [45 Sleep timer](#45-sleep-timer-and-volume-keys) · [46 Language](#46-use-the-screens-in-english-or-japanese)
 
 ## 1. Listen to Apple Music and Spotify through Fidenne
@@ -154,6 +156,17 @@ When something goes wrong, or you have something to say, you can send it to the 
 
 **How to tell it worked**: the window says **Sent** and shows a report number. If you sent by mail, **Show .zip file** shows the .zip file in Downloads; opened, its folder has `support.json` · `manifest.json` · `tracks.json` · `README.txt`. More: Manual [§10](MANUAL.md#10-sending-a-support-file).
 
+**Windows version** — You can also send from the app; email is the alternative.
+
+1. In **Settings › Diagnostics & feedback**, at the bottom under **Problems and feedback**, press **Report a Problem**. The **Report a Problem · Send Feedback** button under **Settings › General › Help** opens the same window. At the moment something goes wrong, press **Ctrl+Win+Alt+K** — even while another app is in front, that time is marked in the diagnostic record, and the same window opens on **Something went wrong** with the time on the first line of the text box (when diagnostic recording is on).
+2. Choose **Something went wrong** and describe what happened (you may leave it empty). To get a reply, also enter your email address. **Show what will be sent** shows the diagnostic bundle (it contains no song names, file paths or accounts).
+3. Press **Send**. It goes only when you press it, encrypted so that only the developer can open it. If you only want to say something, choose **Feedback or a wish**, write it and press **Send** — only your text and the details the app filled in go, with no diagnostic bundle. The exit report offered on the next launch after an unexpected exit goes only when you press **Send diagnostics**, and carries a minidump if one remains (the window tells you first).
+4. If there is no connection, the report stays encrypted on this PC for up to 7 days and is sent again only when you press **Retry All Waiting Reports**. **Don’t Send** deletes it.
+5. To send by mail, open **Other ways, such as email** in the same window and press **Create Bundle and View Contents**. The diagnostic bundle is saved in your **Downloads** folder as `Fidenne-support-date-time.zip` (for example `Fidenne-support-20261216-213005.zip`). If that name is taken, 2 · 3 is added to the end of the name; an existing file is never overwritten. **Show .zip File** opens File Explorer with that file selected.
+6. **Send by Email** only opens your PC’s mail app with the address, subject and form filled in, so attach the .zip file yourself. If you use web mail (Gmail and so on), paste the address, subject and form with **Copy Email Form**, attach the .zip file and send it to **fidenne.support@gmail.com**. With diagnostic recording off, you can send only your text by mail, without a bundle.
+
+When sending by email, check that it includes the support file. Keep diagnostic files out of public issues.
+
 ## 21. Adjust sliders and playback position with two fingers
 1. Put the pointer over a control (playback position · EQ gain · Ostrum knob · PCM headroom slider, and so on).
 2. **Hold ⌘** and swipe up with two fingers to go up and down to go down (add ⌥ or Shift to go slowly). With a mouse, hold ⌘ and turn the wheel — for a horizontal slider it is ⌘ + Shift + wheel. The playback position moves once when you lift your hand.
@@ -175,7 +188,7 @@ When something goes wrong, or you have something to say, you can send it to the 
 **How to tell it worked**: "Current version (지금 판)" in the result window matches the version on the top row of the Settings window. More: Manual [§8](MANUAL.md#8-settings-window).
 
 ## 24. Volume notice before sound starts · turning output monitoring on and off
-1. In **Turn the volume down before starting (음량을 낮추고 시작하세요)**, which appears at the first play, lower the DAC · amp volume and press **I turned it down, start (낮췄어요, 시작)**. Raise the volume slowly.
+1. In **Turn the volume down before starting (음량을 낮추고 시작하세요)**, which appears at the first play, lower the DAC · amp volume and press **I turned it down, start (낮췄습니다, 시작)**. Raise the volume slowly.
 2. To stop the notice every time, turn off `Settings (설정) › Sound safety (소리 안전) › Volume reminder each time it’s turned on (켤 때마다 음량 안내)` (a DAC you use for the first time still shows it once).
 3. Keep `Settings (설정) › Sound safety (소리 안전) › Mute if a signal that isn’t music comes out (음악에 없는 신호가 나오면 음소거)` on.
 
@@ -212,6 +225,8 @@ When something goes wrong, or you have something to say, you can send it to the 
 **How to tell it worked**: When a track ends, the next one in Up next follows. More: Manual [§2.2](MANUAL.md#22-bottom-playback-bar).
 
 ## 29. Connect Spotify for the first time (your own key)
+This section is for Mac. Windows 0.1.0 has no Spotify account connection.
+
 1. In the connection window (press the dot beside Spotify on the Streaming page, or **Connect (연결하기)** on the Spotify screen), press **Open developer dashboard (개발자 대시보드 열기)** and create an app in the Spotify developer dashboard.
 2. Put the address shown in the field into that app's Redirect URI (the **Copy (복사)** button beside it copies it).
 3. Paste the dashboard's **Client ID** into Fidenne's field (do not enter the Client Secret).
@@ -220,7 +235,7 @@ When something goes wrong, or you have something to say, you can send it to the 
 **How to tell it worked**: Searching with Spotify in the Streaming page's service list returns results, and the connection window has **Renew Playback Permission (재생 권한 갱신)** · **Disconnect (연결 해제)**. Without a key, sound processing of tracks played in the Spotify app still works. More: Manual [§3](MANUAL.md#3-streaming-page).
 
 ## 30. Get the beta and report a problem
-1. Get the signed and notarized `.dmg` from the releases page (`https://github.com/fidenne/fidenne/releases`) (Apple silicon Mac, macOS 15 or later).
+1. Get the signed and notarized `.dmg` from the releases page (`https://github.com/fidenne/fidenne/releases`) (Apple silicon Mac, macOS 15 or later). For the Windows version, get the `-setup.exe` from the same page, install it as in [Install and use guide «Windows version»](GUIDE.md#windows-version--installing-and-first-launch), and report problems as in **Windows version** under section 20.
 2. Send it from the app as in section 20, with **Help → Report a Problem or Send Feedback…**. To send by mail instead, write to **fidenne.support@gmail.com** (**Send by Email** or **Copy Email Form** in the same window fills in the address, subject and form).
 3. Write the DAC and output mode · what you were doing and what you heard or saw. The app version and macOS version are already in the window and the form. Send security problems by mail instead of a public issue.
 
@@ -238,7 +253,7 @@ When something goes wrong, or you have something to say, you can send it to the 
 ## 32. Save an album to your library
 1. In the Streaming page pick a service and open an album.
 2. Press the **Library (라이브러리)** button in the album header (it may read **Save to YouTube Music (YouTube Music에 저장)**).
-3. Spotify saves at once and the button becomes **Saved (저장됨)**. If a notice about the save permission appears, press **Connect Spotify (Spotify 연결)** again in the Spotify connection window (the dot beside Spotify on the Streaming page).
+3. Spotify, when connected on Mac, saves at once and the button becomes **Saved (저장됨)**. If a notice about the save permission appears, press **Connect Spotify (Spotify 연결)** again in the Spotify connection window (the dot beside Spotify on the Streaming page).
 4. For Apple Music you see `Added to your library. It may take a moment to appear in the Music app.`, and a moment later the button becomes **Saved (저장됨)**. If it is slow, refresh the Music app.
 5. For YouTube Music, that album's page must be open in the browser. Pressing the button makes the extension press the page's save control once and report the result.
 
@@ -297,7 +312,7 @@ When something goes wrong, or you have something to say, you can send it to the 
 
 ## 39. Process built-in speakers · AirPods · HDMI with Fidenne
 1. In the output DAC picker choose a device such as the built-in speakers, the headphone jack, AirPods (Bluetooth) or an HDMI monitor. It does not get `· PCM Direct only`.
-2. Choose **PCM** as the output method and start playback. The first time, `Turn the Mac volume down to 0 or very low before starting, then raise it slowly while you listen.` appears; lower the Mac volume and press **I turned it down, start (낮췄어요, 시작)**.
+2. Choose **PCM** as the output method and start playback. The first time, `Turn the Mac volume down to 0 or very low before starting, then raise it slowly while you listen.` appears; lower the Mac volume and press **I turned it down, start (낮췄습니다, 시작)**.
 3. Turn on EQ · Ostrum · Crossfeed, choose a filter and listen.
 
 **How to tell it worked**: Fidenne processes the sound and sends it; macOS mixes the result through its system mixer before sending it to the device, so it is not bit-perfect. The output line shows `via system mixer · not bit-perfect`, and the bit depth and dither rows are greyed. More: Manual [§7.1](MANUAL.md#71-independent-output-control--output-mode).

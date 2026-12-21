@@ -334,6 +334,84 @@ Services Branding Guidelines, not the Fidenne terms, and implies no endorsement 
 
 - 출처 (Source): https://brand.youtube/youtube-icon
 
+### Steinberg VST 3 SDK — MIT License (Windows 앱의 플러그인 호스트)
+
+Windows 앱의 「플러그인」 기능(`fidenne_plugin_host.dll`, `fidenne_plugin_scanner.exe`)은 Steinberg VST 3 SDK 의 base · pluginterfaces ·
+public.sdk(호스팅 · 공통) 부분을 컴파일해 씁니다. SDK 소스는 저장소에 없고 빌드할 때 받아 옵니다. VST2 와 VSTGUI 는 쓰지 않습니다.
+
+The Windows app's plug-in host compiles the base, pluginterfaces and public.sdk (hosting, common) parts of the Steinberg VST 3 SDK,
+fetched at build time. VST is a registered trademark of Steinberg Media Technologies GmbH.
+
+- 출처 (Source): https://github.com/steinbergmedia/vst3sdk (tag v3.8.1_build_84)
+
+```
+MIT License
+
+Copyright (c) 2026, Steinberg Media Technologies GmbH
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+### WinSparkle — MIT License (+ expat, MIT) (Windows 앱의 자동 업데이트)
+
+Windows 앱의 자동 업데이트는 WinSparkle 0.9.4 의 공식 배포본 `WinSparkle.dll`(x64)을 고치지 않고 함께 싣습니다. DLL 안에 expat(MIT)이 들어 있습니다.
+
+The Windows app's automatic update ships the unmodified `WinSparkle.dll` (x64) from the official WinSparkle 0.9.4 release. The DLL contains expat (MIT).
+
+- 출처 (Source): https://github.com/vslavik/winsparkle (release 0.9.4)
+
+```
+Copyright (c) 2009-2026 Vaclav Slavik
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+expat (part of the DLL) — 출처 (Source): https://github.com/libexpat/libexpat
+
+```
+Copyright (c) 1998-2000 Thai Open Source Software Center Ltd and Clark Cooper
+Copyright (c) 2001-2025 Expat maintainers
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
 ### Unicode Character Database 15.0.0 — Unicode, Inc. License Agreement (Unicode-DFS-2016)
 
 제목 · 앨범 · 가수 이름을 같은 방식으로 비교하는 키로 바꾸는 키잉 모듈은 Unicode Character Database 15.0.0 의 다섯 데이터

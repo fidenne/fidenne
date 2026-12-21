@@ -1,118 +1,340 @@
-<!doctype html>
+<!DOCTYPE html>
 <!-- SPDX-FileCopyrightText: 2026 The Aural Authors -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="MacのApple Music・Spotify・YouTube Music・音楽ファイルの音を、EQ・クロスフィード・コンボリューションで整えてDACへ送る無料アプリ、Fidenne。">
-<title>Fidenne · MacでEQ・アップサンプリング・DSD、DACへ送る無料アプリ</title>
-<link rel="icon" href="../img/icon.png">
-<link rel="stylesheet" href="../style.css">
-<link rel="canonical" href="https://fidenne.github.io/fidenne/ja/">
-<link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/">
-<link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/">
-<link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/">
-<link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Fidenne">
-<meta property="og:title" content="Fidenne · MacでEQ・アップサンプリング・DSD、DACへ送る無料アプリ">
-<meta property="og:description" content="MacのApple Music・Spotify・YouTube Music・音楽ファイルの音を、EQ・クロスフィード・コンボリューションで整えてDACへ送る無料アプリ、Fidenne。">
-<meta property="og:url" content="https://fidenne.github.io/fidenne/ja/">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://fidenne.github.io/fidenne/img/0.8/eq-light-ja.png">
-<meta property="og:image:width" content="2000">
-<meta property="og:image:height" content="1285">
-<meta name="twitter:card" content="summary_large_image">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Fidenne · Windows・MacでEQ・アップサンプリング・DSD、DACへ送る無料アプリ</title>
+  <meta name="description" content="WindowsとMacで聴くSpotify・YouTube Music・Apple Music・音楽ファイルの音を、EQ・クロスフィード・コンボリューションで整えてDACへ送る無料アプリ、Fidenne。Windows 0.1.0-BetaとMac 0.8.7の公開ベータ。">
+  <link rel="canonical" href="https://fidenne.github.io/fidenne/ja/">
+  <link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/">
+  <link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/">
+  <link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fidenne">
+  <meta property="og:title" content="Fidenne · Windows・MacでEQ・アップサンプリング・DSD、DACへ送る無料アプリ">
+  <meta property="og:description" content="WindowsとMacで聴くSpotify・YouTube Music・Apple Music・音楽ファイルの音を、EQ・クロスフィード・コンボリューションで整えてDACへ送る無料アプリ、Fidenne。Windows 0.1.0-BetaとMac 0.8.7の公開ベータ。">
+  <meta property="og:url" content="https://fidenne.github.io/fidenne/ja/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:image" content="https://fidenne.github.io/fidenne/img/0.1/windows-home-light-ja.png">
+  <meta property="og:image:width" content="1680">
+  <meta property="og:image:height" content="1250">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fidenne · Windows・MacでEQ・アップサンプリング・DSD、DACへ送る無料アプリ">
+  <meta name="twitter:description" content="WindowsとMacで聴くSpotify・YouTube Music・Apple Music・音楽ファイルの音を、EQ・クロスフィード・コンボリューションで整えてDACへ送る無料アプリ、Fidenne。Windows 0.1.0-BetaとMac 0.8.7の公開ベータ。">
+  <meta name="twitter:image" content="https://fidenne.github.io/fidenne/img/0.1/windows-home-light-ja.png">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
-<a class="skip-link" href="#main">本文へ</a>
-<header class="site-header" id="top">
-<a class="brand" href="#top"><img src="../img/icon.png" alt="" width="28" height="28">Fidenne</a>
-<nav aria-label="このページ"><a href="#sound">音</a><a href="#output">出力</a><a href="#listen">歌詞・動画</a><a href="#library">ライブラリ</a><a href="#terms">利用規約</a><a href="#install">はじめに</a><a href="install.html">インストールと使い方</a><a href="#privacy">プライバシー</a><a href="#changes">変更点</a></nav>
-<nav class="languages" aria-label="言語"><a href="../ko/index.html" lang="ko" hreflang="ko">한국어</a><a href="../index.html" lang="en" hreflang="en">English</a><a href="../ja/index.html" lang="ja" hreflang="ja" aria-current="page">日本語</a></nav>
-</header>
-<main id="main">
-<div class="hero" aria-labelledby="hero-title">
-<p class="eyebrow">Fidenne · 0.8.7 · 公開ベータ</p><h1 id="hero-title">聴き慣れた音から、<br>自分の好みの音へ。</h1>
-<p class="lead">Apple MusicやSpotify、YouTube Music、手元の音楽ファイルをいつもどおり再生すると、Fidenneがその音を受け取って整え、DACへ送ります。<br>再生はこれまで使っていたアプリがそのまま行うので、アカウントやライブラリを移す必要はありません。</p>
-<a class="button" href="https://github.com/fidenne/fidenne/releases/latest">ダウンロード<span aria-hidden="true"> ↗</span></a>
-<ul class="chips" aria-label="ひと目でわかる"><li>無料</li><li>Appleシリコン</li><li>macOS 15以降</li><li>Apple公証済み</li><li>ネイティブSwift + C++・Webランタイムなし・インストール後約80 MB・ダウンロード約36 MB</li></ul>
-<p class="requirements">AppleシリコンMac · macOS 15以降 · 外付けUSB DAC推奨</p><p class="small">Appleの公証を受けて配布しているので、ダウンロードしてそのまま開けます。料金も広告もありません。</p><p class="small">ひとりで作っているアプリなので、まだ直している部分があります。一度インストールすれば、それ以降はアプリ内でアップデートされます。</p>
-<figure class="screenshot-slot" id="shot-eq">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/eq-dark-ja.png"><img src="../img/0.8/eq-light-ja.png" alt="EQページ" loading="lazy"></picture></figure>
-</div>
-<section id="path" aria-labelledby="path-title"><h2 id="path-title">音が通る道すじ</h2>
-<p>再生はこれまで使っていたアプリがそのまま行います。Fidenneはそのアプリが出す音を受け取って整え、DACへ渡します。</p>
-<ol class="path" aria-label="音の経路"><li><strong>再生アプリ</strong><span>Apple Music・Spotify・YouTube Music</span></li><li><strong>Fidenne Inlet</strong><span>またはシステムタップ。Inletは曲ごとのレートのまま受け取ります</span></li><li><strong>Fidenneエンジン</strong><span>EQ・Ostrum・クロスフィード・コンボリューション・Audio Unitプラグイン・フィルター</span></li><li><strong>お使いのDAC</strong><span>44.1 - 768 kHzのPCM、またはDSD</span></li></ol>
-<p class="small">このMacの音楽ファイルはFidenne内で再生され、エンジンからこの道すじに加わります。PCM Directはエンジンを通さず、再生アプリの音をそのままDACへ送ります。いまの経路がビット単位でそのままか、システムミキサーを通るかは、アプリの画面に表示されます。</p></section>
-<section id="cards" aria-labelledby="cards-title"><h2 id="cards-title">できること</h2>
-<div class="feature-grid">
-<article><h3>ヘッドホンと部屋</h3><p>公開されている測定データによるヘッドホン補正（最大32バンド）や、自分で組む最大256バンドのEQ。Room EQ Wizard・Equalizer APO・AutoEqのファイルも取り込めます。コンボリューションは4種類の部屋から選ぶか、自分のインパルス応答ファイルで部屋の響きを加えます。</p></article>
-<article><h3>空間と音色</h3><p>低音・広がり・音の幅を調整するOstrumのトーン調整、ヘッドホン向けのクロスフィード、好きな位置に入れられるAudio Unitプラグイン。Playback Chainで全段階をひと目で確認できます。</p></article>
-<article><h3>アップサンプリングとDSD</h3><p>選んだフィルターで44.1 kHzから768 kHzまで引き上げたPCM、またはDoPで送るDSD128・DSD256。何も通さずそのまま送ることもできます。</p></article>
-<article><h3>iPhoneリモコン</h3><p>Fidenne RemoteはApp Storeで無料です。再生中の曲を見ながら、手元で再生・音量・出力デバイス・サウンドプリセットを切り替えられます。</p></article>
-</div></section>
-<section id="permissions" aria-labelledby="permissions-title"><h2 id="permissions-title">Macに求めることと、その理由</h2>
-<ul><li><strong>管理者パスワード。</strong> 仮想オーディオデバイスのFidenne Inletをインストールするとき、macOSが管理者パスワードを一度尋ね、オーディオサービスを再起動するため、一瞬すべてのアプリの音が途切れます。何も再生していないときに行ってください。同じ場所から削除もできます。</li>
-<li><strong>画面とシステムオーディオの録音。</strong> Inletの代わりにシステムタップを選ぶと、macOSがこの権限を尋ねます。ほかのアプリの音を聞くための権限を、macOSがこう呼んでいます。Fidenneは音を受け取って処理するためだけに使い、録音やファイル保存はしません。拒否した場合は、システム設定 › プライバシーとセキュリティで有効にしてください。</li>
-<li><strong>Appleの公証。</strong> アプリは署名と公証を受けてから配布されます。ダウンロードはリリースページからだけにしてください。</li>
-<li><strong>外に出るもの。</strong> 解析ツールはありません。自分でオンにするか送信を押さない限り、Macの外には何も出ません。同意後のオンライン歌詞検索とMusicBrainzの情報、自分のキーで使うAI機能、自分で送る問題の報告が該当します。</li></ul></section>
-<section id="sound" aria-labelledby="sound-title"><h2 id="sound-title">音を自分の耳に合わせて</h2>
-<p>音づくりはEQから始まります。使っているヘッドホンを選ぶと、公開されている測定データをもとにそのヘッドホンに合う音に整えます。バンドをひとつずつ自分で調整することもできます。ほかのプログラムで使っていたEQの設定を取り込めるほか、「ボーカルを少し前に」のように好みの音を言葉で書くと、AIが設定をいくつか提案します。その中から気に入ったものだけを適用してください。</p>
-<p>低音や空間の広がり、音の幅を少しずつ調整するトーン調整（Ostrum）があり、ヘッドホンで聴いてもスピーカーのように聞こえるクロスフィードや、部屋の響きを加えるコンボリューションもあります。お持ちのAudio Unitプラグインを好きな位置に入れることもできます。音がどの段階を通って出ていくかは、ウインドウ下のPlayback Chainでひと目で確認できます。</p>
-</section>
-<section id="output" aria-labelledby="output-title"><h2 id="output-title">DACまでの道のり</h2>
-<p>DACへ送るときは、より高いレートへ引き上げるアップサンプリングや、DSDに変換して送る方式を選べます。フィルターや変換方式も好みに合わせて設定できます。何も通さず、そのまま送る方式もあります。</p>
-<p>Apple Musicは曲ごとにサンプルレートが違いますが、Fidenne Inletで受け取ると、曲が変わるたびにDACをその曲のもとのレートへ自動で合わせます。処理を通さない方式で送れば、受け取った音を変えずにそのままDACへ渡します。5.1や7.1などのマルチチャンネルのファイルは、マルチチャンネル出力デバイスがあれば処理なしでそのまま送り、マルチチャンネル入力プラグインでヘッドホン向けの2チャンネルにして聴くこともできます。</p>
-<figure class="screenshot-slot" id="shot-io">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/io-dark-ja.png"><img src="../img/0.8/io-light-ja.png" alt="入出力・診断ページ" loading="lazy"></picture></figure></section>
-<section id="listen" aria-labelledby="listen-title"><h2 id="listen-title">聴きながら、見るものも一緒に</h2>
-<p>歌詞が曲に合わせて流れ、翻訳や、日本語・中国語の歌詞の発音表記もいっしょに見られます。日本語の歌詞では、漢字の上に読み方（ふりがな）を小さく表示することもできます。歌詞は、お持ちのLRCファイルを関連付けるか、同意すればインターネットの歌詞データベース（LRCLIB）から探してきます。ほかのアプリを使っている間も、小さな歌詞ウインドウを表示しておけます。</p>
-<p>曲に合わせてミュージックビデオやライブ映像を一緒に再生でき、曲ごとに選んだ映像をこのMacに覚えておきます（Spotifyの曲を除く）。大きな画面で聴きたいときは、アルバムモードでジャケットや歌詞、曲の情報を切り替えながら見られます。</p>
-<figure class="screenshot-slot" id="shot-album">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/album-dark-ja.png"><img src="../img/0.8/album-light-ja.png" alt="アルバムモードで、ジャケットと歌詞を見ながら聴く画面" loading="lazy"></picture>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../ja/index.html">
+        <img class="brand-icon" src="../img/icon.png" alt="" width="28" height="28">
+        <span class="brand-wordmark">Fidenne</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="メインメニュー">
+        <a class="nav-link" href="../ja/index.html" aria-current="page">ホーム</a><a class="nav-link" href="../ja/windows.html"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a><a class="nav-link" href="../ja/install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a><a class="nav-link" href="../ja/android.html">Android</a><a class="nav-link" href="../ja/help.html">ヘルプ</a>
+      </nav>
+
+      <div class="header-utilities">
+        <nav class="lang-switch" aria-label="言語の選択">
+          <a class="lang-link" href="../ko/index.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="../index.html" hreflang="en" lang="en">English</a><a class="lang-link" href="../ja/index.html" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="ライト表示とダーク表示を切り替え" data-label-dark="ダーク" data-label-light="ライト">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="theme-toggle-text">ダーク</span>
+        </button>
+        <details class="mobile-nav">
+          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></summary>
+          <div class="mobile-nav-panel">
+            <ul class="mobile-nav-list"><li><a class="nav-link" href="../ja/index.html" aria-current="page">ホーム</a></li><li><a class="nav-link" href="../ja/windows.html"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a></li><li><a class="nav-link" href="../ja/install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a></li><li><a class="nav-link" href="../ja/android.html">Android</a></li><li><a class="nav-link" href="../ja/help.html">ヘルプ</a></li></ul>
+            <nav class="mobile-nav-langs" aria-label="言語の選択"><a class="lang-link" href="../ko/index.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="../index.html" hreflang="en" lang="en">English</a><a class="lang-link" href="../ja/index.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1"><span class="legacy-anchor" id="main"></span>
+
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Fidenne · Windows · Mac · 公開ベータ</p>
+        <h1 id="hero-title">聴き慣れた音から、<br>自分の好みの音へ。</h1>
+        <p class="lead"><span class="sent">SpotifyやYouTube Music、Apple Music、手元の音楽ファイルをいつもどおり再生すると、Fidenneがその音を受け取って整え、DACへ送ります。</span><span class="sent">再生はこれまで使っていたアプリがそのまま行うので、アカウントやライブラリを移す必要はありません。</span></p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#download"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg> ダウンロード</a>
+          <a class="btn btn-secondary" href="../ja/help.html">ヘルプ</a>
+        </div>
+        <div class="facts" role="group" aria-label="ひと目でわかる"><div class="fact-group fact-common"><span class="ptag ptag-all">共通</span><ul><li><span class="nb">無料</span></li><li><span class="nb">広告・分析ツールなし</span></li><li><span class="nb">한국어 · English · 日本語</span></li><li><span class="nb">C++ オーディオエンジン</span></li></ul></div><div class="fact-group fact-win"><span class="ptag ptag-win">Windows</span><ul><li><span class="nb">Windows 11（x64）対応</span></li><li><span class="nb">ARM PC は非対応</span></li><li><span class="nb">管理者権限は不要</span></li></ul></div><div class="fact-group fact-mac"><span class="ptag ptag-mac">Mac</span><ul><li><span class="nb">Appleシリコン</span></li><li><span class="nb">macOS 15以降</span></li><li><span class="nb">Apple公証済み</span></li><li><span class="nb">ネイティブ Swift + C++</span> <span class="nb">· Webランタイムなし</span></li><li><span class="nb">インストール後 約80 MB</span></li></ul></div></div>
+        <figure class="screenshot-figure hero-shot" id="shot-windows-home">
+  <picture data-themed="true"><source media="(prefers-color-scheme: dark)" srcset="../img/0.1/windows-home-dark-ja.png" data-dark-src="../img/0.1/windows-home-dark-ja.png"><img src="../img/0.1/windows-home-light-ja.png" data-light-src="../img/0.1/windows-home-light-ja.png" alt="Windows 版 Fidenne のライブラリホームに並ぶ続きから聴ける曲、今日聴いたアルバム、ジャンル別のグループ" width="1680" height="1250" loading="eager" fetchpriority="high" decoding="async"></picture>
+  <figcaption class="screenshot-caption">Windows 版 Fidenne 0.1.0 ベータのライブラリホーム — 続きから聴く、今日聴いたアルバム、グループ</figcaption>
 </figure>
-</section>
-<section id="library" aria-labelledby="library-title"><h2 id="library-title">ばらばらのライブラリをひとつに</h2>
-<p>3つのサービスのライブラリとプレイリストをひとつのアプリで開け（Spotifyは自分の開発者キー、YouTube Musicはブラウザ拡張機能で接続）、ミュージックフォルダのファイルもすぐに再生できます。聴いた記録は期間ごとにまとめて表示されます。この記録はそのMacにだけ残ります。</p>
-<figure class="screenshot-slot" id="shot-history">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/history-dark-ja.png"><img src="../img/0.8/history-light-ja.png" alt="再生履歴ページ" loading="lazy"></picture></figure>
-<h3>コレクション</h3>
-<p>コレクションは、ローカルファイルとApple Musicライブラリから、今日聴くのによさそうなアルバムと、しばらく聴いていないアルバム、最後まで聴いていないアルバムを取り出し、最近知ったアーティストも表示します。クレジットでは、アーティスト・作曲者別にまとめて見られ、名前を選ぶと、その人が参加したアルバムと録音がひとつのページに集まります。</p>
-<figure class="screenshot-slot" id="shot-collection">
-<picture><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/collection-dark-ja.png"><img src="../img/0.8/collection-light-ja.png" alt="コレクションのホーム" loading="lazy"></picture></figure>
-<h3>iPhoneリモコン</h3>
-<p>iPhoneから操作するリモコンアプリ「Fidenne Remote」が、App Storeで無料で公開されています。いま流れている曲を見ながら、再生・音量・出力デバイス・サウンドプリセットを手元で切り替えられます。<a href="https://apps.apple.com/app/fidenne-remote/id6830150482">App Storeで入手<span aria-hidden="true"> ↗</span></a></p>
-<p>画面は韓国語・English・日本語、ライト・ダークのテーマで使えます。</p></section>
-<section id="terms" aria-labelledby="terms-title"><h2 id="terms-title">利用規約を守るしくみ</h2>
-<p>音楽サービスに関わる機能は、各サービスの利用規約を守るように作ってあります。再生は各サービスの公式アプリとウェブが行い、FidenneはMacから出る音だけを受け取って処理します。Spotifyは自分の開発者キーで接続し、Spotifyから受け取った情報はほかのサービスと混ぜません。YouTube Musicは、公式のウェブ画面をブラウザ拡張機能で操作します。</p>
-<h3>しないこと</h3>
-<ul><li>音を録音したり、ファイルとして保存したりしません。</li><li>音源をダウンロードしたり、保護を解除したりしません。</li><li>広告をブロックしたり、スキップしたりしません。</li><li>広告や分析ツールは入れていません。再生履歴と設定はそのMacにだけ残り、開発者には届きません。</li></ul></section>
-<section id="install" aria-labelledby="install-title"><h2 id="install-title">最初の音を聴くまで</h2><p>初めて再生する前に、DACやアンプの音量を十分に下げてください。</p><ol class="setup-steps"><li><h3>MacとDACを確認</h3><p>M1以降のAppleシリコンMacとmacOS 15以降が必要です。外付けUSB DACをおすすめします。DSD出力には、選んだDSDレートに対応するDACが必要です。内蔵スピーカー・AirPods・HDMIでもFidenneが音を処理してPCMで送り、最後にmacOSがミックスして出力します。</p></li>
-<li><h3>アプリをインストール</h3><p>リリースページから.dmgをダウンロードして開き、Fidenneをアプリケーションフォルダへ移動します。そのフォルダからアプリを開きます。Spotifyは自分のSpotify開発者キーを、YouTube MusicはSafari・Chrome・Edgeの拡張機能を接続して使います。Chrome・Edgeの拡張機能は<a href="https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi">Chrome ウェブストア</a>・<a href="https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi">Edge アドオン</a>からインストールし、Safariの拡張機能はアプリに入っています。権限の許可やSpotify・YouTube Musicの接続まで一歩ずつ進めたいときは、<a href="install.html">インストールと使い方のガイド</a>をご覧ください。</p></li>
-<li><h3>出力と入力を選ぶ</h3><p>初回設定で出力先のDACを選びます。入力にはFidenne Inletまたはシステムタップを選びます。Inletは別途インストールが必要です。システムタップはインストール不要で、48 kHzで取り込みます。必要な権限は、機能を初めて使うときにmacOSが確認します。</p></li>
-<li><h3>小さい音量で再生</h3><p>再生アプリで曲を選びます。Fidenneの出力方式を確認し、開始時の案内に従います。音が出ることを確認してから、DACやアンプの音量を少しずつ上げます。</p></li></ol></section>
-<section id="privacy" aria-labelledby="privacy-title"><h2 id="privacy-title">送信する前に、自分で選ぶ</h2><ul><li>このサイトにはトラッカー・分析スクリプト・外部フォントはありません。アプリは取り込んだ音をファイルに保存したり、AI提供元へ送ったりしません。</li><li>オンライン歌詞検索は同意後に曲情報をLRCLIBへ送ります。AI翻訳は、同意した提供元へ歌詞と翻訳に必要な情報を送ります。</li><li>DSPヘルパーは希望の文と現在の音の設定など、依頼に必要な情報を送ります。音声や曲情報は送りません。送信前に内容を確認できます。</li><li>クラウドAIは自分で保存したAPIキーを使い、提供元の料金が発生する場合があります。リクエストだけで設定を自動適用することはありません。</li><li>曲の情報カードは、「探してみる」を押したあと、再生中の曲のタイトル・アーティスト・長さをMusicBrainzとWikidataへ送って情報を探します。コレクションは初めて開くときに確認し、オンにした場合だけアルバム名とアーティスト名をMusicBrainzへ送ります。どちらも設定でオフにできます。</li><li>開発者に届くのは、「問題の報告・ご意見」から自分で送信を押した問題の報告とご意見だけです。送信前に含まれる内容を確認でき、サーバーでは開発者が受け取った時点ですぐ、遅くとも90日後に削除されます。</li></ul><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.en.md">プライバシーポリシー (English)</a></section>
-<section id="changes" aria-labelledby="changes-title"><h2 id="changes-title">0.8.0以降の変更点</h2>
-<p>0.8.0をお使いだった場合は、アプリ内のFidenne › アップデートを確認…で、0.8.7まで一度にアップデートできます。各バージョンの詳しい内容は<a href="https://github.com/fidenne/fidenne/releases">リリースページ</a>にあります。</p>
-<h3>0.8.7</h3>
-<ul><li><strong>時間のない歌詞にも自分のシンク</strong> — 歌詞タブで自分で合わせた行の時間が、時間のない歌詞にも適用されます。合わせた行は再生位置に合わせて強調され、押してその行へ移動できます。合わせていない行は、これまでどおり時間なしで表示されます。</li><li><strong>日本語の発音の行を聞こえるとおりに</strong> — ハングルの発音の行を、聞こえるとおりに、句のまとまりでつなげて表記します。語頭のか・た・ち・て・とは카・타・치・테・토、つは츠と表記します。</li><li><strong>コレクションの最初のお知らせをどこからでも1回</strong> — コレクションを最初に開く場所がどこでも（今日・クレジット・グループ・人のページ）、最初のお知らせのシートが1回表示されます。設定ですでに答えている場合はその答えを表示し、<strong>続ける</strong>を押しても答えは変わりません。このお知らせを見るまではApple Musicの再生がコレクションに数えられず、<strong>もう一度取り出す</strong>・<strong>最近知ったアーティスト</strong>の棚がほとんど空だった問題が解消されます。</li><li>修正：Apple Musicで曲が切り替わるときに最初からやり直しになったり5秒ほど音が止まったりする問題、歌詞シンクの−/+を素早く何度も押すとアプリが止まる問題、再生中のジャケットに同じ曲を収めた別の盤のものが出る問題、<strong>リセット</strong>やバンドの手直しのあともAutoEQのページが<strong>適用済み</strong>のままで<strong>適用</strong>が押せなかった問題、次の曲が始まったあとも曲情報タブに前の曲の人物の情報が残る問題。</li></ul>
-<h3>0.8.6</h3>
-<ul><li><strong>部屋で聴く</strong> — <strong>DSP › クロスフィード・コンボリューション</strong>のページは、上にクロスフィード、下にコンボリューションがある1ページになりました。部屋のカード4枚（<strong>小さな部屋</strong> · <strong>スタジオ</strong> · <strong>リビング</strong> · <strong>コンサートホール</strong>）か<strong>オフ</strong>を押すと、その部屋がすぐに聞こえます。部屋には左右の混ざりがすでに入っているのでクロスフィードはオフになり、<strong>クロスフィードをもう一度オンにする</strong>で戻せます。お持ちのIRファイルは<strong>自分のIRファイル</strong>でこれまでどおり使えます。</li><li><strong>再起動なしのコンボリューション</strong> — 再生中にコンボリューションをオンにしたり、部屋やIRファイルを変えたりしても、エンジンを再起動せずにすぐ反映します。</li><li><strong>ゲインが新しいファイルに合う</strong> — 新しいIRファイルを選ぶと、<strong>ゲイン</strong>がそのファイルの<strong>提案値</strong>に合わせられます。同じファイルを選び直したときは、自分で直した値を保ちます。</li><li><strong>歌詞の背景を映像全体に</strong> — <strong>動画の設定</strong>（歯車） › <strong>歌詞の背景</strong>で<strong>背景板</strong>と<strong>動画全体</strong>から選びます。<strong>動画全体</strong>は文字の後ろの板の代わりに映像そのものを暗くします。初期設定は<strong>背景板</strong>です。</li><li><strong>グループの提案を保存したときのお知らせ</strong> — コレクションのホームの<strong>グループの提案</strong>のタイルを押すと、「「…」グループを保存しました」と<strong>表示</strong>・<strong>取り消す</strong>・<strong>閉じる</strong>が出ます。</li><li>コンボリューションの拒否の文と、同じ警告が2回出る問題を直しました。ライブラリにない Apple Music のチャートの曲・アルバム・プレイリストは、Musicでそのページを開いてお知らせします。出力デバイスが開始で止まっているときも、停止がすぐ効きます。</li></ul>
-<h3>0.8.5</h3>
-<ul><li><strong>ローカルライブラリを一新</strong> — ローカルに<strong>ホーム</strong>タブができました。続きを聴く・グループ・最近追加したアルバム・しばらく聴いていないアルバムを棚で表示し、アルバムとアーティストにはそれぞれのページがあります。戻る・進むで見てきたページを行き来します。</li><li><strong>グループ</strong> — 曲・アーティスト・アルバムの絞り込みで選んだものを<strong>グループとして保存</strong>します。アプリがライブラリからグループを提案することもあります。グループを削除しても音楽ファイルはそのままです。</li><li><strong>ローカルの曲をドラッグ</strong> — ローカルの曲をローカルのプレイリストや「次に再生」にドロップします。</li><li><strong>外付けディスクの音楽フォルダ</strong> — ディスクが外れると、そのフォルダの曲を薄く表示して再生しません。もう一度つなぐと元に戻ります。</li><li><strong>行ごとの歌詞シンク</strong> — 歌詞タブの<strong>シンクを編集</strong>で行ごとの開始時間を直し、時間のない歌詞は<strong>シンクを作る</strong>で行ごとに Return を押して合わせます。アルバム画面では歌詞の行を長押しするか、右クリック › <strong>この行のシンクを調整…</strong>で、その行だけをすぐに合わせます。</li><li><strong>映像の上の字幕を自由に</strong> — 字幕の大きさをスライダーで変え、ドラッグして好きな位置に置けます。行の切り替えは<strong>下から上がる</strong>と<strong>すぐに切り替える</strong>から選べます。</li><li><strong>コレクションの列を続けて再生</strong> — コレクションの列でアルバムの再生ボタンを押すと、そのアルバムのあと同じ列の次のアルバムへ続きます。</li><li><strong>Apple Musicが曲を飛ばし続けるときに停止</strong> — ミュージックアプリが曲を再生できずに次の曲へ飛ばし続けると、Fidenneが一度止めてお知らせします。</li><li><strong>FLACのアルバムアーティスト・ディスク番号</strong> — FLACファイルに書かれたアルバムアーティストとディスク番号を読み取り、ゲストアーティストを含むアルバムが一つにまとまり、複数枚組のディスクの順番も正しくなります。</li><li><strong>Inletクロックの情報</strong> — 出力情報ⓘが「クロック補正中」のとき、いちばん上に「ロックしていない理由」が表示されます。</li><li>修正：Spotifyのプレイリスト確認が終わらない問題と前のアカウントの確認結果が残る問題、iPhoneリモコンが切断と再接続を繰り返す問題、コレクション「今日」のタイルがダブルクリックしないと開かない問題、歌詞の発音表記「アプリの言語に従う」が翻訳先の言語に従っていた問題、サイドバーの長い名前が2行にはみ出す問題、VoiceOverがローカルの曲の1行を何度も読み上げる問題など。</li></ul>
-<h3>0.8.4</h3>
-<ul><li><strong>新機能のお知らせ</strong> — アップデート後に初めて開いたとき、変わったことを一度だけ表示します。ヘルプメニューからもう一度見られます。</li><li><strong>拡張をストアから</strong> — 設定のインストール案内の最初の手順が「ストアを開く」ボタンになりました。</li><li><strong>利用規約に3つの条項</strong> — 問題の報告・ご意見、公開データ、ご自身のキーで使うAIについての条項を加え、もう一度同意をお願いします。規約はアプリの言語の翻訳を先に表示します。</li><li>アップデートのお知らせがアプリの言語の1行になりました。再生履歴で、長い曲名でカードがずれる問題とアルバムのジャケットがちらつく問題を直しました。</li></ul>
-<h3>0.8.3</h3>
-<ul><li><strong>コレクションタブ</strong> — ローカルファイルとApple Musicライブラリから、今日聴くアルバムを選び、しばらく聴いていないアルバム・1年前の今ごろに聴いたアルバム・最後まで聴いていないアルバム・最近知ったアーティストをもう一度取り出します。</li><li><strong>クレジット</strong> — アーティスト・作曲者ごとに、その人のアルバムと参加した録音をひとつのページで見られます。</li><li><strong>新しい再生履歴</strong> — 日から年までの期間を選んで、聴いた時間、よく聴いた曲・アーティスト・アルバム、どんな音で・どこで・いつ聴いたかを、ひとつの画面で見られます。</li><li><strong>曲の情報カード</strong> — アルバムモードの情報ページで、その曲のクレジットと発売情報を探せます。</li><li><strong>問題の報告・ご意見</strong> — メールアプリなしで、アプリからそのまま暗号化して送れます。</li><li>修正：初回起動の直後、大きなアルバム表示の時間が0:00で止まっていた問題、DACが開始できないときに長く止まっていた問題、Spotifyの曲でのアルバムモードの背景色。</li><li><strong>Chrome・Edgeの拡張機能をストアから</strong> — YouTube Musicの拡張機能「Fidenne for YouTube Music」が<a href="https://chromewebstore.google.com/detail/mpgkangincinpgmnhdfjhejpbmeflfmi">Chrome ウェブストア</a>と<a href="https://microsoftedge.microsoft.com/addons/detail/bdommfkccbjfddlndmahllnlgejcnnoi">Edge アドオン</a>に公開されました。デベロッパーモードなしでインストールでき、アップデートはブラウザが自動で行います。</li></ul>
-<h3>0.8.2</h3>
-<ul><li><strong>マルチチャンネル入力</strong> — ミュージックなどの再生アプリの5.1・7.1・7.1.4の音をFidenne Inlet 16chで受け取り、マルチチャンネル入力プラグインで2chにするか、マルチチャンネル出力デバイスへそのまま送ります（ベータ）。</li><li><strong>フィルター・DSDパネル</strong> — Playback Chainで、フィルターの処理方式・種類・長さと、DSDの変換方式をひとつのパネルで選び、長さ・レイテンシー・CPUを数値で確認できます。「追従」は「ソースに追従」に名前が変わりました。</li><li><strong>設定のプレビュー</strong> — テーマ・再生カプセル・歌詞の表示などの外観の設定を、選ぶとその場で絵でプレビューできます。</li><li>3つのサービスのホームがより速く開き、メモリの使用も減りました。スリープ中のエンジンをブラウザの音が起こしたとき、ほかのアプリのDACを横取りしてしまう問題なども修正しました。</li></ul>
-<h3>0.8.1</h3>
-<ul><li><strong>アプリで音量を調整</strong> — 本体に音量調整がないDACでも、オンにするとアプリがDACの手前で音量を下げます（既定はオフ、オンの間はビットパーフェクトではありません）。</li><li><strong>いいね</strong> — Apple Music・Spotifyの曲も、同じ場所、同じ操作でいいねできます。</li><li>アルバムモードのアーティスト名を押すとApple Musicのアーティストページが開き、アプリ内の動画を止めると音楽も一緒に止まります。Playback Chainにコンボリューションのチップが加わりました。</li><li>Fidenneのリストで曲が変わるときに別の曲が一瞬流れる問題、Apple Musicライブラリへの追加が止まる問題なども修正しました。</li></ul></section>
-<section id="help" aria-labelledby="help-title"><h2 id="help-title">困ったときは、ここから</h2><p>音が出ない場合は、まず入力・出力デバイスと出力方式を確認してください。使ってみて良かった点、不便な点、うまく動かない点は、アプリのヘルプ › 「問題の報告・ご意見」から送ってください。音が途切れたり止まったりする問題は、このウインドウから送っていただけると原因を探しやすくなります。おかしいと感じた瞬間に⌃⌥⌘Kを押すと、その時刻を診断記録に印として残し、同じウインドウが開きます。</p><p><strong>特に助かる情報:</strong> お使いのDACの機種、サンプルレートが変わるときに音が途切れるか、最初に迷った場所。ヘルプ › 「問題の報告・ご意見」から送ってください。</p><div class="resource-links"><a href="install.html">インストールと使い方のガイド</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/MANUAL.md">マニュアル (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/HOW-TO.md">やりたいこと別ガイド (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/TROUBLESHOOTING.md">問題の確認 (English)</a><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/KNOWN_LIMITATIONS.md">既知の制限事項 (English)</a><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></div></section>
-</main>
-<footer><p>Fidenne · 0.8.7</p><p>このガイドは0.8.7の機能を説明しています。画面に出てくるアルバム・曲・人物の名前、ジャケット、歌詞は、すべてこの紹介のために作ったものです。公開状況とインストールファイルはリリースページで確認してください。</p><p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p></footer>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="download" aria-labelledby="download-title"><span class="legacy-anchor" id="platforms"></span><span class="legacy-anchor" id="platforms-title"></span>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="download-title">ダウンロード</h2>
+          <p class="lead"><span class="sent">どちらの版も無料で、同じリリースページから入手します。</span><span class="sent">バージョン番号はプラットフォームごとに別々に付けています。</span><span class="sent">Windows 版も Mac 版もアプリ内でアップデートできます。</span></p>
+        </div>
+        <div class="tile-grid tile-grid-dl">
+          <article class="tile tile-dl tile-win" id="windows" aria-labelledby="tile-win">
+            <div class="tile-head">
+              <span class="tile-icon tile-icon-win"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="8" y1="20" x2="16" y2="20"/><line x1="12" y1="16" x2="12" y2="20"/></svg></span>
+              <h3 id="tile-win">Windows</h3>
+              <p class="tile-meta tile-meta-win">0.1.0-Beta (15281) · 2026-12-21 · 公開ベータ</p>
+              <p class="tile-hl">Windows に合わせて画面を新しく作りました。</p>
+            </div>
+            <p class="tile-alert tile-alert-warn"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2.5 19.5A1 1 0 0 0 3.36 21h17.28a1 1 0 0 0 .86-1.5L12 3Z"/><line x1="12" y1="9" x2="12" y2="13.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg> スマート アプリ コントロールがオンの PC にはインストールできません <span class="nb">— <a href="#smart-app-control">詳しく</a></span></p>
+            <div class="btn-group"><a class="btn btn-primary" href="https://github.com/fidenne/fidenne/releases/download/windows-v0.1.0/Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg> Windows 用インストーラーをダウンロード（.exe）</a></div>
+            <p class="tile-links"><a href="#win-verify">SHA-256 の確認</a> · <a href="https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0" target="_blank" rel="noopener">Windows 版リリース<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></p>
+            <p class="tile-more"><a href="../ja/windows.html">Windowsでのインストールと使い方 <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article class="tile tile-dl tile-mac" id="mac" aria-labelledby="tile-mac">
+            <div class="tile-head">
+              <span class="tile-icon tile-icon-mac"><svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="11" rx="2"/><line x1="2" y1="19" x2="22" y2="19"/></svg></span>
+              <h3 id="tile-mac">Mac</h3>
+              <p class="tile-meta tile-meta-mac">0.8.7 · 公開ベータ</p>
+              <p class="tile-hl">ミュージックアプリの Apple Music の音を、Fidenne Inlet で曲ごとのもとのレートのまま受け取ります。</p>
+            </div>
+            <p class="tile-alert"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6.5v5.5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6.5L12 3Z"/><polyline points="9 12 11 14 15.5 9.5"/></svg> Apple の公証を受けているので、ダウンロードしてそのまま開けます。</p>
+            <div class="btn-group"><a class="btn btn-primary" href="https://github.com/fidenne/fidenne/releases/download/v0.8.7/Fidenne-0.8.7.dmg"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg> Mac 版をダウンロード — インストールファイル（.dmg）</a></div>
+            <p class="tile-links"><a href="https://github.com/fidenne/fidenne/releases/tag/v0.8.7" target="_blank" rel="noopener">Mac 版リリース<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></p>
+            <p class="tile-more"><a href="../ja/install.html">Macでのインストールと使い方 <span aria-hidden="true">→</span></a></p>
+          </article>
+        </div>
+        <div class="reqs" id="before-install" aria-labelledby="before-title">
+          <h3 id="before-title">インストールの前に</h3>
+          <div class="reqs-cols">
+            <div class="reqs-col reqs-win" id="requirements">
+              <p class="reqs-name"><span class="ptag ptag-win">Windows</span></p>
+              <details class="accordion sac" id="smart-app-control"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2.5 19.5A1 1 0 0 0 3.36 21h17.28a1 1 0 0 0 .86-1.5L12 3Z"/><line x1="12" y1="9" x2="12" y2="13.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg><span class="accordion-title">スマート アプリ コントロールがオンの PC にはインストールできません</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="accordion-content"><p>Windows 11 のスマート アプリ コントロールがオンの場合、この署名のないインストーラーはブロックされ、インストールできません。現在、この環境はサポート対象外です。個人で負担するにはコード署名の費用が大きいため、署名付きインストーラーの配布は今後検討しています。</p></div></details>
+              <h4>動作環境</h4>
+              <ul><li><strong>Windows 11（x64）</strong> — 対応しています。</li><li><strong>Windows 10</strong>（バージョン 2004・ビルド 19041 以降、x64）<br>インストールはできますが、未検証でサポート対象外です。<span class='req-note'>「アプリの音だけ」は Windows のプロセスループバックを使います。Microsoft の資料では最小ビルドが 20348 のため Windows 10 では動作しないことがあり、その場合はアプリが VB-Cable を使う方法を案内します。</span></li><li><strong>ARM・32 ビット PC</strong> — インストールできません。</li><li><strong>管理者権限</strong> — 不要です。</li><li><strong>Microsoft Edge WebView2</strong> — Apple Music の画面に使います。Windows 11 には含まれています。</li></ul>
+              <h4 id="win-verify">SHA-256 の確認</h4>
+              <p>インストールする前に、ダウンロードしたファイルの SHA-256 がリリースページの値と一致するか確認してください。異なる場合はインストールしないでください。 <a href="../ja/windows.html#verify">SHA-256 の確認方法 <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div class="reqs-col reqs-mac">
+              <p class="reqs-name"><span class="ptag ptag-mac">Mac</span></p>
+              <h4>動作環境</h4>
+              <ul><li><strong>Appleシリコン Mac</strong>（M1 以降）</li><li><strong>macOS 15</strong> 以降</li><li><strong>Apple の公証</strong>を受けて配布</li><li><strong>インストール後 約 80 MB</strong></li></ul>
+              <h4>アップデート</h4>
+              <p>一度インストールすれば、それ以降はアプリ内でアップデートされます。</p>
+            </div>
+          </div>
+        </div>
+        <div class="tile-grid tile-grid-small">
+          <article class="tile tile-small" aria-labelledby="tile-ios">
+            <h3 id="tile-ios"><span class="legacy-anchor" id="remote"></span><span class="legacy-anchor" id="remote-title"></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg> iPhone・iPad のリモコン</h3>
+            <p class="tile-meta">Fidenne Remote · App Store で無料</p>
+            <p>Windows PC または Mac と同じネットワークで接続し、再生を操作します。Mac では Bluetooth でも接続できます。</p>
+            <p class="tile-more"><a href="https://apps.apple.com/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">App Storeで入手<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></p>
+          </article>
+          <article class="tile tile-small" aria-labelledby="tile-android">
+            <h3 id="tile-android"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.5" width="10" height="19" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg> Android</h3>
+            <p class="tile-meta"><span class="badge badge-neutral"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg> 準備中</span></p>
+            <p>Android 版 Fidenne Remote を準備しています。公開時期とダウンロード先はまだ決まっていません。</p>
+            <p class="tile-more"><a href="../ja/android.html">準備状況を見る <span aria-hidden="true">→</span></a></p>
+          </article>
+        </div>
+        <p class="section-note"><span class="sent">外付けUSB DAC推奨 · 初めて音を出す前に、DACとアンプの音量を下げておいてください。</span><span class="sent">ひとりで作っているアプリなので、まだ少しずつ直しているところがあります。</span><span class="sent">アプリは無料で、広告もありません。</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="path" aria-labelledby="path-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="path-title">音が通る道すじ</h2>
+          <p class="lead"><span class="sent">再生はこれまで使っていたアプリがそのまま行います。</span><span class="sent">Fidenneはそのアプリが出す音を受け取って整え、DACへ渡します。</span></p>
+        </div>
+        <ol class="signal-flow"><li class="signal-step"><span class="signal-step-num">1</span><strong>再生アプリ</strong><span class="meta-line">Spotify・YouTube Music・Apple Music</span></li><li class="signal-step"><span class="signal-step-num">2</span><strong>音を受け取る</strong><span class="meta-line">Windows：アプリの音だけ・システム全体・VB-Cable<br>Mac：Fidenne Inlet・システムタップ</span></li><li class="signal-step"><span class="signal-step-num">3</span><strong>Fidenne エンジン</strong><span class="meta-line">EQ・Ostrum・クロスフィード・コンボリューション・プラグイン・フィルター</span></li><li class="signal-step"><span class="signal-step-num">4</span><strong>お使いのDAC</strong><span class="meta-line">PCM、またはDSD（DoP）</span></li></ol>
+        <p class="section-note">パソコンにある音楽ファイルはFidenne内で再生され、エンジンからこの道すじに加わります。</p>
+      </div>
+    </section>
+
+    <section class="section features-intro" id="features" aria-labelledby="features-title"><span class="legacy-anchor" id="new-on-windows"></span><span class="legacy-anchor" id="new-on-windows-title"></span><span class="legacy-anchor" id="mac-only"></span><span class="legacy-anchor" id="mac-only-title"></span>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="features-title">Fidenne でできること</h2>
+          <p class="lead"><span class="sent">使う順に整理しました。</span><span class="sent">Windows か Mac の一方にだけある機能には印を付けています。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feature-section" id="f-sound" aria-labelledby="f-sound-title"><span class="legacy-anchor" id="sound"></span><span class="legacy-anchor" id="sound-title"></span>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-sound-title">音</h2>
+          <p class="lead">ヘッドホンの補正から部屋の響きまで、音を好みに整えます。</p>
+        </div>
+        <figure class="screenshot-figure wide-shot" id="shot-windows-dsp">
+  <picture data-themed="true"><source media="(prefers-color-scheme: dark)" srcset="../img/0.1/windows-dsp-dark-ja.png" data-dark-src="../img/0.1/windows-dsp-dark-ja.png"><img src="../img/0.1/windows-dsp-light-ja.png" data-light-src="../img/0.1/windows-dsp-light-ja.png" alt="EQ 画面 — 周波数特性グラフと、10 バンドのフィルター・周波数・ゲイン・Q の設定" width="1680" height="1250" loading="lazy" decoding="async"></picture>
+  <figcaption class="screenshot-caption"><span class="ptag ptag-win">Windows</span> Windows 版 Fidenne 0.1.0 ベータの EQ 画面</figcaption>
+</figure>
+        <dl class="feature-list"><div class="frow"><dt>ヘッドホン補正 EQ</dt><dd><span class="fdesc">ヘッドホンを選ぶと、公開測定データで音を合わせます（AutoEQ）。</span></dd></div><div class="frow"><dt>自分で組む EQ</dt><dd><span class="fdesc">バンドを自分で調整し、Equalizer APO・AutoEq ファイルも取り込めます。</span></dd></div><div class="frow"><dt>言葉で頼む EQ 提案</dt><dd><span class="fdesc">好みの音を文章で書くと、AI が設定をいくつか提案します。</span><span class="fnote">自分の API キーを使い、提供元の料金が発生する場合があります。</span></dd></div><div class="frow"><dt>Ostrum トーン調整</dt><dd><span class="fdesc">低音・広がり・音の幅を少しずつ調整します。</span></dd></div><div class="frow"><dt>クロスフィード</dt><dd><span class="fdesc">ヘッドホンの音を、スピーカーで聴くような聞こえ方にします。</span></dd></div><div class="frow"><dt>コンボリューション</dt><dd><span class="fdesc">用意された部屋や自分のインパルス応答で、部屋の響きを加えます。</span></dd></div><div class="frow"><dt>プラグイン</dt><dd><span class="fdesc">お持ちのプラグインを、再生チェーンの好きな位置に入れます。</span></dd></div><div class="frow"><dt>アップサンプリング</dt><dd><span class="fdesc">選んだフィルターで PCM のレートを上げて DAC へ送ります。</span></dd></div><div class="frow"><dt>DSD 出力</dt><dd><span class="fdesc">DSD を DoP で DAC へ送ります。</span><span class="fnote"><span class="ptag ptag-win">Windows</span> 排他モードで送ります。</span><span class="fnote"><span class="ptag ptag-mac">Mac</span> システムミキサーを通る出力では使えません。</span></dd></div><div class="frow"><dt>共有・排他モード <span class="ptag ptag-win">Windows</span></dt><dd><span class="fdesc">DAC への送り方を、共有モードと排他モードから選びます。</span></dd></div><div class="frow"><dt>再生チェーン</dt><dd><span class="fdesc">音が通る段階と、ビットパーフェクトかどうかをひと目で示します。</span><span class="fnote">システムミキサーを通る経路は、ビットパーフェクトではありません。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section section-muted feature-section" id="f-streaming" aria-labelledby="f-streaming-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-streaming-title">ストリーミングサービスと一緒に</h2>
+          <p class="lead"><span class="sent">いつものアプリで再生すれば、Fidenne が出てくる音を受け取って整えます。</span><span class="sent">アカウントやライブラリを移す必要はありません。</span></p>
+        </div>
+
+        <dl class="feature-list"><div class="frow"><dt>Spotify</dt><dd><span class="fdesc">Spotify アプリで聴いている曲の音を受け取って整えます。</span></dd></div><div class="frow"><dt>Spotify アカウントの接続 <span class="ptag ptag-mac">Mac</span></dt><dd><span class="fdesc">自分の Spotify アプリの Client ID を入れると、Fidenne 内で探して開けます。</span><span class="fnote">次のアップデートで外します。Spotify の開発者規約の変更（2027年1月適用）で、ほかのアプリが Spotify アカウントで提供できる機能が狭まり、公式アプリより優れた点がないためです。</span></dd></div><div class="frow"><dt>YouTube Music</dt><dd><span class="fdesc">公式のウェブ画面を、ブラウザ拡張機能で操作します。</span><span class="fnote"><span class="ptag ptag-win">Windows</span> Chrome・Edge の拡張機能を使います。</span><span class="fnote"><span class="ptag ptag-mac">Mac</span> Chrome・Edge・Safari の拡張機能を使います。</span></dd></div><div class="frow"><dt>Apple Music <span class="ptag ptag-win">Windows</span></dt><dd><span class="fdesc">アプリ内の画面（WebView2）でサインインして再生します。</span></dd></div><div class="frow"><dt>Apple Music <span class="ptag ptag-mac">Mac</span></dt><dd><span class="fdesc">ミュージックアプリで再生し、そのライブラリを Fidenne で開きます。</span></dd></div><div class="frow"><dt>音の受け取り方 <span class="ptag ptag-win">Windows</span></dt><dd><span class="fdesc">自動・アプリの音だけ・システム全体・VB-Cable から選びます。</span><span class="fnote">自動は、元の音を分離できるときだけ DSP をかけます。</span></dd></div><div class="frow"><dt>アプリの音だけ <span class="ptag ptag-win">Windows</span></dt><dd><span class="fdesc">Spotify・Apple Music のデスクトップアプリの音だけを受け取ります。</span><span class="fnote">YouTube Music はブラウザ単位なので、ほかのタブの音も入ることがあります。</span></dd></div><div class="frow"><dt>DSP 用の補助出力 <span class="ptag ptag-win">Windows</span></dt><dd><span class="fdesc">空いている出力機器を「DSP 用の補助出力（聴かない機器）」に選ぶと、何もインストールせずにストリーミングの音に DSP をかけます。</span><span class="fnote">その機器のスピーカーは切り、Windows でミュートはしないでください。空いている機器がないときだけ VB-Cable（無料）を使います。</span></dd></div><div class="frow"><dt>Fidenne Inlet <span class="ptag ptag-mac">Mac</span></dt><dd><span class="fdesc">Apple Music の音を、曲ごとのもとのレートのまま受け取ります。</span><span class="fnote">5.1・7.1 も受け取れます。インストールしない場合はシステムタップ（48 kHz）を使います。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section feature-section" id="f-files" aria-labelledby="f-files-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-files-title">手元の音楽ファイル</h2>
+          <p class="lead"><span class="sent">ライブラリエンジンが音楽ファイルのタグを読み取り、アルバム・アーティスト・作曲家別に整理します。</span><span class="sent">ジャンルや年代ごとのグループも提案します。</span></p>
+        </div>
+
+        <dl class="feature-list"><div class="frow"><dt>音楽フォルダ</dt><dd><span class="fdesc">フォルダを追加すると、アルバム・アーティスト・曲から音楽を探して再生できます。</span></dd></div><div class="frow"><dt>同名アルバムの区別 <span class="ptag ptag-win">Windows</span></dt><dd><span class="fdesc">発売年や収録曲の構成から、同じタイトルのアルバムを区別します。</span></dd></div><div class="frow"><dt>クレジット</dt><dd><span class="fdesc">作曲家やアーティストを選ぶと、その人が参加した曲やアルバムをまとめて表示します。</span></dd></div><div class="frow"><dt>自分だけのグループ</dt><dd><span class="fdesc">ジャンル・ファイル形式・サンプルレートで曲を絞り込み、条件をグループとして保存します。</span></dd></div><div class="frow"><dt>統合ライブラリ</dt><dd><span class="fdesc">手元のファイルと Apple Music・YouTube Music から読み込んだ曲を一か所で見られます。</span><span class="fnote">ストリーミングの曲と手元のファイルを同じプレイリストやキューに混ぜて再生することはできません。</span><span class="fnote">Spotify の規約に従い、Spotify のライブラリは統合ライブラリに含めません。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section section-muted feature-section" id="f-lyrics" aria-labelledby="f-lyrics-title"><span class="legacy-anchor" id="listen"></span><span class="legacy-anchor" id="listen-title"></span>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-lyrics-title">歌詞と鑑賞画面 <span class="name-note">（Mac アプリでは「アルバムモード」）</span></h2>
+          <p class="lead">曲に合わせて流れる歌詞と翻訳を、大きな画面でも楽しめます。</p>
+        </div>
+        <figure class="screenshot-figure wide-shot" id="shot-album">
+  <picture data-themed="true"><source media="(prefers-color-scheme: dark)" srcset="../img/0.8/album-dark-ja.png" data-dark-src="../img/0.8/album-dark-ja.png"><img src="../img/0.8/album-light-ja.png" data-light-src="../img/0.8/album-light-ja.png" alt="鑑賞画面 — 左に大きなジャケットと再生操作、中央に曲に合わせて流れる歌詞、右に再生チェーン" width="2000" height="1285" loading="lazy" decoding="async"></picture>
+  <figcaption class="screenshot-caption"><span class="ptag ptag-mac">Mac</span> Mac 版 Fidenne 0.8 系の鑑賞画面</figcaption>
+</figure>
+        <dl class="feature-list"><div class="frow"><dt>流れる歌詞</dt><dd><span class="fdesc">歌っている行に合わせて、歌詞を送って表示します。</span></dd></div><div class="frow"><dt>歌詞を探す</dt><dd><span class="fdesc">手元の LRC ファイルを関連付けるか、同意すれば LRCLIB から探します。</span></dd></div><div class="frow"><dt>翻訳と発音</dt><dd><span class="fdesc">AI で歌詞を翻訳し、日本語・中国語の歌詞に発音表記を付けます。</span><span class="fnote">自分の API キーを使います。Spotify の曲も翻訳し、Spotify から得た情報は送りません。</span></dd></div><div class="frow"><dt>歌詞の編集</dt><dd><span class="fdesc">歌詞を行ごとに直せます。</span><span class="fnote"><span class="ptag ptag-win">Windows</span> LRCLIB の版を選び、原文・発音・翻訳を行ごとに直します。</span><span class="fnote"><span class="ptag ptag-mac">Mac</span> 行ごとに開始時刻を合わせて、同期を直します。</span></dd></div><div class="frow"><dt>歌詞ウインドウ</dt><dd><span class="fdesc">ほかのアプリを使う間も、小さな歌詞ウインドウを表示しておけます。</span></dd></div><div class="frow"><dt>鑑賞画面</dt><dd><span class="fdesc">大きなジャケットと歌詞、曲の情報をひとつの画面で見ながら聴けます。</span></dd></div><div class="frow"><dt>曲と一緒に見る映像</dt><dd><span class="fdesc">曲に合うミュージックビデオやライブ映像を一緒に再生します。</span><span class="fnote"><span class="ptag ptag-win">Windows</span> アルバム画面で映像を開き、使う検索サイト（YouTube 以外も可）を登録します。映像ページには、自分で選んだブラウザー拡張機能を読み込むこともできます。</span><span class="fnote"><span class="ptag ptag-mac">Mac</span> 曲ごとに選んだ映像を覚えておきます（Spotify の曲を除く）。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section feature-section" id="f-history" aria-labelledby="f-history-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-history-title">再生履歴</h2>
+          <p class="lead">何をどれだけ聴いたかを、期間ごとに振り返れます。</p>
+        </div>
+        <figure class="screenshot-figure wide-shot" id="shot-windows-feature">
+  <picture data-themed="true"><source media="(prefers-color-scheme: dark)" srcset="../img/0.1/windows-feature-dark-ja.png" data-dark-src="../img/0.1/windows-feature-dark-ja.png"><img src="../img/0.1/windows-feature-light-ja.png" data-light-src="../img/0.1/windows-feature-light-ja.png" alt="再生履歴に表示された今週のストーリー、曜日別の再生時間、よく聴いた曲" width="1680" height="1250" loading="lazy" decoding="async"></picture>
+  <figcaption class="screenshot-caption"><span class="ptag ptag-win">Windows</span> Windows 版 Fidenne 0.1.0 ベータの再生履歴 — 今週のストーリー、曜日別の再生時間、よく聴いた曲・アーティスト・アルバム</figcaption>
+</figure>
+        <dl class="feature-list"><div class="frow"><dt>期間ごとの再生履歴</dt><dd><span class="fdesc">聴いた記録を期間ごとにまとめ、このパソコンにだけ残します。</span></dd></div><div class="frow"><dt>リスニングストーリー <span class="ptag ptag-win">Windows</span></dt><dd><span class="fdesc">再生履歴をカードにまとめ、画像としてコピーして共有できます。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section section-muted feature-section" id="f-update" aria-labelledby="f-update-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-update-title">アップデートとリモコン</h2>
+          <p class="lead">新しいバージョンはアプリ内で受け取り、再生はスマートフォンからも操作できます。</p>
+        </div>
+
+        <dl class="feature-list"><div class="frow"><dt>アプリ内アップデート</dt><dd><span class="fdesc">新しいバージョンを、アプリ内で受け取ってインストールします。</span><span class="fnote">インストール前に確認し、Fidenne のアップデート署名が正しいファイルだけをインストールします。</span></dd></div><div class="frow"><dt>iPhone・iPad のリモコン</dt><dd><span class="fdesc">同じネットワークの iPhone・iPad から再生を操作します。</span><span class="fnote"><span class="ptag ptag-win">Windows</span> Windows では初期設定でオフです。設定 › サービス・プライバシーでオンにします。</span><span class="fnote"><span class="ptag ptag-mac">Mac</span> Bluetooth でも接続できます。</span></dd></div></dl>
+      </div>
+    </section>
+
+    <section class="section section-rule" id="privacy" aria-labelledby="privacy-title"><span class="legacy-anchor" id="terms"></span><span class="legacy-anchor" id="terms-title"></span>
+      <div class="container">
+        <div class="section-header">
+          <h2 id="privacy-title">再生とプライバシー</h2>
+          <p class="lead"><span class="sent">再生は各サービスの公式アプリとウェブが行い、Fidenneはパソコンから出る音だけを受け取って処理します。</span><span class="sent">YouTube Musicは、公式のウェブ画面をブラウザ拡張機能で操作します。</span></p>
+        </div>
+        <div class="two-col">
+          <div>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6.5v5.5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6.5L12 3Z"/><polyline points="9 12 11 14 15.5 9.5"/></svg> しないこと</h3>
+            <ul><li>音を録音したり、ファイルとして保存したりしません。</li><li>音源をダウンロードしたり、保護を解除したりしません。</li><li>広告をブロックしたり、スキップしたりしません。</li><li>広告や分析ツールは入れていません。再生履歴と設定はそのパソコンにだけ残り、開発者には届きません。</li></ul>
+          </div>
+          <div>
+            <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.8" fill="currentColor"/></svg> 送信する前に、自分で選ぶ</h3>
+            <ul><li>このサイトにはトラッカー・分析スクリプト・外部フォントはありません。アプリは取り込んだ音をファイルに保存したり、AI提供元へ送ったりしません。</li><li>オンライン歌詞検索は同意後に曲情報をLRCLIBへ送ります。AI翻訳は、同意した提供元へ歌詞と翻訳に必要な情報を送ります。</li><li>クラウドAIは自分で保存したAPIキーを使い、提供元の料金が発生する場合があります。リクエストだけで設定を自動適用することはありません。</li><li>アップデートの確認では、新しいバージョンがあるかをGitHubに問い合わせます。Windows版では<b>設定 › サービス・プライバシー</b>で自動確認をオフにできます。</li></ul>
+          </div>
+        </div>
+        <p class="center-link"><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.ja.md" target="_blank" rel="noopener">プライバシーポリシー<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </section>
+
+    <section class="section" id="help" aria-labelledby="help-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="help-title">困ったときは、ここから</h2>
+          <p class="lead">音が出ない、インストールできないといったときに、症状やしたいことから探せるようにまとめました。</p>
+        </div>
+        <div class="btn-group btn-group-center"><a class="btn btn-primary" href="../ja/help.html"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg> ヘルプを開く</a></div>
+        <p class="section-note"><span class="sent">Windows ベータ版でもアプリから診断情報やご意見を送信できます。<b>設定 › 診断・問題の報告</b>の<b>問題を報告</b>で送る内容を確認し、<b>送信</b>を押したときだけ暗号化して送ります。</span><span class="sent">同じ画面の<b>メールなど、ほかの方法</b>でサポートファイルを作り、メールに添付することもできます。</span><span class="sent"><strong>特に助かる情報：</strong>お使いのDACの機種、サンプルレートが変わるときに音が途切れるか、最初に迷った場所。</span></p>
+        <p class="resource-links"><a href="../ja/windows.html">Windowsでのインストールと使い方</a> <a href="../ja/install.html">Macでのインストールと使い方</a> <a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/MANUAL.md" target="_blank" rel="noopener">マニュアル<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a> <a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/HOW-TO.md" target="_blank" rel="noopener">やりたいこと別ガイド<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a> <a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/TROUBLESHOOTING.md" target="_blank" rel="noopener">問題の確認<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a> <a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/KNOWN_LIMITATIONS.md" target="_blank" rel="noopener">既知の制限事項<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a> <a href="mailto:fidenne.support@gmail.com">サポートへメール</a></p>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="donate" aria-labelledby="donate-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="donate-title">開発者を応援</h2>
+          <p class="lead"><span class="sent">Fidenneは無料です。</span><span class="sent">開発者個人へのご支援は任意です。</span><span class="sent">ご支援の有無にかかわらず、どなたでも同じ機能をお使いいただけます。</span></p>
+        </div>
+        <div class="btn-group btn-group-center"><a class="btn btn-secondary" href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener">コーヒーを一杯おごる<span class="sr-only"> (新しいタブで開きます)</span></a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand brand-footer" href="../ja/index.html">
+            <img class="brand-icon" src="../img/icon.png" alt="" width="24" height="24">
+            <span class="brand-wordmark">Fidenne</span>
+          </a>
+          <p class="meta-line">Windows 0.1.0-Beta · Mac 0.8.7 · iPhone・iPad リモコン</p>
+          <p class="meta-line">Fidenne は無料で使えるクローズドソースのアプリです。Windows 版は初回起動時に「利用規約」を表示し、同意すると使えます。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">プラットフォーム</h2>
+          <ul class="footer-links">
+            <li><a href="../ja/windows.html">Windows（0.1.0-Beta）</a></li>
+            <li><a href="../ja/install.html">Mac（0.8.7）</a></li>
+            <li><a href="../ja/android.html">Android（準備中）</a></li>
+            <li><a href="https://apps.apple.com/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">iPhone・iPad（App Store）<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ヘルプとポリシー</h2>
+          <ul class="footer-links">
+            <li><a href="../ja/help.html">ヘルプ</a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/MANUAL.md" target="_blank" rel="noopener">マニュアル<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/KNOWN_LIMITATIONS.md" target="_blank" rel="noopener">既知の制限事項<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.ja.md" target="_blank" rel="noopener">プライバシーポリシー<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/SECURITY.ja.md" target="_blank" rel="noopener">セキュリティ問題の報告<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></li>
+            <li><a href="https://github.com/fidenne/fidenne/releases" target="_blank" rel="noopener">GitHub リリース<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener">開発者を応援（Buy Me a Coffee）<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <p class="trademark-notice">Fidenne は独立したアプリです。Spotify、Apple、YouTube との提携関係はなく、各社の承認も受けていません。各商標はそれぞれの所有者に帰属し、識別の目的にのみ使用しています。</p>
+        <p>画面に出てくるアルバム・曲・人物の名前、ジャケット、歌詞は、すべてこの紹介のために作ったものです。公開状況とインストールファイルはリリースページで確認してください。</p>
+        <p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="bmc-float" href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener" aria-label="開発者を応援 — Buy Me a Coffee（新しいタブで開きます）">
+    <svg class="bmc-cup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h12v4.5A5.5 5.5 0 0 1 10.5 20h-1A5.5 5.5 0 0 1 4 14.5V10Z" fill="currentColor" stroke="none"/><path d="M16 11.5h1.25a2.75 2.75 0 0 1 0 5.5H15.6"/><path d="M8 3.5c-.8.9-.8 1.9 0 2.8M11.5 3.5c-.8.9-.8 1.9 0 2.8"/><line x1="3" y1="22" x2="17" y2="22"/></svg>
+    <span class="bmc-label">開発者を応援</span>
+  </a>
+
+  <script src="../assets/enhance.js" defer></script>
 </body>
 </html>

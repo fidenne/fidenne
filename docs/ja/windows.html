@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 The Aural Authors -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Fidenne Windows 0.1.0-Beta · インストールと使い方</title>
+  <meta name="description" content="Fidenne Windows 0.1.0-Betaのインストールと使い方。必要なもの、ダウンロードとSHA-256の確認、「Windows によって PC が保護されました」画面、初期設定、自動アップデート、アンインストールまで一歩ずつ説明します。">
+  <link rel="canonical" href="https://fidenne.github.io/fidenne/ja/windows.html">
+  <link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows.html">
+  <link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows.html">
+  <link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/windows.html">
+  <link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fidenne">
+  <meta property="og:title" content="Fidenne Windows 0.1.0-Beta · インストールと使い方">
+  <meta property="og:description" content="Fidenne Windows 0.1.0-Betaのインストールと使い方。必要なもの、ダウンロードとSHA-256の確認、「Windows によって PC が保護されました」画面、初期設定、自動アップデート、アンインストールまで一歩ずつ説明します。">
+  <meta property="og:url" content="https://fidenne.github.io/fidenne/ja/windows.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:image" content="https://fidenne.github.io/fidenne/img/0.1/windows-guide-light-ja.png">
+  <meta property="og:image:width" content="1680">
+  <meta property="og:image:height" content="1250">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fidenne Windows 0.1.0-Beta · インストールと使い方">
+  <meta name="twitter:description" content="Fidenne Windows 0.1.0-Betaのインストールと使い方。必要なもの、ダウンロードとSHA-256の確認、「Windows によって PC が保護されました」画面、初期設定、自動アップデート、アンインストールまで一歩ずつ説明します。">
+  <meta name="twitter:image" content="https://fidenne.github.io/fidenne/img/0.1/windows-guide-light-ja.png">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../ja/index.html">
+        <img class="brand-icon" src="../img/icon.png" alt="" width="28" height="28">
+        <span class="brand-wordmark">Fidenne</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="メインメニュー">
+        <a class="nav-link" href="../ja/index.html">ホーム</a><a class="nav-link" href="../ja/windows.html" aria-current="page"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a><a class="nav-link" href="../ja/install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a><a class="nav-link" href="../ja/android.html">Android</a><a class="nav-link" href="../ja/help.html">ヘルプ</a>
+      </nav>
+
+      <div class="header-utilities">
+        <nav class="lang-switch" aria-label="言語の選択">
+          <a class="lang-link" href="../ko/windows.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="../windows.html" hreflang="en" lang="en">English</a><a class="lang-link" href="../ja/windows.html" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="ライト表示とダーク表示を切り替え" data-label-dark="ダーク" data-label-light="ライト">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="theme-toggle-text">ダーク</span>
+        </button>
+        <details class="mobile-nav">
+          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></summary>
+          <div class="mobile-nav-panel">
+            <ul class="mobile-nav-list"><li><a class="nav-link" href="../ja/index.html">ホーム</a></li><li><a class="nav-link" href="../ja/windows.html" aria-current="page"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a></li><li><a class="nav-link" href="../ja/install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a></li><li><a class="nav-link" href="../ja/android.html">Android</a></li><li><a class="nav-link" href="../ja/help.html">ヘルプ</a></li></ul>
+            <nav class="mobile-nav-langs" aria-label="言語の選択"><a class="lang-link" href="../ko/windows.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="../windows.html" hreflang="en" lang="en">English</a><a class="lang-link" href="../ja/windows.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="platform-win"><span class="legacy-anchor" id="main"></span>
+
+    <section class="hero hero-guide">
+      <div class="container">
+        <p class="eyebrow">Windows · 0.1.0-Beta · 公開ベータ</p>
+        <h1 id="hero-title">Windowsでのインストールと使い方</h1>
+        <p class="lead"><span class="sent">Windows版の最初の公開ベータです。</span><span class="sent">画面はWindowsに合わせて新しく作りました。</span><span class="sent">バージョン番号はMac版とは別に、0.1.0から始まります。</span></p>
+        <p class="meta-line hero-req"><span class="ptag ptag-win">Windows</span> <span class="nb">Windows 11（x64）対応</span> <span class="sep" aria-hidden="true">·</span> <span class="nb">ARM 非対応</span> <span class="sep" aria-hidden="true">·</span> <span class="nb">管理者パスワード不要</span> <span class="sep" aria-hidden="true">·</span> <span class="nb">外付けUSB DAC推奨</span></p>
+        <div class="btn-group btn-group-center">
+          <a class="btn btn-primary" href="https://github.com/fidenne/fidenne/releases/download/windows-v0.1.0/Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg> Windows 用インストーラーをダウンロード（.exe）</a>
+          <a class="btn btn-secondary" href="#verify"><svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4 6.5v5.5c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6.5L12 3Z"/><polyline points="9 12 11 14 15.5 9.5"/></svg> SHA-256 の確認方法</a>
+        </div>
+        <p class="meta-line">インストールする前に、ダウンロードしたファイルの SHA-256 がリリースページの値と一致するか確認してください。異なる場合はインストールしないでください。</p>
+        <p class="tile-links"><a href="https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0" target="_blank" rel="noopener">Windows 版リリース<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a> · <a href="../ja/install.html">Mac をお使いなら <span aria-hidden="true">→</span></a></p>
+        <div class="hero-callout"><details class="accordion sac" id="smart-app-control"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2.5 19.5A1 1 0 0 0 3.36 21h17.28a1 1 0 0 0 .86-1.5L12 3Z"/><line x1="12" y1="9" x2="12" y2="13.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg><span class="accordion-title">スマート アプリ コントロールがオンの PC にはインストールできません</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="accordion-content"><p>Windows 11 のスマート アプリ コントロールがオンの場合、この署名のないインストーラーはブロックされ、インストールできません。現在、この環境はサポート対象外です。個人で負担するにはコード署名の費用が大きいため、署名付きインストーラーの配布は今後検討しています。</p></div></details></div>
+        <p class="meta-line">まだ公開ベータです。試したPCとDACが少ないので、おかしな点があれば知らせてください。</p>
+        <figure class="screenshot-figure hero-shot" id="shot-windows-guide">
+  <picture data-themed="true">
+    <source media="(prefers-color-scheme: dark)" srcset="../img/0.1/windows-guide-dark-ja.png" data-dark-src="../img/0.1/windows-guide-dark-ja.png">
+    <img src="../img/0.1/windows-guide-light-ja.png" data-light-src="../img/0.1/windows-guide-light-ja.png" alt="Windows版Fidenneのアーティスト順に並んだアルバムジャケット" width="1680" height="1250" loading="eager">
+  </picture>
+  <figcaption class="screenshot-caption">Windows 版 Fidenne 0.1.0 ベータのライブラリ › アルバム — アーティスト順に並んだ 270 枚</figcaption>
+</figure>
+        <nav class="toc-nav" aria-label="このページの手順">
+          <p class="toc-title">このページの手順</p>
+          <ul class="toc-list"><li><a href="#req">1. 必要なもの</a></li><li><a href="#verify">2. 入手・SHA-256</a></li><li><a href="#smartscreen">3. SmartScreen</a></li><li><a href="#install">4. インストール</a></li><li><a href="#first-run">5. 初回起動</a></li><li><a href="#update">6. 自動アップデート</a></li><li><a href="#uninstall">7. 削除と残るデータ</a></li><li><a href="#included">あるもの・ないもの</a></li></ul>
+        </nav>
+        <p class="tile-links"><a href="../ja/windows-notes.html">Windows 0.1.0 のご案内 <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container step-list">
+        <article class="step-card" id="req"><span class="legacy-anchor" id="w1"></span><span class="legacy-anchor" id="w1-title"></span>
+          <div class="step-header">
+            <span class="step-number">Windows 1</span>
+            <h3>対応条件と必要なもの</h3>
+          </div>
+          <details class="accordion sac" id="sac-requirements"><summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2.5 19.5A1 1 0 0 0 3.36 21h17.28a1 1 0 0 0 .86-1.5L12 3Z"/><line x1="12" y1="9" x2="12" y2="13.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg><span class="accordion-title">スマート アプリ コントロールがオンの PC にはインストールできません</span><svg class="icon accordion-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="accordion-content"><p>Windows 11 のスマート アプリ コントロールがオンの場合、この署名のないインストーラーはブロックされ、インストールできません。現在、この環境はサポート対象外です。個人で負担するにはコード署名の費用が大きいため、署名付きインストーラーの配布は今後検討しています。</p></div></details>
+          <ul><li><span class="sent">対応 OS は Windows 11（x64）です。</span><span class="sent">Windows 10（バージョン 2004・ビルド 19041 以降、x64）にもインストールはできますが、動作を確認しておらず、サポート対象外です。</span><span class="sent">ARM・32 ビット PC にはインストールできません。</span><span class="sent">管理者権限は不要です。</span></li><li>Microsoft Edge WebView2 ランタイム：Windows 11 には標準搭載されています。Apple Music のサインイン・再生ウィンドウが出ない場合は Microsoft 公式ページから入れてください。</li><li>音の出力先（スピーカーまたは DAC）。DAC へ直接出力するには外付け USB DAC をおすすめします。</li></ul>
+        </article>
+
+        <article class="step-card" id="verify"><span class="legacy-anchor" id="w2"></span><span class="legacy-anchor" id="w2-title"></span>
+          <div class="step-header">
+            <span class="step-number">Windows 2</span>
+            <h3>正しいファイルの確認（ダウンロードと SHA-256）</h3>
+          </div>
+          <p>インストールファイル（-setup.exe）は Fidenne 公式 GitHub リリースからのみ入手してください。ほかの場所から入手したファイルは使わないでください。</p>
+          <p><code>Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe</code> · 0.1.0-Beta (15281) · 2026-12-21 · 35,575,322 バイト</p>
+          <p><strong>SHA-256:</strong> <code>2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210</code></p>
+          <p class="meta-line">.exe.sig はアプリが自動更新ファイルを検証するための署名です。手動でインストールする場合は .exe だけをダウンロードしてください。Windows のコード署名とは別のものです。</p>
+          <p>ダウンロード先フォルダーで PowerShell を開き、次のコマンドを実行します。SHA-256 が公式リリースの値と異なる場合はインストールしないでください。</p>
+          <pre><code>Get-FileHash .\Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe</code></pre>
+          <p><a href="https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0" target="_blank" rel="noopener">Windows Release (GitHub) ↗</a></p>
+        </article>
+
+        <article class="step-card" id="smartscreen"><span class="legacy-anchor" id="w3"></span><span class="legacy-anchor" id="w3-title"></span>
+          <div class="step-header">
+            <span class="step-number">Windows 3</span>
+            <h3>Windows SmartScreen の警告が表示されたら</h3>
+          </div>
+          <div class="callout callout-info" role="note">
+            <span class="callout-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r="0.8" fill="currentColor"/></svg></span>
+            <div class="callout-body">
+              <p class="callout-title">スマート アプリ コントロールとの違い</p>
+              <p>スマート アプリ コントロールがオンの PC では、署名のないこのインストーラーはブロックされ、インストールできません。SmartScreen の警告はこれとは異なり、実行する前にファイルの入手元を確認するよう求める画面です。</p>
+            </div>
+          </div>
+          <ol><li>ダウンロードしたインストーラー（-setup.exe）を開きます。</li><li>警告が出たら、Fidenne 公式リリースから入手したファイルで SHA-256 が一致していることを確認します。</li><li>詳細情報 → 実行 を選ぶとインストールが始まります。入手元を確認できない場合は実行しないでください。</li></ol>
+        </article>
+
+        <article class="step-card" id="install"><span class="legacy-anchor" id="w4"></span><span class="legacy-anchor" id="w4-title"></span>
+          <div class="step-header">
+            <span class="step-number">Windows 4</span>
+            <h3>インストール</h3>
+          </div>
+          <ul><li>セットアップウィザードに従って「次へ」を進めます。ユーザーフォルダー（%LOCALAPPDATA%\Programs\Fidenne）に入るため管理者権限は不要です。</li><li>デスクトップショートカットと自動起動は最初はどちらもオフです。必要な場合だけ選んでください。</li><li>最後に同じネットワーク内のリモコン接続用ファイアウォール規則の許可を求められることがあります。許可しなくても完了します。</li></ul>
+        </article>
+
+        <article class="step-card" id="first-run"><span class="legacy-anchor" id="w5"></span><span class="legacy-anchor" id="w5-title"></span>
+          <div class="step-header">
+            <span class="step-number">Windows 5</span>
+            <h3>初めて起動するとき・ストリーミングの音の取り込み</h3>
+          </div>
+          <div class="callout callout-warn" role="note">
+            <span class="callout-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 19.5A1 1 0 0 0 3.36 21h17.28a1 1 0 0 0 .86-1.5L12 3Z"/><line x1="12" y1="9" x2="12" y2="13.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg></span>
+            <div class="callout-body"><p><strong>最初に音を出す前に、必ず DAC とアンプの音量を下げておいてください。</strong></p></div>
+          </div>
+          <ul><li>まず「利用規約」ウィンドウが開きます。「利用規約に同意します」を選んで「同意する」を押すと、続いて「インターネットを使う機能」ウィンドウが開き、すべての接続先とスイッチが表示されます。あとで設定 › サービス・プライバシーから変更でき、音声は外に出ません。</li><li>入出力ページで出力先を選びます。初めて使う機器では音量確認ウィンドウが表示されます。</li><li>入出力 › ストリーミングの音の受け取り方：既定の「自動」は原音を分離できるときだけアプリの音または VB-Cable に DSP を適用します。「システム全体」にはほかのアプリや通知音も入ります。</li><li>「アプリの音だけ」は Spotify・Apple Music デスクトップアプリを対象にします。YouTube Music はブラウザ単位のため、Chrome や Edge のほかのタブの音が入ることがあります。</li><li>ストリーミングの音に DSP をかけるには、元の音と処理した音を分ける必要があります。空いている出力機器があれば、何もインストールせずに入出力で「DSP 用の補助出力（聴かない機器）」に選ぶだけです。その機器につないだスピーカーは切り、Windows でミュートはしないでください。空いている機器がなければ VB-Cable（無料）を使えます。Apple Music は Fidenne 内で WebView2 を使って再生します。</li></ul>
+        </article>
+
+        <article class="step-card" id="update"><span class="legacy-anchor" id="update-title"></span>
+          <div class="step-header">
+            <span class="step-number">Windows 6</span>
+            <h3>自動アップデート</h3>
+          </div>
+          <ul><li>最初のバージョンからアプリ内で自動アップデートし、インストール前に確認します。</li><li>Fidenne のアップデート署名が正しいファイルだけをインストールし、設定や履歴は残ります。</li><li>GitHub 接続と自動確認がオンのとき 4 時間ごと（または起動約 30 秒後）に確認します。手動確認：設定 › 一般 › 情報 › アップデートを確認… / オフ：設定 › サービス・プライバシー › ネットワークの送信先。</li></ul>
+        </article>
+
+        <article class="step-card" id="uninstall"><span class="legacy-anchor" id="w6"></span><span class="legacy-anchor" id="w6-title"></span>
+          <div class="step-header">
+            <span class="step-number">Windows 7</span>
+            <h3>アンインストールと残るデータ</h3>
+          </div>
+          <p>Windows の設定 › アプリ › インストールされているアプリ から削除します。「設定、ライブラリの記録、ログイン情報と Cookie も一緒に削除する」チェックで動作が変わります。</p>
+          <ul><li>オフ（既定）：プログラムだけを削除し、%APPDATA%\Fidenne と %LOCALAPPDATA%\Fidenne の設定・履歴・プレイリストを残します。</li><li>オン：上記 2 フォルダーと Windows 資格情報マネージャーの連携情報も削除します。</li><li>Chrome・Edge の拡張連携情報は常に削除されます。ファイアウォール規則を追加した場合は削除時に許可を求められることがあります。</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section features-intro" id="included" aria-labelledby="included-title"><span class="legacy-anchor" id="features"></span><span class="legacy-anchor" id="features-title"></span>
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow"><span class="ptag ptag-win">Windows</span> 0.1.0-Beta</p>
+          <h2 id="included-title">Windows 0.1.0-Beta に入っているもの</h2>
+          <p class="lead"><span class="sent">Windows版は画面をWindowsに合わせて新しく作りました。</span><span class="sent">使い方はマニュアルの Windows の節にあります。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feature-section" id="f-sound" aria-labelledby="f-sound-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-sound-title">音</h2>
+          <p class="lead">ヘッドホンの補正から部屋の響きまで、音を好みに整えます。</p>
+        </div>
+        <figure class="screenshot-figure wide-shot" id="shot-windows-dsp">
+  <picture data-themed="true"><source media="(prefers-color-scheme: dark)" srcset="../img/0.1/windows-dsp-dark-ja.png" data-dark-src="../img/0.1/windows-dsp-dark-ja.png"><img src="../img/0.1/windows-dsp-light-ja.png" data-light-src="../img/0.1/windows-dsp-light-ja.png" alt="EQ 画面 — 周波数特性グラフと、10 バンドのフィルター・周波数・ゲイン・Q の設定" width="1680" height="1250" loading="lazy" decoding="async"></picture>
+  <figcaption class="screenshot-caption"><span class="ptag ptag-win">Windows</span> Windows 版 Fidenne 0.1.0 ベータの EQ 画面</figcaption>
+</figure>
+        <dl class="feature-list"><div class="frow"><dt>ヘッドホン補正 EQ</dt><dd><span class="fdesc">ヘッドホンを選ぶと、公開測定データで音を合わせます（AutoEQ）。</span></dd></div><div class="frow"><dt>自分で組む EQ</dt><dd><span class="fdesc">バンドを自分で調整し、Equalizer APO・AutoEq ファイルも取り込めます。</span></dd></div><div class="frow"><dt>言葉で頼む EQ 提案</dt><dd><span class="fdesc">好みの音を文章で書くと、AI が設定をいくつか提案します。</span><span class="fnote">自分の API キーを使い、提供元の料金が発生する場合があります。</span></dd></div><div class="frow"><dt>Ostrum トーン調整</dt><dd><span class="fdesc">低音・広がり・音の幅を少しずつ調整します。</span></dd></div><div class="frow"><dt>クロスフィード</dt><dd><span class="fdesc">ヘッドホンの音を、スピーカーで聴くような聞こえ方にします。</span></dd></div><div class="frow"><dt>コンボリューション</dt><dd><span class="fdesc">用意された部屋や自分のインパルス応答で、部屋の響きを加えます。</span></dd></div><div class="frow"><dt>プラグイン</dt><dd><span class="fdesc">お持ちのプラグインを、再生チェーンの好きな位置に入れます。</span></dd></div><div class="frow"><dt>アップサンプリング</dt><dd><span class="fdesc">選んだフィルターで PCM のレートを上げて DAC へ送ります。</span></dd></div><div class="frow"><dt>DSD 出力</dt><dd><span class="fdesc">DSD を DoP で DAC へ送ります。</span><span class="fnote">排他モードで送ります。</span></dd></div><div class="frow"><dt>共有・排他モード</dt><dd><span class="fdesc">DAC への送り方を、共有モードと排他モードから選びます。</span></dd></div><div class="frow"><dt>再生チェーン</dt><dd><span class="fdesc">音が通る段階と、ビットパーフェクトかどうかをひと目で示します。</span><span class="fnote">システムミキサーを通る経路は、ビットパーフェクトではありません。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section section-muted feature-section" id="f-streaming" aria-labelledby="f-streaming-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-streaming-title">ストリーミングサービスと一緒に</h2>
+          <p class="lead"><span class="sent">いつものアプリで再生すれば、Fidenne が出てくる音を受け取って整えます。</span><span class="sent">アカウントやライブラリを移す必要はありません。</span></p>
+        </div>
+
+        <dl class="feature-list"><div class="frow"><dt>Spotify</dt><dd><span class="fdesc">Spotify アプリで聴いている曲の音を受け取って整えます。</span><span class="fnote">Spotify アカウントに接続せずに、Spotify タブで今の曲を表示します。</span></dd></div><div class="frow"><dt>YouTube Music</dt><dd><span class="fdesc">公式のウェブ画面を、ブラウザ拡張機能で操作します。</span><span class="fnote">Chrome・Edge の拡張機能を使います。</span></dd></div><div class="frow"><dt>Apple Music</dt><dd><span class="fdesc">アプリ内の画面（WebView2）でサインインして再生します。</span></dd></div><div class="frow"><dt>音の受け取り方</dt><dd><span class="fdesc">自動・アプリの音だけ・システム全体・VB-Cable から選びます。</span><span class="fnote">自動は、元の音を分離できるときだけ DSP をかけます。</span></dd></div><div class="frow"><dt>アプリの音だけ</dt><dd><span class="fdesc">Spotify・Apple Music のデスクトップアプリの音だけを受け取ります。</span><span class="fnote">YouTube Music はブラウザ単位なので、ほかのタブの音も入ることがあります。</span></dd></div><div class="frow"><dt>DSP 用の補助出力</dt><dd><span class="fdesc">空いている出力機器を「DSP 用の補助出力（聴かない機器）」に選ぶと、何もインストールせずにストリーミングの音に DSP をかけます。</span><span class="fnote">その機器のスピーカーは切り、Windows でミュートはしないでください。空いている機器がないときだけ VB-Cable（無料）を使います。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section feature-section" id="f-files" aria-labelledby="f-files-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-files-title">手元の音楽ファイル</h2>
+          <p class="lead"><span class="sent">ライブラリエンジンが音楽ファイルのタグを読み取り、アルバム・アーティスト・作曲家別に整理します。</span><span class="sent">ジャンルや年代ごとのグループも提案します。</span></p>
+        </div>
+
+        <dl class="feature-list"><div class="frow"><dt>音楽フォルダ</dt><dd><span class="fdesc">フォルダを追加すると、アルバム・アーティスト・曲から音楽を探して再生できます。</span><span class="fnote">このベータ版で再生できるのは FLAC・MP3・WAV です。ほかの形式は 0.2 で対応する予定です。</span></dd></div><div class="frow"><dt>同名アルバムの区別</dt><dd><span class="fdesc">発売年や収録曲の構成から、同じタイトルのアルバムを区別します。</span></dd></div><div class="frow"><dt>クレジット</dt><dd><span class="fdesc">作曲家やアーティストを選ぶと、その人が参加した曲やアルバムをまとめて表示します。</span></dd></div><div class="frow"><dt>自分だけのグループ</dt><dd><span class="fdesc">ジャンル・ファイル形式・サンプルレートで曲を絞り込み、条件をグループとして保存します。</span></dd></div><div class="frow"><dt>統合ライブラリ</dt><dd><span class="fdesc">手元のファイルと Apple Music・YouTube Music から読み込んだ曲を一か所で見られます。</span><span class="fnote">ストリーミングの曲と手元のファイルを同じプレイリストやキューに混ぜて再生することはできません。</span><span class="fnote">Spotify の規約に従い、Spotify のライブラリは統合ライブラリに含めません。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section section-muted feature-section" id="f-lyrics" aria-labelledby="f-lyrics-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-lyrics-title">歌詞と鑑賞画面 <span class="name-note">（Mac アプリでは「アルバムモード」）</span></h2>
+          <p class="lead">曲に合わせて流れる歌詞と翻訳を、大きな画面でも楽しめます。</p>
+        </div>
+
+        <dl class="feature-list"><div class="frow"><dt>流れる歌詞</dt><dd><span class="fdesc">歌っている行に合わせて、歌詞を送って表示します。</span></dd></div><div class="frow"><dt>歌詞を探す</dt><dd><span class="fdesc">手元の LRC ファイルを関連付けるか、同意すれば LRCLIB から探します。</span></dd></div><div class="frow"><dt>翻訳と発音</dt><dd><span class="fdesc">AI で歌詞を翻訳し、日本語・中国語の歌詞に発音表記を付けます。</span><span class="fnote">自分の API キーを使います。Spotify の曲も翻訳し、Spotify から得た情報は送りません。</span></dd></div><div class="frow"><dt>歌詞の編集</dt><dd><span class="fdesc">歌詞を行ごとに直せます。</span><span class="fnote">LRCLIB の版を選び、原文・発音・翻訳を行ごとに直します。</span></dd></div><div class="frow"><dt>歌詞ウインドウ</dt><dd><span class="fdesc">ほかのアプリを使う間も、小さな歌詞ウインドウを表示しておけます。</span><span class="fnote">Ctrl+Shift+L で開きます。</span></dd></div><div class="frow"><dt>鑑賞画面</dt><dd><span class="fdesc">大きなジャケットと歌詞、曲の情報をひとつの画面で見ながら聴けます。</span></dd></div><div class="frow"><dt>曲と一緒に見る映像</dt><dd><span class="fdesc">曲に合うミュージックビデオやライブ映像を一緒に再生します。</span><span class="fnote">アルバム画面で映像を開き、使う検索サイト（YouTube 以外も可）を登録します。映像ページには、自分で選んだブラウザー拡張機能を読み込むこともできます。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section feature-section" id="f-history" aria-labelledby="f-history-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-history-title">再生履歴</h2>
+          <p class="lead">何をどれだけ聴いたかを、期間ごとに振り返れます。</p>
+        </div>
+
+        <dl class="feature-list"><div class="frow"><dt>期間ごとの再生履歴</dt><dd><span class="fdesc">聴いた記録を期間ごとにまとめ、このパソコンにだけ残します。</span></dd></div><div class="frow"><dt>リスニングストーリー</dt><dd><span class="fdesc">再生履歴をカードにまとめ、画像としてコピーして共有できます。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section section-muted feature-section" id="f-update" aria-labelledby="f-update-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="f-update-title">アップデートとリモコン</h2>
+          <p class="lead">新しいバージョンはアプリ内で受け取り、再生はスマートフォンからも操作できます。</p>
+        </div>
+
+        <dl class="feature-list"><div class="frow"><dt>アプリ内アップデート</dt><dd><span class="fdesc">新しいバージョンを、アプリ内で受け取ってインストールします。</span><span class="fnote">インストール前に確認し、Fidenne のアップデート署名が正しいファイルだけをインストールします。</span></dd></div><div class="frow"><dt>iPhone・iPad のリモコン</dt><dd><span class="fdesc">同じネットワークの iPhone・iPad から再生を操作します。</span><span class="fnote">Windows では初期設定でオフです。設定 › サービス・プライバシーでオンにします。</span></dd></div></dl>
+      </div>
+    </section>
+    <section class="section section-rule" id="not-included" aria-labelledby="not-title"><span class="legacy-anchor" id="mac-only"></span><span class="legacy-anchor" id="mac-only-title"></span>
+      <div class="container">
+        <div class="section-header"><h2 id="not-title">この版にないもの</h2></div>
+        <dl class="feature-list"><div class="frow"><dt>Fidenne Inlet・Audio Unit</dt><dd><span class="fdesc">Mac 版にだけあります。</span></dd></div><div class="frow"><dt>Safari 拡張機能・ミュージックアプリのライブラリ</dt><dd><span class="fdesc">Mac 版にだけあります。</span></dd></div><div class="frow"><dt>リモコンの Bluetooth 接続</dt><dd><span class="fdesc">Mac 版にだけあります。</span></dd></div><div class="frow"><dt>Spotify アカウントの接続</dt><dd><span class="fdesc">Windows 版にはありません。Mac 版も次のアップデートで外します。</span></dd></div><div class="frow"><dt>個別の映像設定・広告ブロック</dt><dd><span class="fdesc">この版には入っていません。</span></dd></div></dl>
+        <div class="callout callout-info stuck-callout" id="diagnostics" role="note"><span class="legacy-anchor" id="help"></span><span class="legacy-anchor" id="diagnostics-title"></span><span class="callout-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="4 7 12 13 20 7"/></svg></span><div class="callout-body"><p class="callout-title">困ったときは</p><p><b>設定 › 診断・問題の報告</b>の<b>問題を報告</b>で送る内容を確認し、<b>送信</b>を押したときだけ暗号化して送ります。同じ画面の<b>メールなど、ほかの方法</b>でサポートファイルを作り、メールに添付することもできます。</p><p>診断記録は PC にだけ残り、<b>送信</b>を押したときだけ送られます。</p><p><a href="../ja/help.html">ヘルプを開く <span aria-hidden="true">→</span></a></p></div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand brand-footer" href="../ja/index.html">
+            <img class="brand-icon" src="../img/icon.png" alt="" width="24" height="24">
+            <span class="brand-wordmark">Fidenne</span>
+          </a>
+          <p class="meta-line">Windows 0.1.0-Beta · Mac 0.8.7 · iPhone・iPad リモコン</p>
+          <p class="meta-line">Fidenne は無料で使えるクローズドソースのアプリです。Windows 版は初回起動時に「利用規約」を表示し、同意すると使えます。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">プラットフォーム</h2>
+          <ul class="footer-links">
+            <li><a href="../ja/windows.html">Windows（0.1.0-Beta）</a></li>
+            <li><a href="../ja/install.html">Mac（0.8.7）</a></li>
+            <li><a href="../ja/android.html">Android（準備中）</a></li>
+            <li><a href="https://apps.apple.com/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">iPhone・iPad（App Store）<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ヘルプとポリシー</h2>
+          <ul class="footer-links">
+            <li><a href="../ja/help.html">ヘルプ</a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/MANUAL.md" target="_blank" rel="noopener">マニュアル<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/KNOWN_LIMITATIONS.md" target="_blank" rel="noopener">既知の制限事項<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.ja.md" target="_blank" rel="noopener">プライバシーポリシー<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/SECURITY.ja.md" target="_blank" rel="noopener">セキュリティ問題の報告<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></li>
+            <li><a href="https://github.com/fidenne/fidenne/releases" target="_blank" rel="noopener">GitHub リリース<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener">開発者を応援（Buy Me a Coffee）<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <p class="trademark-notice">Fidenne は独立したアプリです。Spotify、Apple、YouTube との提携関係はなく、各社の承認も受けていません。各商標はそれぞれの所有者に帰属し、識別の目的にのみ使用しています。</p>
+        <p>画面に出てくるアルバム・曲・人物の名前、ジャケット、歌詞は、すべてこの紹介のために作ったものです。公開状況とインストールファイルはリリースページで確認してください。</p>
+        <p>この翻訳はAIで作成したもので、ネイティブによる確認はまだ行っていません。不自然な表現が含まれる場合があります。</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="bmc-float" href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener" aria-label="開発者を応援 — Buy Me a Coffee（新しいタブで開きます）">
+    <svg class="bmc-cup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h12v4.5A5.5 5.5 0 0 1 10.5 20h-1A5.5 5.5 0 0 1 4 14.5V10Z" fill="currentColor" stroke="none"/><path d="M16 11.5h1.25a2.75 2.75 0 0 1 0 5.5H15.6"/><path d="M8 3.5c-.8.9-.8 1.9 0 2.8M11.5 3.5c-.8.9-.8 1.9 0 2.8"/><line x1="3" y1="22" x2="17" y2="22"/></svg>
+    <span class="bmc-label">開発者を応援</span>
+  </a>
+
+  <script src="../assets/enhance.js" defer></script>
+</body>
+</html>

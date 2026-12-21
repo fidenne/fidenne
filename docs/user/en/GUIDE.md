@@ -6,20 +6,87 @@
 
 [한국어](../GUIDE.md) | English | [日本語](../ja/GUIDE.md)
 
-Fidenne is an app that refines the sound from music apps on your Mac (Apple Music · Spotify · YouTube Music) and sends it to your DAC.
-A DAC is a small device (an external USB device) that converts digital audio to analog and sends it to your headphones or speakers.
+Fidenne processes sound from music files or streaming apps and sends it to speakers or an external DAC. Browse your library, read lyrics and review your listening history.
 
-This guide walks you through everything step by step, from installation to everyday use. Each step explains what you will see, what to click, and what to do if you get stuck. Follow the links at each step if you need more detail.
+**Signal path**　Music file or app → processing (EQ, Ostrum, crossfeed, convolution) → output device. Check the playback chain to see which effects are active.
 
-- Part 1 **Install (설치)**: 12 steps. From downloading to hearing sound for the first time.
-- Part 2 **Using Fidenne**: 10 steps. How to use the app.
-- To browse by screen layout, see the [User Manual](MANUAL.md); to browse by task, see the [How-To Guide](HOW-TO.md); if something goes wrong, see the [Troubleshooting Guide](TROUBLESHOOTING.md).
+[Windows · 0.1.0-Beta](#windows)　·　[Mac · 0.8.7](#mac)　·　[User manual](MANUAL.md)
 
----
+AI lyrics translation works for Spotify tracks too, without anything received through the Mac's Spotify connection: Windows sends the lyrics and the title, artist and length Windows shows, and Mac only the lyrics, title and artist LRCLIB returned.
 
-# Part 1. Install
+<a id="windows-version--installing-and-first-launch"></a>
 
-## Install 1 · Start
+## Windows
+
+At first launch the app shows a **Terms of Use** window. You can use the app once you agree.
+
+### Installation
+
+Windows 11 x64 is supported. The installer cannot run on ARM or 32-bit PCs. No administrator privileges are required.
+
+When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.
+
+1. Download `Fidenne-0.1.0-Beta.14649-win-x64-distribution-setup.exe` from [Releases](https://github.com/fidenne/fidenne/releases).
+
+   35,407,413 bytes · SHA-256 `890877856c28fa88dc72d6b0aab72b2b8575e323cc83ad3aab8d1d21a248d1d4`
+
+2. Open the installer and follow the prompts.
+
+   This beta installer is unsigned, so Windows SmartScreen may display a warning. Verify that the file came from the official release, then select **More info → Run anyway**. If you cannot verify the source, do not run it.
+
+   <!-- shot-windows-smartscreen -->
+
+3. Select **Launch Fidenne** on the last screen. The app opens.
+
+### First launch
+
+1. Review the network options and select **OK**.
+2. In **Input/Output**, select your output device.
+3. Lower the DAC and amplifier volume, then confirm the volume prompt to start.
+4. Play a music file and listen for sound from the selected device.
+
+[Windows overview](https://fidenne.github.io/fidenne/windows.html#shot-windows-guide)
+
+### How to use Fidenne
+
+Choose an input under **Input/Output › How streaming sound is taken**. **Automatic** (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. **Whole system** includes other apps and notifications.
+
+- **App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too.
+- Apple Music plays inside Fidenne without VB-Cable. Streaming DSP requires VB-Cable, installed separately. If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.
+- To route Spotify or your browser through VB-Cable, set the app’s output to **CABLE Input** in the Windows volume mixer.
+
+- Songs you play in the Spotify app work in the Spotify tab with no account connection. Use the Chrome or Edge extension for YouTube Music. Apple Music opens inside Fidenne.
+- Press **Ctrl+Shift+L** for a separate lyrics window. Pick an LRCLIB version to edit lyrics, pronunciation and translations line by line.
+- In Listening Stories, copy a listening history card as an image to share it.
+
+[Windows processing view](https://fidenne.github.io/fidenne/windows.html#shot-windows-dsp)
+
+Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
+
+Open **Video** in album view to register a search site.
+
+### Updates
+
+To check manually, choose **Settings › General › About › Check for Updates…**. With GitHub access and automatic checks enabled, Fidenne checks every 4 hours. It checks about 30 seconds after launch if it has never checked automatically or the last automatic check was at least 4 hours ago. To stop automatic checks, turn off **Check for new versions automatically (every 4 hours)** in **Settings › Services & privacy › Network destinations**. Fidenne asks before installing and verifies the update signature first.
+
+**Before uninstalling**　Settings and library history are kept by default. Selecting the removal option deletes them too.
+
+### Unavailable features
+
+Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking.
+
+### Troubleshooting
+
+- **Silent stream** — Exclusive use of the same DAC may silence the app input. See [Known limitations](KNOWN_LIMITATIONS.md).
+- **Apple Music window missing** — Check that Microsoft Edge WebView2 Runtime is installed.
+- The Windows beta can also send diagnostics and feedback from the app. In **Settings › Diagnostics & feedback**, **Report a Problem** shows what will be sent, and it is encrypted and sent to the developer only when you press **Send**. A problem report carries the diagnostic bundle (records of numbers and codes, with no song names, file paths or accounts) plus your text and reply address; feedback carries only your text and reply address. An exit report also includes a minidump if one remains, and the window tells you before you send. The storage server deletes a report once the developer collects it, and after 90 days at the latest. If you do not want to send, just do not press **Send**; you can also create a support file under **Other ways, such as email** in the same window and attach it to an email. fidenne.support@gmail.com · [GitHub Issues](https://github.com/fidenne/fidenne/issues)
+- Diagnostic logging is on by default and stays on this PC. Turn it off in **Settings › Diagnostics & feedback**.
+
+## Mac
+
+### Installation
+
+#### Install 1 · Start
 
 Fidenne refines the sound produced by music apps and sends it to your DAC. Sound travels in the order **Playback App → Fidenne → DAC**.
 You pick and play music as usual in the Apple Music · Spotify · YouTube Music app (or browser), and Fidenne receives the audio in between, processes it, and passes it to your DAC.
@@ -29,7 +96,7 @@ Installation takes eight steps. Those steps (preparation · download · move · 
 
 More: [User Manual — At a Glance](MANUAL.md#0-at-a-glance)
 
-## Install 2 · Requirements
+#### Install 2 · Requirements
 
 Fidenne opens only on an **Apple silicon Mac** (M1 chip or later) running **macOS 15 or later**. You can check which chip your Mac has from the Apple logo in the top menu bar › **About This Mac**.
 The chip name should start with "Apple M". If macOS is older than 15, the app will not open, so run Software Update in System Settings first.
@@ -39,9 +106,9 @@ Fidenne also processes sound with EQ · Ostrum · Crossfeed · filters and sends
 
 More: [User Manual — At a Glance](MANUAL.md#0-at-a-glance) · [Known Limitations](KNOWN_LIMITATIONS.md)
 
-## Install 3 · Download
+#### Install 3 · Download
 
-Download the installer from the **Releases** section on Fidenne’s public page (GitHub): `github.com/fidenne/fidenne/releases`. Open the latest release at the top and click the file ending in `.dmg`.
+In [Releases](https://github.com/fidenne/fidenne/releases), open the latest Mac release and download the `.dmg` file.
 A `.dmg` is a disk image file used on Mac to package and distribute apps. Downloaded files usually go to your **Downloads** folder.
 
 If the download takes a while, wait until it finishes. If the file does not open or has a different name, check again that you picked the latest release.
@@ -49,14 +116,16 @@ The app is signed and notarized before distribution. Do not use files downloaded
 
 More: [How-To Guide — Getting the Beta and Reporting Issues](HOW-TO.md#30-get-the-beta-and-report-a-problem)
 
-## Install 4 · Move
+#### Install 4 · Move
 
 Double-click the downloaded `.dmg` to open a small window. Drag the **Fidenne** icon inside the window onto the **Applications** folder.
 Once copying finishes, close the window; you can also eject (⏏) the mounted disk image from the Finder sidebar.
 
 Keeping the app in the Applications folder makes future updates easier, and the Safari extension for YouTube Music only appears in Safari when the app is opened from that folder. Do not open it directly from inside the downloaded `.dmg`. If a prompt says an app with the same name already exists, choose to replace it with the new one.
 
-## Install 5 · First Open
+### First launch
+
+#### Install 5 · First Open
 
 Open Fidenne from the Applications folder. For apps downloaded from the internet, macOS asks once, "Are you sure you want to open it?" Click **Open (열기)**.
 
@@ -65,7 +134,7 @@ If your Mac is running a version older than macOS 15, the app will not open at a
 
 More: [Troubleshooting Guide — Other Symptoms](TROUBLESHOOTING.md#8-other-symptoms)
 
-## Install 6 · Fidenne First-Time Setup
+#### Install 6 · Fidenne First-Time Setup
 
 The first time you open the app, the "Fidenne First-Time Setup" window appears and walks you through five steps (shown as `1 / 5` at the top of the window). Move between steps using **Back / Next**.
 
@@ -75,14 +144,14 @@ The first time you open the app, the "Fidenne First-Time Setup" window appears a
    Virtual audio devices like Inlet are installed separately because macOS only loads them from a system folder. If you prefer not to install it, choose **System tap (시스템 탭)** (requires no installation, but captures at 48 kHz).
 3. **What macOS will ask (macOS가 물어볼 것들)**: Nothing is asked right now; macOS will ask when you first use each feature.
 4. **What Fidenne Does and Doesn’t Do (Fidenne이 하는 것 · 하지 않는 것)**: A summary of what Fidenne does and does not do. Read it and click **Next (다음)**.
-5. **Licence and internet access (라이선스와 인터넷 연결)**: Below the terms are four checkboxes (**Agree to All (전체 동의)** · **[Required] Terms of Use** · **[Optional] Use features that connect to the internet ([선택] 인터넷 연결 기능 사용)** · **[Optional] Diagnostic records for problem reports ([선택] 문제 제보용 진단 기록)**). The optional checkboxes are off by default, and you must check the required box before you can click **Start (시작)**. If you do not agree and click Quit, the app closes. Playback still works even if you leave the optional boxes unchecked.
+5. Review network access.
 
 Once you finish all five steps, the sidebar (page list) and main page appear in the same window. This setup window will not appear again on future launches.
 You can change the optional consents later in Settings. If you do not agree to internet access, online features remain turned off.
 
 More: [User Manual — First Launch](MANUAL.md#1-first-launch--the-five-step-first-run-setup)
 
-## Install 7 · Permissions
+#### Install 7 · Permissions
 
 macOS asks for permissions the moment you first use a feature that needs them. You may see the following four prompts:
 
@@ -96,27 +165,19 @@ If you use the app without granting these permissions, sound may not come throug
 
 More: [User Manual — First Launch](MANUAL.md#1-first-launch--the-five-step-first-run-setup) · [Troubleshooting Guide — No Sound](TROUBLESHOOTING.md#1-no-sound)
 
-## Install 8 · Turn Down Volume Before First Playback
+#### Install 8 · Turn Down Volume Before First Playback
 
 When you launch the app and press Play for the first time, the "Turn the volume down before starting" dialog appears before any sound plays. Turn the volume on your DAC or amplifier down to **0 or very low**.
-Then click **I turned it down, start (낮췄어요, 시작)**, and slowly raise the volume while listening. Clicking **Cancel (취소)** starts nothing.
+Then click **I turned it down, start (낮췄습니다, 시작)**, and slowly raise the volume while listening. Clicking **Cancel (취소)** starts nothing.
 
 This prompt appears once on the first playback each time you launch the app. It also appears once more the first time you use a DAC with this app. This protects your ears and equipment in case the initial output is unexpectedly loud.
 If nothing happens when you press Play, check whether this dialog is behind another window.
 
 More: [How-To Guide — Turning the Volume Prompt On and Off](HOW-TO.md#24-volume-notice-before-sound-starts--turning-output-monitoring-on-and-off)
 
-## Install 9 · When Stuck
+### How to use Fidenne
 
-If there is no sound or something seems wrong, first look up your symptom in the [Troubleshooting Guide](TROUBLESHOOTING.md). The most common issue, "No sound", is the very first item.
-
-If that does not solve it, create a support file from the app’s Diagnostics menu › **Export Diagnostics for Support… (지원용 진단 내보내기…)**. Before exporting, the app shows you what is inside the file.
-The app never sends anything on its own, so you decide whether to send it. Send inquiries by email to **fidenne.support@gmail.com**.
-If you have a GitHub account, you can post at `github.com/fidenne/fidenne/issues`, but **only send diagnostic files by email**—never upload them to an issue.
-
-More: [User Manual — Sending Support Files](MANUAL.md#10-sending-a-support-file) · [Troubleshooting Guide — If It Still Doesn’t Work](TROUBLESHOOTING.md#9-if-that-still-does-not-work--what-to-collect-and-send)
-
-## Install 10 · (Optional) Connect Spotify ① Create Your App
+#### Install 10 · (Optional) Connect Spotify ① Create Your App
 
 This part is **optional**. If you pick tracks in the Spotify app, Fidenne still refines the sound and shows the current track even without a key.
 You only need this if you want to use Spotify search, playlists, and playback controls inside Fidenne. Because Fidenne does not bundle a Spotify key, it uses a key from your own Spotify developer app. Sign in with your usual Spotify account.
@@ -131,7 +192,7 @@ What you agree to here are Spotify’s developer terms. You accept them directly
 
 More: [How-To Guide — Connecting Spotify for the First Time](HOW-TO.md#29-connect-spotify-for-the-first-time-your-own-key) · [User Manual — Streaming Page](MANUAL.md#3-streaming-page)
 
-## Install 11 · (Optional) Connect Spotify ② Enter Your Key
+#### Install 11 · (Optional) Connect Spotify ② Enter Your Key
 
 Paste the **Client ID** of the app you created into Fidenne’s field. **You only need the Client ID.** The dashboard also shows a **Client Secret**, which Fidenne does not use and has no field for. Treat it like a password and never share it with anyone. Even if you paste the full dashboard URL, Fidenne reads the ID inside it.
 
@@ -146,7 +207,7 @@ Once connected, **Renew Playback Permission (재생 권한 갱신)** and **Disco
 
 More: [How-To Guide — Connecting Spotify for the First Time](HOW-TO.md#29-connect-spotify-for-the-first-time-your-own-key)
 
-## Install 12 · (Optional) YouTube Music
+#### Install 12 · (Optional) YouTube Music
 
 YouTube Music is an **experimental feature**, so it is turned off initially. On a fresh install it starts off, and you enable it with the top switch in **Settings › General**.
 Because YouTube Music has no Mac app, you listen in **Safari · Chrome · Edge**, and Fidenne uses an extension (a small add-on in your browser) to receive track info and control playback. Sound is captured as usual by Fidenne Inlet. If you connect multiple browsers, Fidenne follows the browser where you directly start playback. The Safari extension is bundled inside the Fidenne app, so there is no file to install—follow **Enable in Safari** below.
@@ -192,16 +253,14 @@ More: [User Manual — Using YouTube Music](MANUAL.md#81-using-youtube-music-chr
 
 ---
 
-# Part 2. Using Fidenne
-
-## Use 1 · Start
+#### Use 1 · Start
 
 Once installed, these ten steps are all you need. Follow three stages: pick a device → connect a service → play.
 This guide uses the English interface names. Keyboard shortcuts (such as ⌘1, ⌘4, ⌘5, where ⌘ is the Command key on your keyboard) jump straight to sidebar pages.
 
 More: [User Manual](MANUAL.md) · [How-To Guide](HOW-TO.md)
 
-## Use 2 · Choose the DAC Your Sound Goes To
+#### Use 2 · Choose the DAC Your Sound Goes To
 
 Open **Input/Output · Diagnostics (입출력 · 진단)** (⌘5) in the sidebar and choose **Output DAC (출력 DAC)** and **Output method (출력 방식)**. If your DAC does not appear, plug it in and click refresh (↻). There are three output methods:
 
@@ -215,9 +274,9 @@ The first time you send DSD to a DAC you have not used with this app before, a c
 
 More: [User Manual — Output Method](MANUAL.md#71-independent-output-control--output-mode) · [How-To Guide — Changing the Output Device](HOW-TO.md#4-change-the-output-device-dac) · [Changing the Output Format](HOW-TO.md#5-change-the-output-format--dsd--pcm-integer--pcm-direct)
 
-## Use 3 · Turn Down the Volume First
+#### Use 3 · Turn Down the Volume First
 
-When you press Play for the first time after launching the app, the "Turn the volume down before starting" dialog appears. Lower the volume on your DAC and amplifier to 0 or very low, click **I turned it down, start (낮췄어요, 시작)**, and slowly raise it while listening.
+When you press Play for the first time after launching the app, the "Turn the volume down before starting" dialog appears. Lower the volume on your DAC and amplifier to 0 or very low, click **I turned it down, start (낮췄습니다, 시작)**, and slowly raise it while listening.
 Clicking **Cancel (취소)** starts nothing.
 
 You can turn off this dialog in Settings › **Sound safety (소리 안전)**. Even when turned off, it still asks once for any DAC you are using with this app for the first time.
@@ -225,9 +284,9 @@ Be careful when switching to PCM Direct as well. Because the engine’s safe vol
 
 More: [How-To Guide — Volume Prompt](HOW-TO.md#24-volume-notice-before-sound-starts--turning-output-monitoring-on-and-off) · [User Manual — First Launch](MANUAL.md#1-first-launch--the-five-step-first-run-setup)
 
-## Use 4 · Connect a Service
+#### Use 4 · Connect a Service
 
-Choose a service under **Streaming (스트리밍)** in the sidebar (YouTube Music appears only when enabled in Settings › General). Clicking a service shows its name and connection status (● Connected · Not connected · Needs checking) in the page header.
+Choose a service under **Streaming (스트리밍)** in the sidebar (YouTube Music appears only when enabled in Settings › General). Clicking a service shows its name and connection status in the page header.
 
 - **Apple Music** — On first use, macOS asks whether Fidenne can control the Music app and read your Apple Music library. Click **Allow (허용)** for both. Even if you decline library access, Fidenne can still read through the Music app. The connection indicator in the header is not a button. If you missed the prompt, turn on Music under Fidenne in System Settings › Privacy & Security › **Automation**.
 - **Spotify** — Optional. If you pick tracks in the Spotify app, Fidenne still refines the sound and shows the current track without a key. To use search, playlists, and playback controls inside Fidenne, click the Spotify status pill in the header, enter your Client ID in the window that opens, and click **Connect Spotify (Spotify 연결)** (Install 10 · 11).
@@ -246,7 +305,7 @@ Fidenne does not replace your service subscriptions. Tracks always play from eac
 
 More: [How-To Guide — Listening to Apple Music · Spotify with Fidenne](HOW-TO.md#1-listen-to-apple-music-and-spotify-through-fidenne) · [User Manual — Using YouTube Music](MANUAL.md#81-using-youtube-music-chrome-extension)
 
-## Use 5 · Bottom Playback Capsule
+#### Use 5 · Bottom Playback Capsule
 
 The bar always anchored at the bottom of the window is called the playback capsule. It stays on a single row at the same height whether the window is wide or narrow. From left to right:
 
@@ -265,7 +324,7 @@ If you narrow the window considerably, the album art becomes square; narrow it f
 
 More: [User Manual — Bottom Playback Bar](MANUAL.md#22-bottom-playback-bar)
 
-## Use 6 · Streaming Page
+#### Use 6 · Streaming Page
 
 Open **Streaming (스트리밍)** (⌘1) in the sidebar. Click Apple Music · Spotify · YouTube Music under **Streaming (스트리밍)** in the sidebar and search for songs, artists, or albums.
 Home shows **Continue listening (이어 듣기)** · **Played today (오늘 들은 것)** · **My Playlists (내 재생목록)** · **Often played before (예전에 자주 듣던)**.
@@ -275,7 +334,7 @@ If Spotify search does not work, check that you entered your key (Install 10 · 
 
 More: [User Manual — Streaming Page](MANUAL.md#3-streaming-page)
 
-## Use 7 · Fidenne Library
+#### Use 7 · Fidenne Library
 
 Click **⋯** at the end of a track row (or right-click) and choose **Add to Playlist (재생목록에 추가)**. The heart adds it to your Liked Songs list. Use **+ New Playlist (＋ 새 재생목록)** to name and create a new playlist.
 
@@ -285,7 +344,7 @@ Deleting a playlist leaves your audio files untouched.
 
 More: [User Manual — Track Menu](MANUAL.md#27-track-menu---and-right-click) · [Local Page](MANUAL.md#4-local-page)
 
-## Use 8 · Play Next and Lyrics Panel
+#### Use 8 · Play Next and Lyrics Panel
 
 When you open Album mode, the middle column holds **Play Next (다음 재생)** (the current track and upcoming tracks) and **Lyrics (가사)**. In Lyrics, the line currently being sung is highlighted clearly and lines farther away fade out.
 You can also link a lyrics file (LRC or TXT) directly to a track, or nudge the timing slightly if the lyrics run ahead of or behind the music.
@@ -295,7 +354,7 @@ If lyrics do not appear, click refresh (↻). Tracks that could not be matched a
 
 More: [User Manual — Lyrics](MANUAL.md#23-lyrics) · [How-To Guide — Showing Lyrics](HOW-TO.md#17-view-lyrics)
 
-## Use 9 · Refining Sound
+#### Use 9 · Refining Sound
 
 Open **DSP** (⌘4) in the sidebar. Under the DSP group in the sidebar, **EQ** · **Ostrum** · **Crossfeed (크로스피드)** each have their own page.
 
@@ -309,7 +368,27 @@ If the sound gets too loud, you may have boosted EQ too much—try lowering it f
 
 More: [User Manual — DSP Page](MANUAL.md#6-dsp-page) · [How-To Guide — EQ](HOW-TO.md#9-build-an-eq-by-hand-apply-it-and-save-it) · [Crossfeed](HOW-TO.md#12-reduce-the-left-right-separation-in-headphones--crossfeed)
 
-## Use 10 · When Stuck
+### Updates
+
+Choose **Fidenne › Check for updates…**. If an update is available, review the changes and choose to install it. Fidenne verifies the signature and reopens.
+
+### Unavailable features
+
+The public Mac release cannot isolate a single streaming app. It captures system audio, which can include notifications from other apps.
+
+### Troubleshooting
+
+#### Install 9 · When Stuck
+
+If there is no sound or something seems wrong, first look up your symptom in the [Troubleshooting Guide](TROUBLESHOOTING.md). The most common issue, "No sound", is the very first item.
+
+If that does not solve it, create a support file from the app’s Diagnostics menu › **Export Diagnostics for Support… (지원용 진단 내보내기…)**. Before exporting, the app shows you what is inside the file.
+The app never sends anything on its own, so you decide whether to send it. Send inquiries by email to **fidenne.support@gmail.com**.
+If you have a GitHub account, you can post at `github.com/fidenne/fidenne/issues`, but **only send diagnostic files by email**—never upload them to an issue.
+
+More: [User Manual — Sending Support Files](MANUAL.md#10-sending-a-support-file) · [Troubleshooting Guide — If It Still Doesn’t Work](TROUBLESHOOTING.md#9-if-that-still-does-not-work--what-to-collect-and-send)
+
+#### Use 10 · When Stuck
 
 If there is no sound, look up your symptom in the [Troubleshooting Guide](TROUBLESHOOTING.md). Check three things first: whether the dot on the Playback Chain pill at the far right of the header is green (engine on), whether the volume on your DAC and amplifier is turned up, and whether the volume prompt dialog is open.
 

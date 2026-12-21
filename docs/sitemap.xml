@@ -22,6 +22,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/"/>
   </url>
   <url>
+    <loc>https://fidenne.github.io/fidenne/windows.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ko/windows.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ja/windows.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/windows.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows.html"/>
+  </url>
+  <url>
     <loc>https://fidenne.github.io/fidenne/install.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/install.html"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/install.html"/>
@@ -41,5 +62,68 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/install.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/install.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/install.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/android.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ko/android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/android.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ja/android.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/android.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/android.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/android.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/android.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/help.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/help.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/help.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/help.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ko/help.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/help.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/help.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/help.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ja/help.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/help.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/help.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/help.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/help.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/windows-notes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows-notes.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ko/windows-notes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows-notes.html"/>
+  </url>
+  <url>
+    <loc>https://fidenne.github.io/fidenne/ja/windows-notes.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/windows-notes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows-notes.html"/>
   </url>
 </urlset>

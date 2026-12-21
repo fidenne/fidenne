@@ -174,3 +174,51 @@ In video only, the **Lyrics column** takes its own width beside the video, and t
 ## Why does a YouTube Music press go to that browser?
 
 When more than one browser is connected, Fidenne treats the YouTube Music tab you brought to the front last as the place you used most recently. A tab that becomes visible by itself, or only plays sound, does not count; only the tab you clicked forward does. Bringing it forward plays and stops nothing by itself; only the next press that chooses a song uses that tab.
+
+## Common questions about the Windows version
+
+The answers below are for the Windows version 0.1.0-Beta. The installation steps are in [Install and use guide «Windows version»](GUIDE.md#windows-version--installing-and-first-launch).
+
+### Why does a blue "Windows protected your PC" screen appear when I open the installer?
+
+When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.
+
+This beta installer is unsigned. If Windows SmartScreen warns you, choose **More info → Run anyway** only after verifying that the file came from the official release.
+
+### Do I need administrator rights to install?
+
+No. Fidenne installs into your own user folder (`%LOCALAPPDATA%\Programs\Fidenne`), so no administrator password is needed.
+At the end of the installation, though, Windows may ask once whether a firewall rule may be added (a rule that lets devices on the same network reach Fidenne on this PC, private networks only).
+One rule lets Fidenne Remote reach your PC on the same network. A separate rule covers network players. If you decline, installation finishes, but the firewall may block the remote.
+
+### What stays after I uninstall?
+
+When you uninstall under Settings › Apps › Installed apps, the uninstall window shows the checkbox **Also remove my settings and library records**.
+
+- **Always removed**: the program, its Start menu and desktop shortcuts, the "Start Fidenne when I sign in to Windows" entry, the connection that Fidenne registered in Chrome and Edge for the browser extension, and the firewall rules Fidenne added.
+- **Kept when the box is unticked (default)**: `%APPDATA%\Fidenne` and `%LOCALAPPDATA%\Fidenne`, which hold your settings, library records, playlists, cache and diagnostic records, and the connection details stored in Windows Credential Manager. A later install picks them up again.
+- **When the box is ticked**: both folders and Fidenne's entries in Credential Manager are deleted too.
+- **Kept either way**: diagnostic .zip files you made (in Downloads), the Fidenne extension you added to your browser (remove it in the browser), and VB-Cable if you installed it.
+
+### How do I get updates?
+
+To check manually, choose **Settings › General › About › Check for Updates…**. With GitHub access and automatic checks enabled, Fidenne checks every 4 hours. It checks about 30 seconds after launch if it has never checked automatically or the last automatic check was at least 4 hours ago. To stop automatic checks, turn off **Check for new versions automatically (every 4 hours)** in **Settings › Services & privacy › Network destinations**. Fidenne asks before installing and verifies the update signature first.
+
+### How is the sound of streaming apps received?
+
+Choose an input under **Input/Output › How streaming sound is taken**. **Automatic** (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. **Whole system** includes other apps and notifications.
+
+**App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too. Apple Music plays inside Fidenne without VB-Cable. Streaming DSP requires VB-Cable, installed separately. If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP. To route Spotify or your browser through VB-Cable, set the app’s output to **CABLE Input** in the Windows volume mixer.
+
+Whichever way you use, the received sound is processed only on this PC and never leaves it.
+
+### Which features are only in the Mac version?
+
+Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking. Open **Video** in album view to register a search site. Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
+
+The Mac's virtual audio device Fidenne Inlet is not there either; the Windows version uses the ways of receiving sound above instead. Other limits are in [Known Limitations](KNOWN_LIMITATIONS.md).
+
+### How do I report a problem on Windows?
+
+The Windows beta can also send diagnostics and feedback from the app. In **Settings › Diagnostics & feedback**, **Report a Problem** shows what will be sent, and it is encrypted and sent to the developer only when you press **Send**. A problem report carries the diagnostic bundle (records of numbers and codes, with no song names, file paths or accounts) plus your text and reply address; feedback carries only your text and reply address. An exit report also includes a minidump if one remains, and the window tells you before you send. The storage server deletes a report once the developer collects it, and after 90 days at the latest. If you do not want to send, just do not press **Send**; you can also create a support file under **Other ways, such as email** in the same window and attach it to an email. fidenne.support@gmail.com
+The steps are under **Windows version** in [Task guide §20](HOW-TO.md#20-send-a-support-file-when-something-goes-wrong).
