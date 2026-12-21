@@ -11,9 +11,9 @@ beta 1, what we are fixing, what we deliberately do not do, and what we are thin
 For how to use the app see the [user manual](MANUAL.md); when something does not work see the
 [troubleshooting guide](TROUBLESHOOTING.md).
 
-## Known limitations
+## Known limitations of the Mac version
 
-Hardware, operating system and service limits of this version.
+Hardware, operating system and service limits of the Mac version. For Windows, see “Limits of the Windows version” and “Windows 0.1.0-Beta” below.
 
 - It opens **only on Apple silicon (M1 and later) Macs running macOS 15 or later.** It does not open on an Intel Mac even if macOS 15 or later is installed. macOS 15 was checked in a virtual machine (install, first run, each screen); listening for long on a real Mac with a DAC has not been done yet.
 - **An external DAC is recommended.** The beta is built for listening through one. Fidenne processes the sound and sends it to built-in speakers · AirPods · HDMI too; macOS mixes the result through its system mixer before sending it to the device, so it is not bit-perfect (**via system mixer · not bit-perfect (시스템 믹서 경유 · 비트 퍼펙트 아님)**).
@@ -72,7 +72,7 @@ Limits that come from how macOS and the music apps work, which Fidenne cannot ch
 - **Versions older than macOS 15 are not supported.** The Liquid Glass screen effects and translating lyrics with Apple Intelligence need macOS 26 or later. On macOS 15 Fidenne uses the earlier surface material (the playback capsule is always opaque) and the other translation routes instead.
 - **When a music service changes its pages or rules,** that connection (especially the YouTube Music extension) can stop suddenly, and a fix can take a few days.
 - **Sound measurements are digital only.** There is no equipment to measure a DAC's analogue output.
-- **No paid service keys inside the app,** so on Mac, Spotify search and playlists need a Spotify developer key you create yourself (optional). Windows 0.1.0 has no Spotify account connection.
+- **No paid service keys inside the app,** so on Mac, Spotify search and playlists need a Spotify developer key you create yourself (optional). The Mac version will remove the Spotify account connection in its next update: Spotify’s developer terms are changing (effective January 2027), which narrows what other apps can offer through a Spotify account. Windows 0.1.0 has no Spotify account connection.
 - **AI lyrics translation has been confirmed working with Claude (Anthropic) only.** OpenAI and Gemini follow each company's public API documentation and current model names but have not yet been tried with a real account. If **Connection Test… (연결 시험…)** shows an error, please report it with the message.
 
 ## Limits of the Windows version
@@ -107,7 +107,7 @@ Limits that come from how macOS and the music apps work, which Fidenne cannot ch
 
 ## Left out of beta 1
 
-Things that exist in the code or are built, but are off or not shipped in beta 1.
+This section is for the Mac version. Things that exist in the code or are built, but are off or not shipped in beta 1.
 
 - **A/B · ABX · Auto Bypass · Loop comparison** — hidden. It comes back after we fix both sides turning off when Ostrum is toggled during a comparison.
 - **YouTube Music** — an experimental feature. A fresh install has it off; turn it on at the top of Settings → General.
@@ -118,7 +118,7 @@ Things that exist in the code or are built, but are off or not shipped in beta 1
 - **The "Link candidates" screen for joining similar songs** — hidden. Songs that are certainly the same are still merged into one row in the listening history.
 - **Finding lyrics on Chinese lyrics servers** — not in this version. Lyrics come from LRCLIB only.
 - **Light theme** — not fully supported yet. The app is tuned for the dark theme, so some screens may look off in light.
-- **English · Japanese UI** — included, but the translations are AI drafts that no native speaker has reviewed. There is no language switch inside the app; it follows macOS's language order. Some screens may cut off longer English · Japanese text.
+- **English · Japanese UI** — included, but the translations are AI drafts that no native speaker has reviewed. On Mac there is no language switch inside the app; it follows macOS's language order. On Windows, choose it under **Settings › General › Language**. Some screens may cut off longer English · Japanese text.
 - **Developer tools** — not in this version.
 - **Chain presets** — not yet. The crossfeed head model and SOFA HRTF are plans only.
 

@@ -7,11 +7,11 @@
 
 | 이럴 때 | 문서 |
 |---|---|
-| 소리가 안 난다 · 멈춘다 · 무언가 이상하다 | [문제 확인 가이드](docs/user/TROUBLESHOOTING.md) — 증상으로 찾는다 |
-| 무엇을 하고 싶은데 어떻게 하는지 모른다 | [할 일별 지시서](docs/user/HOW-TO.md) |
-| 화면의 어느 단추가 무엇을 하는지 알고 싶다 | [사용 설명서](docs/user/MANUAL.md) |
-| 원래 안 되는 것인지 알고 싶다 | [알려진 제한사항](docs/user/KNOWN_LIMITATIONS.md) |
-| 왜 이렇게 동작하는지 궁금하다 | [설명](docs/user/EXPLANATIONS.md) |
+| 소리가 나지 않거나 멈추거나 무언가 이상할 때 | [문제 확인 가이드](docs/user/TROUBLESHOOTING.md) — 증상으로 찾습니다 |
+| 하고 싶은 일을 어떻게 하는지 모를 때 | [할 일별 지시서](docs/user/HOW-TO.md) |
+| 화면의 단추가 무엇을 하는지 알고 싶을 때 | [사용 설명서](docs/user/MANUAL.md) |
+| 원래 안 되는 것인지 알고 싶을 때 | [알려진 한계](docs/user/KNOWN_LIMITATIONS.md) |
+| 왜 이렇게 동작하는지 궁금할 때 | [설명](docs/user/EXPLANATIONS.md) |
 
 ## 버그를 알리려면
 
@@ -26,12 +26,12 @@
 
 자세한 순서는 [할 일별 지시서 §20](docs/user/HOW-TO.md#20-문제가-생겼을-때-지원-파일-보내기)과 [문제 확인 가이드 §9](docs/user/TROUBLESHOOTING.md#9-그래도-안-되면--무엇을-모아-보내나)에 있습니다.
 
-GitHub 이슈로 알리고 싶다면 **버그 신고** 양식에 증상과 앱 버전 · 운영체제 버전(macOS 또는 Windows)을 적는다.
-**진단 번들은 이슈에 올리지 말고** 위의 앱 창이나 메일로 보낸다. 제보 번호가 있으면 이슈에 적어 두면 어느 제보인지 찾을 수 있다.
+[GitHub 이슈](https://github.com/fidenne/fidenne/issues)로 알리고 싶으시면 증상과 앱 버전 · 운영체제 버전(macOS 또는 Windows)을 적어 주세요.
+**진단 번들은 이슈에 올리지 말고** 위의 앱 창이나 메일로 보내 주세요. 제보 번호가 있으면 이슈에 적어 주시면 어느 제보인지 찾을 수 있습니다.
 
-앱은 **보내기** 를 누를 때만 보낸다. 메일로 보내는 길에서는 앱이 아무것도 대신 보내지 않는다.
+앱은 **보내기** 를 누를 때만 보냅니다. 메일로 보내는 길에서는 앱이 아무것도 대신 보내지 않습니다.
 
 ## 메일로 묻고 싶다면
 
-GitHub 계정이 없거나 이슈로 쓰기 어려운 것은 **fidenne.support@gmail.com** 으로. 보안 문제는 공개 이슈 대신
+GitHub 계정이 없거나 이슈로 쓰기 어려운 것은 **fidenne.support@gmail.com** 으로 보내 주세요. 보안 문제는 공개 이슈 대신
 [SECURITY.md](SECURITY.md) 의 방법으로 알려 주세요.

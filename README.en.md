@@ -1,6 +1,6 @@
 <!-- SPDX-FileCopyrightText: 2026 The Aural Authors -->
 <!-- SPDX-License-Identifier: LicenseRef-Fidenne-Freeware -->
-<!-- Translated from tools/release/public-root/README.md -->
+<!-- Translated from README.md -->
 
 <p align="center">
   <img src="/docs/user/images/fidenne-icon.png" width="128" height="128" alt="Fidenne icon">
@@ -65,14 +65,14 @@ The Playback Chain in the app shows at a glance which path is in use.
 - Change EQ, Ostrum, Crossfeed and filters and hear the result right away.
 - Check the path your sound takes and the processing in use in Playback Chain.
 - Control the service app you already use from Fidenne and view track information and lyrics alongside it (playback stays in each service’s own app).
-- **Windows** · **App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too. Apple Music plays inside Fidenne without VB-Cable. Streaming DSP requires VB-Cable, installed separately. If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.
+- **Windows** · **App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too. Apple Music plays inside Fidenne without VB-Cable. Streaming DSP needs the original audio kept apart from the processed sound. If you have a spare output device, choose it under **Input/Output** as **Auxiliary output for DSP (unused device)** — nothing to install. Turn off any speakers on that device, but leave it unmuted in Windows. Without a spare device you can use VB-Cable (free). If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.
 - Sound is never recorded.
 
 <br>
 
 ## Windows 0.1.0-Beta
 
-The first public beta of the Windows version. What it includes, and what this version does not have, are in the [release notes](/docs/release/windows-0.1.0-beta-notes.md) and the [Windows install and use guide](https://fidenne.github.io/fidenne/windows.html).
+The first public beta of the Windows version. What it includes, and what this version does not have, are in the [release notes](https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0) and the [Windows install and use guide](https://fidenne.github.io/fidenne/windows.html).
 
 ## What's new in Mac 0.8.7
 
@@ -120,9 +120,9 @@ The app is free in both versions.
 
 When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.
 
-1. Download `Fidenne-0.1.0-Beta.14649-win-x64-distribution-setup.exe` from [Releases](https://github.com/fidenne/fidenne/releases).
+1. Download `Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe` from [Releases](https://github.com/fidenne/fidenne/releases).
 
-   35,407,413 bytes · SHA-256 `890877856c28fa88dc72d6b0aab72b2b8575e323cc83ad3aab8d1d21a248d1d4`
+   35,575,322 bytes · SHA-256 `2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210`
 
 2. This beta installer is unsigned. If Windows SmartScreen warns you, choose **More info → Run anyway** only after verifying that the file came from the official release.
 3. No administrator rights are needed. After installing, the app updates itself from within, and it asks you before installing an update.
@@ -144,7 +144,7 @@ Before the first playback, turn down the volume on your DAC and amplifier. Step-
 
 A free app made by an individual, not affiliated with Apple, Spotify or Google.
 
-- **Apple Music · Spotify** — Fidenne controls each app for you. On Mac, Spotify's search and playlist screens work only with a Spotify Premium account and a Spotify developer key you create yourself, and that is optional. Every Spotify item there opens in Spotify through **OPEN SPOTIFY**. Without connecting, Fidenne still processes the sound of the Spotify app. Windows has no Spotify account connection; sound processing, song information and lyrics still work for songs you play in the Spotify app.
+- **Apple Music · Spotify** — Fidenne controls each app for you. On Mac, Spotify's search and playlist screens work only with a Spotify Premium account and a Spotify developer key you create yourself, and that is optional. The Mac version will remove the Spotify account connection in its next update: Spotify’s developer terms are changing (effective January 2027), which narrows what other apps can offer through a Spotify account. Every Spotify item there opens in Spotify through **OPEN SPOTIFY**. Without connecting, Fidenne still processes the sound of the Spotify app. Windows has no Spotify account connection; sound processing, song information and lyrics still work for songs you play in the Spotify app.
 - **YouTube Music** — an experimental feature connected through a browser extension. It reads only the track on the page you opened and never touches ads. What it reads goes only to Fidenne on this computer and nowhere else.
 - **Lyrics · headphone measurements · song search and charts** — public data from LRCLIB, squig.link and Apple, fetched to this computer. Copyright stays with the rights holders and the measurers.
 - **Sound** — processed only on this computer. Never recorded or sent anywhere.

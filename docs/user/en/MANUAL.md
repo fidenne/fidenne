@@ -24,9 +24,9 @@ Windows 11 x64 is supported. The installer cannot run on ARM or 32-bit PCs. No a
 
 When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.
 
-1. Download `Fidenne-0.1.0-Beta.14649-win-x64-distribution-setup.exe` from [Releases](https://github.com/fidenne/fidenne/releases).
+1. Download `Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe` from [Releases](https://github.com/fidenne/fidenne/releases).
 
-   35,407,413 bytes · SHA-256 `890877856c28fa88dc72d6b0aab72b2b8575e323cc83ad3aab8d1d21a248d1d4`
+   35,575,322 bytes · SHA-256 `2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210`
 
 2. Open the installer and follow the prompts.
 
@@ -40,7 +40,7 @@ When Smart App Control is on in Windows 11, it blocks this unsigned installer an
 
 1. Review the network options and select **OK**.
 2. In **Input/Output**, select your output device.
-3. Lower the DAC and amplifier volume, then confirm the volume prompt to start.
+3. Lower the DAC and amplifier volume, then select **I turned it down, start**.
 4. Play a music file and listen for sound from the selected device.
 
 [Windows overview](https://fidenne.github.io/fidenne/windows.html#shot-windows-guide)
@@ -50,12 +50,12 @@ When Smart App Control is on in Windows 11, it blocks this unsigned installer an
 Choose an input under **Input/Output › How streaming sound is taken**. **Automatic** (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. **Whole system** includes other apps and notifications.
 
 - **App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too.
-- Apple Music plays inside Fidenne without VB-Cable. Streaming DSP requires VB-Cable, installed separately. If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.
+- Apple Music plays inside Fidenne without VB-Cable. Streaming DSP needs the original audio kept apart from the processed sound. If you have a spare output device, choose it under **Input/Output** as **Auxiliary output for DSP (unused device)** — nothing to install. Turn off any speakers on that device, but leave it unmuted in Windows. Without a spare device you can use VB-Cable (free). If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.
 - To route Spotify or your browser through VB-Cable, set the app’s output to **CABLE Input** in the Windows volume mixer.
 
 - Songs you play in the Spotify app work in the Spotify tab with no account connection. Use the Chrome or Edge extension for YouTube Music. Apple Music opens inside Fidenne.
 - Press **Ctrl+Shift+L** for a separate lyrics window. Pick an LRCLIB version to edit lyrics, pronunciation and translations line by line.
-- In Listening Stories, copy a listening history card as an image to share it.
+- In **Listening story**, copy a listening history card as an image to share it.
 
 [Windows processing view](https://fidenne.github.io/fidenne/windows.html#shot-windows-dsp)
 
@@ -69,7 +69,7 @@ Open **Video** in album view to register a search site.
 
 To check manually, choose **Settings › General › About › Check for Updates…**. With GitHub access and automatic checks enabled, Fidenne checks every 4 hours. It checks about 30 seconds after launch if it has never checked automatically or the last automatic check was at least 4 hours ago. To stop automatic checks, turn off **Check for new versions automatically (every 4 hours)** in **Settings › Services & privacy › Network destinations**. Fidenne asks before installing and verifies the update signature first.
 
-**Before uninstalling**　Settings and library history are kept by default. Selecting the removal option deletes them too.
+**Before uninstalling**　Your settings, library records, sign-ins and cookies are kept by default. Tick **Also remove my settings, library records, sign-ins and cookies** to remove them all.
 
 ### Unavailable features
 
@@ -79,6 +79,7 @@ Windows does not include Bluetooth for the remote, the Safari extension, library
 
 - **A local track won’t play** — This beta plays only FLAC, MP3 and WAV files from your computer. Fidenne cannot play M4A (AAC-LC or ALAC), M4B or MP4 audio (AAC-LC), DSF, DFF, Ogg Vorbis (.ogg) or Ogg Opus (.ogg or .opus). These files won’t appear as playable tracks in your library. Support for these formats is planned for 0.2.
 - **Silent stream** — Exclusive use of the same DAC may silence the app input. See [Known limitations](KNOWN_LIMITATIONS.md).
+- **Spotify** — Sometimes a song plays in the Spotify app but the player bar at the bottom of Fidenne does not show it, or playback stops right after you press play. Turn **Engine** off and on again under **Input/Output** to bring it back. We plan to fix this in the next update.
 - **Apple Music window missing** — Check that Microsoft Edge WebView2 Runtime is installed.
 - The Windows beta can also send diagnostics and feedback from the app. In **Settings › Diagnostics & feedback**, **Report a Problem** shows what will be sent, and it is encrypted and sent to the developer only when you press **Send**. A problem report carries the diagnostic bundle (records of numbers and codes, with no song names, file paths or accounts) plus your text and reply address; feedback carries only your text and reply address. An exit report also includes a minidump if one remains, and the window tells you before you send. The storage server deletes a report once the developer collects it, and after 90 days at the latest. If you do not want to send, just do not press **Send**; you can also create a support file under **Other ways, such as email** in the same window and attach it to an email. fidenne.support@gmail.com · [GitHub Issues](https://github.com/fidenne/fidenne/issues)
 - Diagnostic logging is on by default and stays on this PC. Turn it off in **Settings › Diagnostics & feedback**.
@@ -128,7 +129,7 @@ The app's screens come in Korean, English and Japanese (English and Japanese are
 - **Streaming (스트리밍)** — pick a service, search and play, and resume from the home screen. ([§3](#3-streaming-page))
 - **Local (로컬)** — reads the music folders on this Mac and shows them as songs · albums · playlists. ([§4](#4-local-page))
 - **Listening history (청취 기록)** — view what you listened to by period and source, and export it. ([§5](#5-listening-history-page))
-- **DSP** — separate EQ (including AutoEQ), Ostrum, Crossfeed, Convolution (IR), Plug-in (Audio Unit effects) and DSP Helper pages. ([§6](#6-dsp-page))
+- **DSP** — separate EQ (including AutoEQ), Ostrum, Crossfeed, Convolution (IR), Plug-in (Audio Unit effects) and DSP Helper pages. ([§6](#6-dsp-pages))
 - **Input/Output · Diagnostics (입출력 · 진단)** — output mode, input and output devices (DAC), filter · DSD conversion, and the path the sound takes now. ([§7](#7-inputoutput--diagnostics-page))
 
 **The three output modes** (`Input/Output · Diagnostics › Output method (출력 방식)`, [§7.1](#71-independent-output-control--output-mode))
@@ -344,7 +345,7 @@ Where you search and open Apple Music · Spotify · YouTube Music in one place.
   - Everything dragging does also works without dragging — **Add to Playlist ▸** in the ⋯ menu, the keyboard (←→ to move between tiles, the menu key for the ⋯ menu, ⌫), and VoiceOver custom actions (**Add to Playlist** · **Group with Another Group of This Day** · **Remove from History**).
   - **Library albums (보관함 앨범)** — at the top of **My playlists** (after the Fidenne lists, before the service's playlists) there is one tile such as **Library albums · 54**. Its cover is a mosaic of the first four albums; pressing it unfolds the albums right there (pressing an album opens its album screen) and pressing it again folds them. With no saved albums the tile is absent, and while the albums are first being read only a `Loading…` line shows. It is the same for all three services; Spotify's shows only while connected. The open state is remembered per service while the app stays open.
 
-**Connecting Spotify (optional)** — even without a key, when you pick a track in the Spotify app Fidenne shapes its sound and shows the current track. Search · playlists · playback control turn on only with **the key of your own Spotify developer app** and a Spotify Premium account, whose terms you agreed to.
+**Connecting Spotify (optional)** — The Mac version will remove the Spotify account connection in its next update: Spotify’s developer terms are changing (effective January 2027), which narrows what other apps can offer through a Spotify account. even without a key, when you pick a track in the Spotify app Fidenne shapes its sound and shows the current track. Search · playlists · playback control turn on only with **the key of your own Spotify developer app** and a Spotify Premium account, whose terms you agreed to.
 
 Information from Spotify is kept only on this Mac, for up to 30 days. **Disconnect (연결 해제)** asks for confirmation and then deletes tokens immediately and hides Spotify information on this Mac (Spotify tracks in listening history, Fidenne lists, track links and caches) for four days before deleting it. Reconnect within four days to restore remaining data, or use **Erase All Now (지금 모두 지우기)** to erase it immediately. Tracks heard through Spotify are left out of the listening statistics, and the explicit mark (`E`) that Spotify supplies shows in the same place as for the other services. No button is placed on a Spotify cover; press the cover to open it. Spotify covers on the home and in listening history are fetched one song at a time; a song whose cover could not be fetched stays a grey placeholder and is tried again. A refused cover request does not block reading your Spotify library. Closing the login window part-way through connecting leaves an already-connected account connected.
 
@@ -768,7 +769,7 @@ When something goes wrong, or you have something to say, you can send it to the 
 
 Fidenne is in **public beta**. Download it from `https://github.com/fidenne/fidenne/releases`. It needs an Apple silicon Mac and macOS 15 or later.
 
-- Reporting from the app, in **Help › Report a Problem or Send Feedback…**, is the default; mail to **fidenne.support@gmail.com** works too. In the repository's issues (the **Bug report** form) the symptom alone is enough. Send diagnostics bundles and security problems from the app or by mail rather than in an issue.
+- Reporting from the app, in **Help › Report a Problem or Send Feedback…** (on Windows, **Settings › Diagnostics & feedback**), is the default; mail to **fidenne.support@gmail.com** works too. In the repository's [GitHub issues](https://github.com/fidenne/fidenne/issues) the symptom alone is enough. Send diagnostics bundles and security problems from the app or by mail rather than in an issue.
 - Good to include: DAC and output mode · what you were doing when, and what you heard. The app version and macOS version are already in the window and the mail form.
 
 Step by step: [Task guide §30](HOW-TO.md#30-get-the-beta-and-report-a-problem).

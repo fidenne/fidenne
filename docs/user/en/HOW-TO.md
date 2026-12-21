@@ -10,7 +10,7 @@ Each task is **steps → how to tell it worked**. If it does not work, see the [
 Screen locations are written as `Page › Section › Control`. Pages are chosen in the sidebar (⌘1 Streaming (스트리밍) · ⌘2 Local (로컬) · ⌘3 Listening History (청취 기록) · ⌘4 EQ · ⌘5 Input/Output · Diagnostics (입출력 · 진단)). Open Settings (설정) with ⌘,.
 For what cannot be done, see [Known limitations](KNOWN_LIMITATIONS.md).
 
-The Spotify connection, search and playlist instructions in this guide are for Mac. Windows 0.1.0 has no Spotify account connection; sound processing, song information and lyrics still work in the Spotify tab for songs you play in the Spotify app.
+Apart from the parts marked **Windows version**, this guide is for Mac (the shortcuts above are the Mac's too). For Windows, see the [Install and use guide «Windows»](GUIDE.md#windows). Windows 0.1.0 has no Spotify account connection; sound processing, song information and lyrics still work in the Spotify tab for songs you play in the Spotify app.
 
 **Contents** — Listening: [1](#1-listen-to-apple-music-and-spotify-through-fidenne) · [2](#2-capture-only-a-specific-apps-sound) · [3](#3-listen-to-music-files-on-this-mac) · [26](#26-play-youtube-music-tracks-from-the-streaming-page) · [27](#27-search-once-add-a-track-that-is-not-in-your-library-to-the-apple-music-library-and-play-it) · [28](#28-continue-a-track-started-in-the-music-app-in-fidennes-queue) · Output: [4](#4-change-the-output-device-dac) · [5](#5-change-the-output-format--dsd--pcm-integer--pcm-direct) · [6](#6-pick-a-filter-and-dsd-conversion-and-save-it-as-a-sound-preset) · Shaping the sound: [7](#7-load-a-headphone-measurement-and-target) · [8](#8-auto-eq-for-your-headphones) · [9](#9-build-an-eq-by-hand-apply-it-and-save-it) · [10](#10-fix-excessive-settings-boost--clipping) · [11](#11-shape-bass--presence--width-with-ostrum) · [12](#12-reduce-the-left-right-separation-in-headphones--crossfeed) · [13 IR](#13-apply-a-measured-headphone--speaker--room-response--ir-convolution) · Comparing: [14](#14-compare-at-the-same-volume-with-ab) · [15](#15-test-blind-whether-you-can-really-hear-a-difference--abx) · [16](#16-alternate-on-and-off-automatically--auto-bypass--loop) · Other: [17](#17-view-lyrics) · [18](#18-view-and-export-listening-history) · [19](#19-turn-off-what-goes-out-to-the-internet) · [20](#20-send-a-support-file-when-something-goes-wrong) · [21](#21-adjust-sliders-and-playback-position-with-two-fingers) · [22](#22-read-feature-and-graph-explanations-in-detail) · [23](#23-check-whether-a-new-version-is-out) · [24](#24-volume-notice-before-sound-starts--turning-output-monitoring-on-and-off) · [25](#25-see-and-control-youtube-music-chrome-from-fidenne) · [29](#29-connect-spotify-for-the-first-time-your-own-key) · [30](#30-get-the-beta-and-report-a-problem) · 0.6: [31](#31-use-youtube-music-in-safari) · [32](#32-save-an-album-to-your-library) · [33](#33-reorder-songs-your-way) · [34](#34-translate-lyrics-with-ai) · [35](#35-change-the-loudness-with-the-dac-volume-slider) · [36](#36-when-fidenne-stops-while-opening) · 0.7: [37 Output rate](#37-choose-the-pcm-output-rate--follow-the-sources-rate-family) · [38 Between songs](#38-choose-how-songs-join--when-the-dac-cuts-the-first-sound) · [39 Speakers and AirPods](#39-process-built-in-speakers--airpods--hdmi-with-fidenne) · [40 Plug-ins](#40-put-an-audio-unit-plug-in-in-the-path) · [41 EQ import](#41-import-an-eq-file-rew--equalizer-apo--autoeq) · [42 Home drag](#42-add-songs-to-a-playlist-group-them-and-remove-them-from-history-on-home) · [43 Shortcuts](#43-call-play-and-bypass-of-sound-processing-from-shortcuts) · [44 Pronunciation line](#44-turn-on-the-lyrics-pronunciation-line-and-reorder-the-lines) · [45 Sleep timer](#45-sleep-timer-and-volume-keys) · [46 Language](#46-use-the-screens-in-english-or-japanese)
 
@@ -225,7 +225,7 @@ When sending by email, check that it includes the support file. Keep diagnostic 
 **How to tell it worked**: When a track ends, the next one in Up next follows. More: Manual [§2.2](MANUAL.md#22-bottom-playback-bar).
 
 ## 29. Connect Spotify for the first time (your own key)
-This section is for Mac. Windows 0.1.0 has no Spotify account connection.
+This section is for Mac. Windows 0.1.0 has no Spotify account connection. The Mac version will remove the Spotify account connection in its next update: Spotify’s developer terms are changing (effective January 2027), which narrows what other apps can offer through a Spotify account.
 
 1. In the connection window (press the dot beside Spotify on the Streaming page, or **Connect (연결하기)** on the Spotify screen), press **Open developer dashboard (개발자 대시보드 열기)** and create an app in the Spotify developer dashboard.
 2. Put the address shown in the field into that app's Redirect URI (the **Copy (복사)** button beside it copies it).
@@ -372,10 +372,12 @@ This section is for Mac. Windows 0.1.0 has no Spotify account connection.
 **How to tell it worked**: the menu title reads `Sleep Timer · ○ min left`, and when it ends playback pauses. Quitting the app also removes the timer.
 
 ## 46. Use the screens in English or Japanese
+This section is for Mac. On Windows, choose the language under **Settings › General › Language**.
+
 1. Put English or Japanese ahead of Korean in macOS's language order (System Settings › General › Language & Region).
 2. Restart Fidenne.
 
-**How to tell it worked**: the sidebar and Settings appear in English or Japanese. The app has no language switch of its own, and if none of the three is first it is Korean. The translations are AI drafts and a native speaker has not reviewed them, so some sentences may be awkward.
+**How to tell it worked**: the sidebar and Settings appear in English or Japanese. On Mac the app has no language switch of its own, and if none of the three is first it is Korean. The translations are AI drafts and a native speaker has not reviewed them, so some sentences may be awkward.
 
 ## 47. Attach a video in Album Mode · see song information
 1. Press the album cover in the bar to open the large playback view. Hold **⌘** and swipe up or down with two fingers, or press **⌥⌘↓**, to turn to the **Videos (영상)** page (if you do not see it, turn it on in **Settings › Appearance (화면) › Album Mode Pages (앨범 모드 페이지)**).

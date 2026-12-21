@@ -1,5 +1,5 @@
-/* SPDX-FileCopyrightText: 2026 The Aural Authors
-   SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: 2026 Fidenne
+   SPDX-License-Identifier: LicenseRef-Fidenne-Freeware */
 /* Optional progressive enhancement only. The site works fully without it.
    - Light / dark toggle in the header (the page follows the OS setting otherwise).
    - Swaps themed screenshots to match a manual choice.

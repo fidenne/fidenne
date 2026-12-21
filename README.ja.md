@@ -1,6 +1,6 @@
 <!-- SPDX-FileCopyrightText: 2026 The Aural Authors -->
 <!-- SPDX-License-Identifier: LicenseRef-Fidenne-Freeware -->
-<!-- Translated from tools/release/public-root/README.md -->
+<!-- Translated from README.md -->
 
 <p align="center">
   <img src="/docs/user/images/fidenne-icon.png" width="128" height="128" alt="Fidenne アイコン">
@@ -65,14 +65,14 @@ PCM Direct は、Fidenne が音を処理せず OS を経由して直接 DAC に�
 - EQ · Ostrum · クロスフィードやフィルターを切り替えながら、すぐに聴き比べられます。
 - 音が通る経路と適用中の処理を Playback Chain で確認します。
 - 普段使っているサービスアプリを Fidenne から操作し、曲情報や歌詞を一緒に表示します（再生は各サービスアプリが行います）。
-- **Windows** · **アプリの音だけ**では Spotify または Apple Music のデスクトップアプリの音を受け取ります。YouTube Music はブラウザ単位なので、Chrome や Edge のほかのタブの音も入ることがあります。 Fidenne 内の Apple Music は VB-Cable なしでも再生できます。ストリーミングに DSP を使うには、VB-Cable を別途インストールして原音と処理後の音を分ける必要があります。分けられない場合、自動モードでは DSP なしで再生します。
+- **Windows** · **アプリの音だけ**では Spotify または Apple Music のデスクトップアプリの音を受け取ります。YouTube Music はブラウザ単位なので、Chrome や Edge のほかのタブの音も入ることがあります。 Fidenne 内の Apple Music は VB-Cable なしでも再生できます。ストリーミングに DSP を使うには、原音と処理後の音を分ける必要があります。使っていない出力機器があれば、何もインストールせずに **入出力** で **DSP 用の補助出力（聴かない機器）** に選ぶだけです。その機器につないだスピーカーの電源は切り、Windows ではミュートしないでください。空いている機器がなければ VB-Cable（無料）を使えます。分けられない場合、自動モードでは DSP なしで再生します。
 - 音の録音は行いません。
 
 <br>
 
 ## Windows 0.1.0-Beta
 
-Windows 版の最初のパブリックベータです。含まれるものとこのバージョンにないものは、[リリースノート](/docs/release/windows-0.1.0-beta-notes.md)と[Windows インストール・使い方ガイド](https://fidenne.github.io/fidenne/ja/windows.html)にあります。
+Windows 版の最初のパブリックベータです。含まれるものとこのバージョンにないものは、[リリースノート](https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0)と[Windows インストール・使い方ガイド](https://fidenne.github.io/fidenne/ja/windows.html)にあります。
 
 ## Mac 0.8.7 での変更点
 
@@ -120,9 +120,9 @@ Mac 版の変更点の全体は[リリースページ](https://github.com/fidenn
 
 Windows 11 のスマート アプリ コントロールがオンの場合、この署名のないインストーラーはブロックされ、インストールできません。現在、この環境はサポート対象外です。今後、署名付きインストーラーの配布を検討しています。
 
-1. [リリース一覧](https://github.com/fidenne/fidenne/releases)から `Fidenne-0.1.0-Beta.14649-win-x64-distribution-setup.exe` をダウンロードします。
+1. [リリース一覧](https://github.com/fidenne/fidenne/releases)から `Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe` をダウンロードします。
 
-   35,407,413 バイト · SHA-256 `890877856c28fa88dc72d6b0aab72b2b8575e323cc83ad3aab8d1d21a248d1d4`
+   35,575,322 バイト · SHA-256 `2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210`
 
 2. このベータ版のインストーラーにはコード署名がないため、Windows SmartScreen の警告が表示されることがあります。公式リリースから入手したファイルであることを確認してから、**詳細情報 → 実行**を選んでください。
 3. 管理者権限は不要です。インストール後はアプリ内で自動的にアップデートされ、インストールする前に確認します。
@@ -144,7 +144,7 @@ Windows 11 のスマート アプリ コントロールがオンの場合、こ�
 
 Apple · Spotify · Google とは関係のない個人が制作した無料アプリです。
 
-- **Apple Music · Spotify** — 各アプリを Fidenne が代わりに操作します。Mac の Spotify の検索 · プレイリスト画面は Premium アカウントとユーザーが自分で作成した Spotify 開発者キーがある場合のみ使用する任意機能です。この画面の Spotify 項目はすべて **OPEN SPOTIFY** から Spotify で開けます。連携しなくても Spotify アプリの音はそのまま処理されます。Windows 版には Spotify アカウントの接続がなく、Spotify アプリで聴いている曲の音声処理 · 曲情報 · 歌詞はそのまま使えます。
+- **Apple Music · Spotify** — 各アプリを Fidenne が代わりに操作します。Mac の Spotify の検索 · プレイリスト画面は Premium アカウントとユーザーが自分で作成した Spotify 開発者キーがある場合のみ使用する任意機能です。Mac 版は次のアップデートで Spotify アカウントの接続を削除します。Spotify の開発者規約の変更（2027 年 1 月適用）により、ほかのアプリが Spotify アカウントを通じて提供できる機能が狭まるためです。この画面の Spotify 項目はすべて **OPEN SPOTIFY** から Spotify で開けます。連携しなくても Spotify アプリの音はそのまま処理されます。Windows 版には Spotify アカウントの接続がなく、Spotify アプリで聴いている曲の音声処理 · 曲情報 · 歌詞はそのまま使えます。
 - **YouTube Music** — ブラウザ機能拡張で連携する実験的機能です。ユーザーが開いたページの曲情報のみを読み取り、広告には関与しません。読み取った情報はこのコンピューターの Fidenne にのみ渡され、外部には送信されません。
 - **歌詞 · ヘッドホン測定データ · 曲検索とチャート** — LRCLIB、squig.link、Apple の公開データをこのコンピューターに取得して使用します。著作権は各権利者および測定者に帰属します。
 - **音声** — このコンピューターの内部でのみ処理されます。録音したり外部へ送信したりすることはありません。

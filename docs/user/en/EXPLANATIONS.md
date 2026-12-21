@@ -189,15 +189,15 @@ This beta installer is unsigned. If Windows SmartScreen warns you, choose **More
 
 No. Fidenne installs into your own user folder (`%LOCALAPPDATA%\Programs\Fidenne`), so no administrator password is needed.
 At the end of the installation, though, Windows may ask once whether a firewall rule may be added (a rule that lets devices on the same network reach Fidenne on this PC, private networks only).
-One rule lets Fidenne Remote reach your PC on the same network. A separate rule covers network players. If you decline, installation finishes, but the firewall may block the remote.
+One rule lets Fidenne Remote reach your PC on the same network. If you decline, installation finishes, but the firewall may block the remote.
 
 ### What stays after I uninstall?
 
-When you uninstall under Settings › Apps › Installed apps, the uninstall window shows the checkbox **Also remove my settings and library records**.
+When you uninstall under Settings › Apps › Installed apps, the uninstall window shows the checkbox **Also remove my settings, library records, sign-ins and cookies**.
 
 - **Always removed**: the program, its Start menu and desktop shortcuts, the "Start Fidenne when I sign in to Windows" entry, the connection that Fidenne registered in Chrome and Edge for the browser extension, and the firewall rules Fidenne added.
-- **Kept when the box is unticked (default)**: `%APPDATA%\Fidenne` and `%LOCALAPPDATA%\Fidenne`, which hold your settings, library records, playlists, cache and diagnostic records, and the connection details stored in Windows Credential Manager. A later install picks them up again.
-- **When the box is ticked**: both folders and Fidenne's entries in Credential Manager are deleted too.
+- **Kept when the box is unticked (default)**: `%APPDATA%\Fidenne` and `%LOCALAPPDATA%\Fidenne`, which hold your settings, library records, playlists, cache and diagnostic records, the sign-ins stored in Windows Credential Manager, and the sign-in cookies of the Apple Music and video pages (WebView2). A later install picks them up again.
+- **When the box is ticked**: both folders (sign-in cookies included) and Fidenne's entries in Credential Manager are deleted too.
 - **Kept either way**: diagnostic .zip files you made (in Downloads), the Fidenne extension you added to your browser (remove it in the browser), and VB-Cable if you installed it.
 
 ### How do I get updates?
@@ -208,7 +208,7 @@ To check manually, choose **Settings › General › About › Check for Updates
 
 Choose an input under **Input/Output › How streaming sound is taken**. **Automatic** (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. **Whole system** includes other apps and notifications.
 
-**App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too. Apple Music plays inside Fidenne without VB-Cable. Streaming DSP requires VB-Cable, installed separately. If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP. To route Spotify or your browser through VB-Cable, set the app’s output to **CABLE Input** in the Windows volume mixer.
+**App only** captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too. Apple Music plays inside Fidenne without VB-Cable. Streaming DSP needs the original audio kept apart from the processed sound. If you have a spare output device, choose it under **Input/Output** as **Auxiliary output for DSP (unused device)** — nothing to install. Turn off any speakers on that device, but leave it unmuted in Windows. Without a spare device you can use VB-Cable (free). If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP. To route Spotify or your browser through VB-Cable, set the app’s output to **CABLE Input** in the Windows volume mixer.
 
 Whichever way you use, the received sound is processed only on this PC and never leaves it.
 

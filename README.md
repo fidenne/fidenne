@@ -26,7 +26,7 @@
 
 <br>
 
-## 어떤 앱인가요
+## 어떤 앱입니까
 
 Fidenne 은 듣던 재생 앱의 소리를 DSP로 다듬어 외장 DAC로 보내는 Windows · Mac 앱입니다.
 Apple Music · Spotify · YouTube Music 등 듣던 앱은 그대로 쓰고, Fidenne 에서 DSP와 DAC 에 맞는 출력 방식을 고릅니다.
@@ -64,14 +64,14 @@ PCM Direct 는 Fidenne 이 소리를 처리하지 않고 운영체제를 거쳐 
 - EQ · Ostrum · 크로스피드와 필터를 바꾸면서 바로 들어 봅니다.
 - 소리가 지나가는 길과 적용 중인 처리를 Playback Chain 에서 확인합니다.
 - 듣던 서비스 앱을 Fidenne 에서 조작하고 곡 정보 · 가사를 함께 봅니다(재생은 각 서비스 앱이 합니다).
-- **Windows** · **앱 소리만**은 Spotify 또는 Apple Music 데스크톱 앱의 소리를 받습니다. YouTube Music은 Chrome이나 Edge의 다른 탭 소리도 들어올 수 있습니다. Fidenne 안에서 Apple Music은 VB-Cable 없이도 재생됩니다. 스트리밍 소리에 DSP를 적용하려면 VB-Cable을 별도로 설치해 원음과 처리음을 분리해야 합니다. 분리할 수 없으면 자동 모드에서 DSP 없이 재생합니다.
+- **Windows** · **앱 소리만**은 Spotify 또는 Apple Music 데스크톱 앱의 소리를 받습니다. YouTube Music은 Chrome이나 Edge의 다른 탭 소리도 들어올 수 있습니다. Fidenne 안에서 Apple Music은 VB-Cable 없이도 재생됩니다. 스트리밍 소리에 DSP를 적용하려면 원음과 처리음을 분리해야 합니다. 남는 출력 장치가 있으면 아무것도 설치하지 않고 **입출력**에서 **DSP용 보조 출력 (듣지 않는 장치)**으로 고르면 됩니다. 그 장치에 연결된 스피커는 꺼 두고, Windows에서 음소거하지는 마세요. 남는 장치가 없으면 VB-Cable(무료)을 쓸 수 있습니다. 분리할 수 없으면 자동 모드에서 DSP 없이 재생합니다.
 - 소리는 녹음하지 않습니다.
 
 <br>
 
 ## Windows 0.1.0-Beta
 
-Windows 판의 첫 공개 베타입니다. 들어 있는 것과 이 판에 없는 것은 [릴리스 노트](/docs/release/windows-0.1.0-beta-notes.md)와 [Windows 설치 · 사용 안내](https://fidenne.github.io/fidenne/ko/windows.html)에 있습니다.
+Windows 판의 첫 공개 베타입니다. 들어 있는 것과 이 판에 없는 것은 [릴리스 노트](https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0)와 [Windows 설치 · 사용 안내](https://fidenne.github.io/fidenne/ko/windows.html)에 있습니다.
 
 ## Mac 0.8.7 에서 달라진 것
 
@@ -119,9 +119,9 @@ Mac 판의 바뀐 것 전체는 [릴리스 페이지](https://github.com/fidenne
 
 Windows 11에서 스마트 앱 컨트롤이 켜져 있으면 서명 없는 이 설치 파일이 차단되어 설치할 수 없습니다. 현재 이 환경은 지원하지 않습니다. 향후 서명한 설치 파일 배포를 검토하고 있습니다.
 
-1. [릴리스 목록](https://github.com/fidenne/fidenne/releases)에서 `Fidenne-0.1.0-Beta.14649-win-x64-distribution-setup.exe` 파일을 받습니다.
+1. [릴리스 목록](https://github.com/fidenne/fidenne/releases)에서 `Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe` 파일을 받습니다.
 
-   35,407,413 바이트 · SHA-256 `890877856c28fa88dc72d6b0aab72b2b8575e323cc83ad3aab8d1d21a248d1d4`
+   35,575,322 바이트 · SHA-256 `2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210`
 
 2. 이 베타 설치 파일은 코드 서명이 없어 Windows SmartScreen 경고가 뜰 수 있습니다. 공식 릴리스에서 받은 파일인지 확인한 뒤에만 **추가 정보 → 실행**을 선택하세요.
 3. 관리자 권한은 필요 없습니다. 설치한 뒤에는 앱 안에서 자동으로 업데이트되며, 설치하기 전에 먼저 묻습니다.
@@ -143,7 +143,7 @@ Windows 11에서 스마트 앱 컨트롤이 켜져 있으면 서명 없는 이 �
 
 Apple · Spotify · Google 과 관계없는 개인이 만든 무료 앱입니다.
 
-- **Apple Music · Spotify** — 각 앱을 Fidenne 이 대신 조작합니다. Mac 의 Spotify 검색 · 재생목록 화면은 Premium 계정과 사용자가 직접 만든 Spotify 개발자 키가 있을 때만 쓰며, 선택 사항입니다. 이 화면의 Spotify 항목은 모두 **OPEN SPOTIFY** 로 Spotify 에서 열 수 있습니다. 연결하지 않아도 Spotify 앱의 소리는 그대로 처리합니다. Windows 판에는 Spotify 계정 연결이 없고, Spotify 앱에서 듣는 곡의 소리 처리 · 곡 정보 · 가사는 그대로 쓸 수 있습니다.
+- **Apple Music · Spotify** — 각 앱을 Fidenne 이 대신 조작합니다. Mac 의 Spotify 검색 · 재생목록 화면은 Premium 계정과 사용자가 직접 만든 Spotify 개발자 키가 있을 때만 쓰며, 선택 사항입니다. Mac 판은 다음 업데이트에서 Spotify 계정 연결을 뺍니다. Spotify의 개발자 약관이 바뀌면서(2027년 1월 적용) 다른 앱이 Spotify 계정으로 제공할 수 있는 기능이 줄어들기 때문입니다. 이 화면의 Spotify 항목은 모두 **OPEN SPOTIFY** 로 Spotify 에서 열 수 있습니다. 연결하지 않아도 Spotify 앱의 소리는 그대로 처리합니다. Windows 판에는 Spotify 계정 연결이 없고, Spotify 앱에서 듣는 곡의 소리 처리 · 곡 정보 · 가사는 그대로 쓸 수 있습니다.
 - **YouTube Music** — 브라우저 확장으로 연결하는 실험 기능입니다. 사용자가 연 페이지의 곡 정보만 읽고, 광고는 건드리지 않습니다. 읽은 정보는 이 컴퓨터의 Fidenne 에만 전하고 다른 곳으로 보내지 않습니다.
 - **가사 · 헤드폰 측정 · 곡 검색과 차트** — LRCLIB, squig.link, Apple 의 공개 자료를 이 컴퓨터로 받아 씁니다. 저작권은 각 권리자와 측정자에게 있습니다.
 - **소리** — 이 컴퓨터 안에서만 처리합니다. 녹음하거나 밖으로 보내지 않습니다.
@@ -164,10 +164,10 @@ Apple · Spotify · Google 과 관계없는 개인이 만든 무료 앱입니다
 
 ## 자주 묻는 질문
 
-**소스 코드를 공개하나요?**
-아니요. Fidenne 은 개인 프로젝트로 만들고 있고, 앱의 소스는 공개하지 않습니다. 앱은 계속 무료로 배포합니다.
+**소스 코드를 공개합니까?**
+아닙니다. Fidenne 은 개인 프로젝트로 만들고 있고, 앱의 소스는 공개하지 않습니다. 앱은 계속 무료로 배포합니다.
 
-**확장을 만들 수 있는 SDK 가 있나요?**
+**확장을 만들 수 있는 SDK 가 있습니까?**
 지원을 계획하고 있지만 확정된 것은 아니며, 시점도 아직 정하지 않았습니다. 라이선스는 지금 Apache-2.0 을 고려하고 있습니다. 자세한 내용은 공개할 때 알려 드리겠습니다.
 
 ## 이슈
