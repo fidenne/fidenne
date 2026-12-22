@@ -13,7 +13,7 @@ For how to use the app see the [user manual](MANUAL.md); when something does not
 
 ## Known limitations of the Mac version
 
-Hardware, operating system and service limits of the Mac version. For Windows, see “Limits of the Windows version” and “Windows 0.1.0-Beta” below.
+Hardware, operating system and service limits of the Mac version. For Windows, see “Limits of the Windows version” and “Windows 0.1.1-Beta” below.
 
 - It opens **only on Apple silicon (M1 and later) Macs running macOS 15 or later.** It does not open on an Intel Mac even if macOS 15 or later is installed. macOS 15 was checked in a virtual machine (install, first run, each screen); listening for long on a real Mac with a DAC has not been done yet.
 - **An external DAC is recommended.** The beta is built for listening through one. Fidenne processes the sound and sends it to built-in speakers · AirPods · HDMI too; macOS mixes the result through its system mixer before sending it to the device, so it is not bit-perfect (**via system mixer · not bit-perfect (시스템 믹서 경유 · 비트 퍼펙트 아님)**).
@@ -72,7 +72,7 @@ Limits that come from how macOS and the music apps work, which Fidenne cannot ch
 - **Versions older than macOS 15 are not supported.** The Liquid Glass screen effects and translating lyrics with Apple Intelligence need macOS 26 or later. On macOS 15 Fidenne uses the earlier surface material (the playback capsule is always opaque) and the other translation routes instead.
 - **When a music service changes its pages or rules,** that connection (especially the YouTube Music extension) can stop suddenly, and a fix can take a few days.
 - **Sound measurements are digital only.** There is no equipment to measure a DAC's analogue output.
-- **No paid service keys inside the app,** so on Mac, Spotify search and playlists need a Spotify developer key you create yourself (optional). The Mac version will remove the Spotify account connection in its next update: Spotify’s developer terms are changing (effective January 2027), which narrows what other apps can offer through a Spotify account. Windows 0.1.0 has no Spotify account connection.
+- **No paid service keys inside the app,** so on Mac, Spotify search and playlists need a Spotify developer key you create yourself (optional). The Mac version will remove the Spotify account connection in its next update: Spotify’s developer terms are changing (effective January 2027), which narrows what other apps can offer through a Spotify account. Windows 0.1.1 has no Spotify account connection.
 - **AI lyrics translation has been confirmed working with Claude (Anthropic) only.** OpenAI and Gemini follow each company's public API documentation and current model names but have not yet been tried with a real account. If **Connection Test… (연결 시험…)** shows an error, please report it with the message.
 
 ## Limits of the Windows version
@@ -82,10 +82,11 @@ Limits that come from how macOS and the music apps work, which Fidenne cannot ch
 - Choose an input under **Input/Output › How streaming sound is taken**. **Automatic** (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. **Whole system** includes other apps and notifications.
 - Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking. Open **Video** in album view to register a search site.
 - There is no Spotify account connection (Client ID setup, login, Spotify search, playlists). Sound processing, song information and lyrics still work in the Spotify tab for songs you play in the Spotify app.
-- Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
+- After the mobile app launches, use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
 - **Few environments have been tested.** It was checked on a few PCs and the few DACs the developer owns. Please tell us if something is off.
+- If Fidenne or the PC stops unexpectedly, or the DAC is disconnected, while a DSD song plays, a DAC that has its own volume control can be left at 100% in Windows. When the DAC is connected again and Fidenne starts playback on it, your level is restored before anything sounds. Until then other apps also play at 100%, so lower the DAC's volume in Windows before you use them.
 
-## Windows 0.1.0-Beta
+## Windows 0.1.1-Beta
 
 - When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.
 - This beta plays only FLAC, MP3 and WAV files from your computer.
@@ -93,7 +94,8 @@ Limits that come from how macOS and the music apps work, which Fidenne cannot ch
 - Some assistive tools may be unable to set the value of the search box or DSP answer field. Type with the keyboard or paste with **Ctrl+V**.
 - After a normal shutdown, the diagnostic bundle omits the previous session’s log.
 - Apple Music plays inside Fidenne without VB-Cable. Streaming DSP needs the original audio kept apart from the processed sound. If you have a spare output device, choose it under **Input/Output** as **Auxiliary output for DSP (unused device)** — nothing to install. Turn off any speakers on that device, but leave it unmuted in Windows. Without a spare device you can use VB-Cable (free). If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.
-- **Spotify** — Sometimes a song plays in the Spotify app but the player bar at the bottom of Fidenne does not show it, or playback stops right after you press play. Turn **Engine** off and on again under **Input/Output** to bring it back. We plan to fix this in the next update.
+- **Spotify** — Sometimes playback stops right after you press play. This happens less often in 0.1.1 than in 0.1.0. Turn **Engine** off and on again under **Input/Output** to bring it back.
+- If the EQ is off on the PC and you apply AutoEQ from the phone and then undo or remove it, the EQ stored on the PC is switched on and heard, which can make the sound louder. Lower the volume before you undo, or switch the EQ off on the PC again.
 - To route Spotify or your browser through VB-Cable, set the app’s output to **CABLE Input** in the Windows volume mixer.
 - **Using the same DAC in exclusive mode can make the app's sound arrive as silence.** While Fidenne uses a DAC in exclusive mode (DSD included), an app such as Spotify that is set to play to the same DAC has nowhere to send its sound, and Fidenne may receive silence.
 - **In shared mode you may hear the sound twice.** When the app's own sound and the sound Fidenne processed go to the same device, they overlap.

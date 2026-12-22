@@ -171,7 +171,7 @@ Fidenne 의 EQ · Ostrum · 크로스피드 · 필터는 두 채널을 위한 �
 
 ## Windows 판에서 자주 묻는 것
 
-아래는 Windows 판 0.1.0-Beta 기준입니다. 설치 순서는 [설치 · 사용 가이드 «Windows 판»](GUIDE.md#windows-판--설치와-처음-켜기)에 있습니다.
+아래는 Windows 판 0.1.1-Beta 기준입니다. 설치 순서는 [설치 · 사용 가이드 «Windows 판»](GUIDE.md#windows-판--설치와-처음-켜기)에 있습니다.
 
 ### 설치 파일을 열면 왜 파란 「Windows의 PC 보호」 화면이 뜹니까?
 
@@ -208,7 +208,7 @@ Windows 11에서 스마트 앱 컨트롤이 켜져 있으면 서명 없는 이 �
 
 ### Mac 판에만 있는 기능은 무엇입니까?
 
-Windows에서는 리모컨의 Bluetooth 연결, Safari 확장, Mac의 Music 앱 · MusicKit 보관함 읽기, 별도 영상 설정과 광고 차단을 지원하지 않습니다. 앨범 화면에서 **영상**을 열고 검색 사이트를 등록할 수 있습니다. 같은 네트워크의 iPhone · iPad에서 Fidenne Remote로 재생을 조작할 수 있습니다. Windows에서는 기본으로 꺼져 있습니다. **설정 › 서비스 · 개인정보**에서 켜고 기기를 연결하세요.
+Windows에서는 리모컨의 Bluetooth 연결, Safari 확장, Mac의 Music 앱 · MusicKit 보관함 읽기, 별도 영상 설정과 광고 차단을 지원하지 않습니다. 앨범 화면에서 **영상**을 열고 검색 사이트를 등록할 수 있습니다. 모바일 앱 출시 후 같은 네트워크의 iPhone · iPad에서 Fidenne Remote로 재생을 조작할 수 있습니다. Windows에서는 기본으로 꺼져 있습니다. **설정 › 서비스 · 개인정보**에서 켜고 기기를 연결하세요.
 
 Mac 판의 가상 오디오 장치 Fidenne Inlet 도 없고, Windows 판은 그 대신 위의 받는 방식을 씁니다. 그 밖의 한계는 [알려진 한계](KNOWN_LIMITATIONS.md)에 있습니다.
 

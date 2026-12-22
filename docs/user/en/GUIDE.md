@@ -10,7 +10,7 @@ Fidenne processes sound from music files or streaming apps and sends it to speak
 
 **Signal path**　Music file or app → processing (EQ, Ostrum, crossfeed, convolution) → output device. Check the playback chain to see which effects are active.
 
-[Windows · 0.1.0-Beta](#windows)　·　[Mac · 0.8.7](#mac)　·　[User manual](MANUAL.md)
+[Windows · 0.1.1-Beta](#windows)　·　[Mac · 0.8.7](#mac)　·　[User manual](MANUAL.md)
 
 AI lyrics translation works for Spotify tracks too, without anything received through the Mac's Spotify connection: Windows sends the lyrics and the title, artist and length Windows shows, and Mac only the lyrics, title and artist LRCLIB returned.
 
@@ -26,9 +26,9 @@ Windows 11 x64 is supported. The installer cannot run on ARM or 32-bit PCs. No a
 
 When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.
 
-1. Download `Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe` from [Releases](https://github.com/fidenne/fidenne/releases).
+1. Download `Fidenne-0.1.1-Beta.15452-win-x64-distribution-setup.exe` from [Releases](https://github.com/fidenne/fidenne/releases).
 
-   35,575,322 bytes · SHA-256 `2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210`
+   35,764,991 bytes · SHA-256 `542983268e93c9dc3b13f475160f255b8fd05fb70416752525919b7ae95b731b`
 
 2. Open the installer and follow the prompts.
 
@@ -61,7 +61,7 @@ Choose an input under **Input/Output › How streaming sound is taken**. **Autom
 
 [Windows processing view](https://fidenne.github.io/fidenne/windows.html#shot-windows-dsp)
 
-Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
+After the mobile app launches, use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
 
 Open **Video** in album view to register a search site.
 
@@ -79,7 +79,7 @@ Windows does not include Bluetooth for the remote, the Safari extension, library
 
 - **A local track won’t play** — This beta plays only FLAC, MP3 and WAV files from your computer. Fidenne cannot play M4A (AAC-LC or ALAC), M4B or MP4 audio (AAC-LC), DSF, DFF, Ogg Vorbis (.ogg) or Ogg Opus (.ogg or .opus). These files won’t appear as playable tracks in your library. Support for these formats is planned for 0.2.
 - **Silent stream** — Exclusive use of the same DAC may silence the app input. See [Known limitations](KNOWN_LIMITATIONS.md).
-- **Spotify** — Sometimes a song plays in the Spotify app but the player bar at the bottom of Fidenne does not show it, or playback stops right after you press play. Turn **Engine** off and on again under **Input/Output** to bring it back. We plan to fix this in the next update.
+- **Spotify** — Sometimes playback stops right after you press play. This happens less often in 0.1.1 than in 0.1.0. Turn **Engine** off and on again under **Input/Output** to bring it back.
 - **Apple Music window missing** — Check that Microsoft Edge WebView2 Runtime is installed.
 - The Windows beta can also send diagnostics and feedback from the app. In **Settings › Diagnostics & feedback**, **Report a Problem** shows what will be sent, and it is encrypted and sent to the developer only when you press **Send**. A problem report carries the diagnostic bundle (records of numbers and codes, with no song names, file paths or accounts) plus your text and reply address; feedback carries only your text and reply address. An exit report also includes a minidump if one remains, and the window tells you before you send. The storage server deletes a report once the developer collects it, and after 90 days at the latest. If you do not want to send, just do not press **Send**; you can also create a support file under **Other ways, such as email** in the same window and attach it to an email. fidenne.support@gmail.com · [GitHub Issues](https://github.com/fidenne/fidenne/issues)
 - Diagnostic logging is on by default and stays on this PC. Turn it off in **Settings › Diagnostics & feedback**.

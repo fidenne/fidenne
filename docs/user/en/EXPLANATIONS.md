@@ -177,7 +177,7 @@ When more than one browser is connected, Fidenne treats the YouTube Music tab yo
 
 ## Common questions about the Windows version
 
-The answers below are for the Windows version 0.1.0-Beta. The installation steps are in [Install and use guide «Windows version»](GUIDE.md#windows-version--installing-and-first-launch).
+The answers below are for the Windows version 0.1.1-Beta. The installation steps are in [Install and use guide «Windows version»](GUIDE.md#windows-version--installing-and-first-launch).
 
 ### Why does a blue "Windows protected your PC" screen appear when I open the installer?
 
@@ -214,7 +214,7 @@ Whichever way you use, the received sound is processed only on this PC and never
 
 ### Which features are only in the Mac version?
 
-Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking. Open **Video** in album view to register a search site. Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
+Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking. Open **Video** in album view to register a search site. After the mobile app launches, use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in **Settings › Services & privacy** and pair your device.
 
 The Mac's virtual audio device Fidenne Inlet is not there either; the Windows version uses the ways of receiving sound above instead. Other limits are in [Known Limitations](KNOWN_LIMITATIONS.md).
 

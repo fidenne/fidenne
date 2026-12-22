@@ -9,7 +9,7 @@ Fidenne은 음악 파일이나 스트리밍 앱의 소리를 다듬어 스피커
 
 **소리 경로**　음악 파일 또는 앱 → 소리 처리(EQ · Ostrum · 크로스피드 · 컨볼루션) → 출력 장치. 재생 체인에서 어떤 처리를 거치는지 확인합니다.
 
-[Windows · 0.1.0-Beta](#windows)　·　[Mac · 0.8.7](#mac)　·　[사용 설명서](MANUAL.md)
+[Windows · 0.1.1-Beta](#windows)　·　[Mac · 0.8.7](#mac)　·　[사용 설명서](MANUAL.md)
 
 Spotify 곡도 AI 가사 번역을 쓸 수 있고, Mac에서 Spotify 연결로 받은 정보는 보내지 않습니다. Windows는 가사와 Windows가 보여 주는 제목 · 아티스트 · 길이를, Mac은 LRCLIB가 돌려준 가사 · 제목 · 아티스트만 보냅니다.
 
@@ -25,9 +25,9 @@ Windows 11 x64를 지원합니다. ARM과 32비트 PC에는 설치할 수 없습
 
 Windows 11에서 스마트 앱 컨트롤이 켜져 있으면 서명 없는 이 설치 파일이 차단되어 설치할 수 없습니다. 현재 이 환경은 지원하지 않습니다. 향후 서명한 설치 파일 배포를 검토하고 있습니다.
 
-1. [릴리스 목록](https://github.com/fidenne/fidenne/releases)에서 `Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe` 파일을 받습니다.
+1. [릴리스 목록](https://github.com/fidenne/fidenne/releases)에서 `Fidenne-0.1.1-Beta.15452-win-x64-distribution-setup.exe` 파일을 받습니다.
 
-   35,575,322 바이트 · SHA-256 `2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210`
+   35,764,991 바이트 · SHA-256 `542983268e93c9dc3b13f475160f255b8fd05fb70416752525919b7ae95b731b`
 
 2. 설치 파일을 열고 안내를 따릅니다.
 
@@ -60,7 +60,7 @@ Windows 11에서 스마트 앱 컨트롤이 켜져 있으면 서명 없는 이 �
 
 [Windows 소리 처리 화면](https://fidenne.github.io/fidenne/ko/windows.html#shot-windows-dsp)
 
-같은 네트워크의 iPhone · iPad에서 Fidenne Remote로 재생을 조작할 수 있습니다. Windows에서는 기본으로 꺼져 있습니다. **설정 › 서비스 · 개인정보**에서 켜고 기기를 연결하세요.
+모바일 앱 출시 후 같은 네트워크의 iPhone · iPad에서 Fidenne Remote로 재생을 조작할 수 있습니다. Windows에서는 기본으로 꺼져 있습니다. **설정 › 서비스 · 개인정보**에서 켜고 기기를 연결하세요.
 
 앨범 화면에서 **영상**을 열고 검색 사이트를 등록할 수 있습니다.
 
@@ -78,7 +78,7 @@ Windows에서는 리모컨의 Bluetooth 연결, Safari 확장, Mac의 Music 앱 
 
 - **보관함에서 곡을 재생할 수 없습니다** — 이 베타에서 재생할 수 있는 로컬 파일은 FLAC, MP3, WAV뿐입니다. M4A(AAC-LC 또는 ALAC), M4B·MP4 오디오(AAC-LC), DSF·DFF, Ogg Vorbis(.ogg), Ogg Opus(.ogg 또는 .opus)는 보관함에 재생 가능한 곡으로 추가되지 않으며 직접 열어도 재생되지 않습니다. 이 형식들은 0.2에서 지원할 예정입니다.
 - **스트리밍 소리가 나지 않습니다** — 같은 DAC를 전용 모드로 쓰면 앱 입력이 무음일 수 있습니다. [알려진 한계](KNOWN_LIMITATIONS.md)를 확인하세요.
-- **Spotify** — Spotify 앱에서 곡이 재생되는데도 Fidenne 아래 재생 막대에 곡이 보이지 않거나, 재생을 눌러도 곧 멈출 때가 있습니다. **입출력**에서 **엔진**을 껐다가 다시 켜면 돌아옵니다. 다음 업데이트에서 고칠 예정입니다.
+- **Spotify** — 재생을 눌러도 곧 멈출 때가 있습니다. 0.1.0에서 있던 이 문제를 0.1.1에서 줄였습니다. 멈추면 **입출력**에서 **엔진**을 껐다가 다시 켜면 돌아옵니다.
 - **Apple Music 창이 열리지 않습니다** — Microsoft Edge WebView2 런타임이 설치되어 있는지 확인합니다.
 - Windows 베타도 앱에서 진단과 의견을 보낼 수 있습니다. **설정 › 진단 · 문제 알리기**의 **문제 알리기**에서 보낼 내용을 확인하고 **보내기**를 누를 때만 개발자에게 암호화해 보냅니다. 문제 제보에는 진단 번들(숫자와 코드로 된 기록이며 곡 이름 · 파일 경로 · 계정은 없습니다)과 적은 글 · 답장 주소가, 의견에는 글과 답장 주소만 갑니다. 종료 보고는 미니덤프가 남아 있으면 함께 보내며, 보내기 전에 창이 알려 줍니다. 보관 서버에서는 개발자가 받아 가면 지워지고 늦어도 90일 뒤 지워집니다. 보내고 싶지 않으면 **보내기**를 누르지 않으면 되고, 같은 창의 **메일로 보내기 등 다른 방법**에서 지원 파일을 만들어 메일에 첨부할 수도 있습니다. fidenne.support@gmail.com · [GitHub Issues](https://github.com/fidenne/fidenne/issues)
 - 진단 기록은 처음부터 켜져 있고 PC에만 남습니다. **설정 › 진단 · 문제 알리기**에서 끌 수 있습니다.

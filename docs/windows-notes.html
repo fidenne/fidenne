@@ -6,8 +6,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Fidenne Windows 0.1.0 notes · What is included and known limits</title>
-  <meta name="description" content="Fidenne for Windows 0.1.0-Beta: download and verification, what is and is not included, the Spotify account connection, and known limits.">
+  <title>Fidenne Windows 0.1.1 notes · Changes and known issues</title>
+  <meta name="description" content="Fidenne for Windows 0.1.1-Beta: download and verification, new features, fixes and known issues.">
   <link rel="canonical" href="https://fidenne.github.io/fidenne/windows-notes.html">
   <link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows-notes.html">
   <link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows-notes.html">
@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows-notes.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fidenne">
-  <meta property="og:title" content="Fidenne Windows 0.1.0 notes · What is included and known limits">
-  <meta property="og:description" content="Fidenne for Windows 0.1.0-Beta: download and verification, what is and is not included, the Spotify account connection, and known limits.">
+  <meta property="og:title" content="Fidenne Windows 0.1.1 notes · Changes and known issues">
+  <meta property="og:description" content="Fidenne for Windows 0.1.1-Beta: download and verification, new features, fixes and known issues.">
   <meta property="og:url" content="https://fidenne.github.io/fidenne/windows-notes.html">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ko_KR">
@@ -25,8 +25,8 @@
   <meta property="og:image:width" content="1680">
   <meta property="og:image:height" content="1250">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fidenne Windows 0.1.0 notes · What is included and known limits">
-  <meta name="twitter:description" content="Fidenne for Windows 0.1.0-Beta: download and verification, what is and is not included, the Spotify account connection, and known limits.">
+  <meta name="twitter:title" content="Fidenne Windows 0.1.1 notes · Changes and known issues">
+  <meta name="twitter:description" content="Fidenne for Windows 0.1.1-Beta: download and verification, new features, fixes and known issues.">
   <meta name="twitter:image" content="https://fidenne.github.io/fidenne/img/0.1/windows-guide-light-en.png">
   <link rel="icon" href="img/icon.png" type="image/png">
   <link rel="stylesheet" href="assets/style.css">
@@ -68,12 +68,12 @@
 
     <section class="hero hero-guide">
       <div class="container">
-        <p class="eyebrow">Windows · 0.1.0 · Notes</p>
-        <h1 id="hero-title">Windows 0.1.0 notes</h1>
-        <p class="lead"><span class="sent">The first public (beta) Windows version of Fidenne, with screens built anew for Windows.</span><span class="sent">Windows versions are numbered separately from the Mac's and start at 0.1.0.</span></p>
+        <p class="eyebrow">Windows · 0.1.1 · Notes</p>
+        <h1 id="hero-title">Windows 0.1.1 notes</h1>
+        <p class="lead">An update that refines the 0.1.0 beta.</p>
         <nav class="toc-nav" aria-label="On this page">
           <p class="toc-title">On this page</p>
-          <ul class="toc-list"><li><a href="#download">Download and requirements</a></li><li><a href="#smartscreen">When installing: the "Windows protected your PC" screen</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#platforms">Platform status</a></li><li><a href="#included">What is included</a></li><li><a href="#not-included">What is not in this version</a></li><li><a href="#spotify">Spotify account connection</a></li><li><a href="#limits">Known limits and a request</a></li><li><a href="#unchecked">Not yet checked</a></li><li><a href="#translation">Translation notice</a></li></ul>
+          <ul class="toc-list"><li><a href="#download">Download and requirements</a></li><li><a href="#update">Updating from 0.1.0</a></li><li><a href="#highlights">New</a></li><li><a href="#changes">Changes and fixes</a></li><li><a href="#limits">Known issues</a></li><li><a href="#spotify">The Spotify tab</a></li><li><a href="#translation">Translation notice</a></li></ul>
         </nav>
       </div>
     </section>
@@ -84,41 +84,41 @@
           <div class="step-header"><h3>Download and requirements</h3></div>
           <p>Fidenne is an independent app. It is neither affiliated with nor endorsed by Spotify, Apple or YouTube. All trademarks belong to their respective owners and are used solely for identification.</p>
 <p><b>Download</b>　<a href="https://github.com/fidenne/fidenne/releases" target="_blank" rel="noopener">Releases<span aria-hidden="true"> ↗</span></a></p>
-<ul><li><code>0.1.0-Beta (15281)</code> · <code>Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe</code> · 35,575,322 bytes</li><li>SHA-256 <code>2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210</code></li></ul>
-<p>Run <code>Get-FileHash .\Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe</code> in PowerShell and compare the result with the SHA-256 above. If they differ, do not install the file.</p>
-<p><b>You need</b>: Windows 11, 64-bit (x64), is recommended and is the only supported system. Fidenne may also run on Windows 10, but some features may not work there and Windows 10 is not supported. There is no 32-bit (x86) version and no ARM version. The installer installs only on x64 Windows; it does not install on ARM PCs. No administrator rights (it installs into your user folder). Apple Music needs the Microsoft Edge WebView2 Runtime (included with Windows 11).</p>
+<ul><li><code>0.1.1-Beta (15452)</code> · <code>Fidenne-0.1.1-Beta.15452-win-x64-distribution-setup.exe</code> · 35,764,991 bytes</li><li>SHA-256 <code>542983268e93c9dc3b13f475160f255b8fd05fb70416752525919b7ae95b731b</code></li></ul>
+<p>Compare the SHA-256 of the file you downloaded (<code>Get-FileHash</code> in PowerShell) with the value above. If they differ, do not install it. This installer is also unsigned, so Windows SmartScreen may warn you. Choose <b>More info → Run anyway</b> only after verifying that the file came from the official release.</p>
         </article>
-        <article class="step-card" id="smartscreen">
-          <div class="step-header"><h3>When installing: the "Windows protected your PC" screen</h3></div>
-          <p>This beta installer is unsigned. If Windows SmartScreen warns you, choose <b>More info → Run anyway</b> only after verifying that the file came from the official release.</p>
+        <article class="step-card" id="update">
+          <div class="step-header"><h3>Updating from 0.1.0</h3></div>
+          <ul><li>Use <b>Settings › General › About › Check for Updates…</b>, or run the installer. It installs over the current version, and your settings, library and playlists stay. If you use DSD output, stop playback before you update.</li></ul>
         </article>
         <article class="step-card" id="highlights">
-          <div class="step-header"><h3>Highlights</h3></div>
-          <ul><li><b>App only</b> captures the Spotify or Apple Music desktop app. For YouTube Music it captures the browser, so you may hear other Chrome or Edge tabs too.</li><li><b>Lyrics editing</b>: find a song per service, pick an LRCLIB version, then fix the original, pronunciation and translation line by line. Lyrics can also open in their own window (Ctrl+Shift+L).</li><li><b>Listening stories</b>: see your listening history as cards and copy them as pictures to share.</li><li><b>Apple Music inside the app</b>: open and play Apple Music in a screen inside Fidenne (uses Microsoft Edge WebView2).</li><li><b>Automatic updates</b>: updates inside the app from the first version (see "What is included" below).</li></ul>
+          <div class="step-header"><h3>New</h3></div>
+          <ul><li>You can turn on <b>Mute the auxiliary output while receiving</b> under <b>Input/Output</b> (off by default).</li><li><b>Settings › Controls and shortcuts › Help</b> now has <b>Controls guide…</b>.</li><li>The explanations of the sound processing now include a <b>Glossary</b>.</li><li><b>Settings › General › About</b> now shows <b>What Fidenne does and doesn’t do</b>.</li></ul>
         </article>
-        <article class="step-card" id="platforms">
-          <div class="step-header"><h3>Platform status</h3></div>
-          <div class="table-wrap"><table><thead><tr><th scope="col">Platform</th><th scope="col">Version</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Windows</td><td>0.1.0-Beta</td><td>Public beta (this version)</td></tr><tr><td>Mac</td><td>0.8.7</td><td>Public beta</td></tr><tr><td>Fidenne Remote (iPhone · iPad)</td><td>App Store</td><td>Connect on the same network as your Windows PC or Mac</td></tr></tbody></table></div>
-        </article>
-        <article class="step-card" id="included">
-          <div class="step-header"><h3>What is included</h3></div>
-          <ul><li>The sound processing (EQ, Ostrum, crossfeed, convolution/IR) and the playback chain.</li><li>The library (albums, artists, songs, playlists and more) and listening history.</li><li>Local file playback and external DAC output (shared and exclusive modes). In exclusive mode, Fidenne can convert audio to DSD and send it to a compatible DAC via DoP.</li><li>The Spotify tab (songs you play in the Spotify app, no account connection), YouTube Music (Chrome / Edge extension) and Apple Music (a web view inside the app) screens and connections.</li><li>Choose an input under <b>Input/Output › How streaming sound is taken</b>. <b>Automatic</b> (the default) applies DSP to app audio or VB-Cable input only when the original audio can be isolated. <b>Whole system</b> includes other apps and notifications.</li><li>Lyrics and AI lyrics translation (with your own API key).</li><li>Use Fidenne Remote on an iPhone or iPad on the same network to control playback. On Windows it is off by default. Turn it on in <b>Settings › Services &amp; privacy</b> and pair your device.</li><li>Open <b>Video</b> in album view to register a search site.</li><li>Korean, English and Japanese screens. The Installation &amp; User Guide has a Windows section.</li><li>Uninstalling keeps your settings and library records by default; ticking "Also remove my settings, library records, sign-ins and cookies" deletes them together with sign-ins and cookies.</li><li>To check manually, choose <b>Settings › General › About › Check for Updates…</b>. With GitHub access and automatic checks enabled, Fidenne checks every 4 hours. It checks about 30 seconds after launch if it has never checked automatically or the last automatic check was at least 4 hours ago. To stop automatic checks, turn off <b>Check for new versions automatically (every 4 hours)</b> in <b>Settings › Services &amp; privacy › Network destinations</b>. Fidenne asks before installing and verifies the update signature first.</li></ul>
-        </article>
-        <article class="step-card" id="not-included">
-          <div class="step-header"><h3>What is not in this version</h3></div>
-          <ul><li>Windows does not include Bluetooth for the remote, the Safari extension, library import via the Mac Music app or MusicKit, a separate video settings page or ad blocking.</li></ul>
-        </article>
-        <article class="step-card" id="spotify">
-          <div class="step-header"><h3>Spotify account connection</h3></div>
-          <p>The Windows version has no Spotify account connection, and the Mac version will remove it in its next update. Spotify’s developer terms are changing (effective January 2027), which narrows what other apps can offer through a Spotify account. Within that scope we could not offer anything better than the official Spotify app, so we saw no reason to keep it. Fidenne’s sound processing, lyrics and song information work without an account connection for the song playing now in any app. In this version you can keep using the Spotify tab for songs you listen to in the Spotify app; from the next update, the same features are under “External apps”.</p>
+        <article class="step-card" id="changes">
+          <div class="step-header"><h3>Changes and fixes</h3></div>
+          <h4>Sound and playback</h4>
+<ul><li>Pressing Play while the output device is off or unplugged now says which device is missing, and Fidenne finds it again without a restart.</li><li>If you turn up Fidenne's volume or unmute it while the DAC is off or unplugged, the earlier volume and mute return before anything plays on the DAC.</li><li>Fixed Spotify sometimes having no sound after Fidenne was closed with the floating lyrics window open. The DAC's volume and the outputs are now also given back when an update or signing out closes Fidenne.</li><li>Closing Fidenne while the DSP path is in use now gives the music app its Windows output back first. Uninstalling also gives back an app output or auxiliary mute that is still changed, and tells you what to do if it can't. The Windows default output device is left as it is. If a closed app's output is still left over, a notice at the top of the window says so.</li><li>When Fidenne stops playback that a YouTube Music tab has just started, the music you were listening to keeps its sound processing.</li><li>A saved EQ that this version cannot read (for example one from a newer version) is kept and no longer lost when you save another EQ.</li><li>If the app or the PC stops unexpectedly, or the DAC is disconnected, while DSD plays, your level is restored the next time playback starts on that DAC. If you changed the volume yourself in the meantime, your new level is usually kept; on some DACs it can be lowered once.</li><li>Fixed the volume of some DACs that have their own volume control being left louder than before after DSD playback ended or was interrupted.</li></ul>
+<h4>Your own music</h4>
+<ul><li>With shuffle on, playing a whole list now plays every song once. Before, songs above the first one drawn were never played.</li><li>A song that can’t be read for a moment while the library is scanned keeps its title, artist and cover, and a folder cover that couldn’t be read is read again next time.</li><li>Fixed: if the saved playlists could not be read for a moment when Fidenne started, the list looked empty, and creating a playlist then could delete all the earlier ones.</li><li>Albums in <b>Listen later</b> can be played again. In 0.1.0 they were all shown as not playable.</li></ul>
+<h4>Streaming apps</h4>
+<ul><li>While Fidenne is receiving the sound, the player bar at the bottom follows the song playing now when you switch between Spotify and Apple Music.</li><li>Pressing Play in the Spotify or Apple Music app while one of your own songs plays now stops that app's playback less often.</li><li>Long playback of Apple Music inside the app stops less often when its authorisation expires.</li><li>On a PC without a spare output, the Spotify, Apple Music and YouTube Music pages now say what is missing and that playback goes on without Fidenne's processing.</li><li>With browser extension 0.4.51 or later, Fidenne no longer opens a new tab when it reads your YouTube Music library in the background.</li><li>When a Spotify song is not found, the action is now correctly named <b>Open Spotify</b>.</li></ul>
+<h4>Phone</h4>
+<p>The Fidenne Remote mobile app has not been released yet.</p>
+<ul><li><b>Allow control from iPhone and iPad</b> now stays on when you restart Fidenne. Earlier versions did not save this choice, so turn it on once more after you update.</li><li>Fixed the iPhone · iPad remote disconnecting on songs with large cover art.</li></ul>
+<h4>Windows and settings</h4>
+<ul><li>In a low window, the top of the settings window is no longer hidden behind the title bar.</li><li>Pressing <b>Ctrl+F</b> on a page without a search now opens whichever of <b>Apple Music</b>, <b>YouTube Music</b> or <b>Library</b> you visited last.</li><li>Fixed saved data that could be replaced by defaults or an empty list when another program, such as antivirus or backup software, was using the file at startup. This covers app settings, output and DSD settings, EQ, Ostrum, crossfeed presets, lyrics, the listening history setting, likes and dislikes, <b>Listen later</b> and groups.</li><li>If the output, DSD or listening history settings cannot be saved, a notice at the top of the window says so.</li><li>The first network sheet now keeps its scroll bar visible and says below the list how many switches are on.</li><li>The problem report form no longer counts normal pages as broken records.</li><li>Opening Fidenne again while it is running no longer starts a second copy; the window that is already open comes to the front. If the app is not responding, you are asked whether to end it and start again. Copies that use different data folders still open side by side.</li></ul>
+<h4>Installing and uninstalling</h4>
+<ul><li>Fixed updates failing because the browser helper was running.</li><li>Uninstalling while Fidenne is running now asks to close it, then removes the program files.</li></ul>
         </article>
         <article class="step-card" id="limits">
-          <div class="step-header"><h3>Known limits and a request</h3></div>
-          <ul><li>When Smart App Control is on in Windows 11, it blocks this unsigned installer and prevents installation. We don’t currently support this configuration. We’re considering a signed installer for a future release.</li><li><b>Streaming DSP</b> — Streaming DSP needs the original audio kept apart from the processed sound. If you have a spare output device, choose it under <b>Input/Output</b> as <b>Auxiliary output for DSP (unused device)</b> — nothing to install. Turn off any speakers on that device, but leave it unmuted in Windows. Without a spare device you can use VB-Cable (free). If Fidenne can’t isolate the original audio, Automatic mode plays the stream without DSP.</li><li><b>Spotify</b> — Sometimes a song plays in the Spotify app but the player bar at the bottom of Fidenne does not show it, or playback stops right after you press play. Turn <b>Engine</b> off and on again under <b>Input/Output</b> to bring it back. We plan to fix this in the next update.</li><li><b>Local files</b> — This beta plays only FLAC, MP3 and WAV files from your computer. Fidenne cannot play M4A (AAC-LC or ALAC), M4B or MP4 audio (AAC-LC), DSF, DFF, Ogg Vorbis (.ogg) or Ogg Opus (.ogg or .opus). These files won’t appear as playable tracks in your library. Support for these formats is planned for 0.2.</li><li>The Windows beta can also send diagnostics and feedback from the app. In <b>Settings › Diagnostics &amp; feedback</b>, <b>Report a Problem</b> shows what will be sent, and it is encrypted and sent to the developer only when you press <b>Send</b>. A problem report carries the diagnostic bundle (records of numbers and codes, with no song names, file paths or accounts) plus your text and reply address; feedback carries only your text and reply address. An exit report also includes a minidump if one remains, and the window tells you before you send. The storage server deletes a report once the developer collects it, and after 90 days at the latest. If you do not want to send, just do not press <b>Send</b>; you can also create a support file under <b>Other ways, such as email</b> in the same window and attach it to an email. fidenne.support@gmail.com · <a href="https://github.com/fidenne/fidenne/issues" target="_blank" rel="noopener">GitHub Issues<span aria-hidden="true"> ↗</span></a></li><li>Diagnostic logging is on by default and stays on this PC. Turn it off in <b>Settings › Diagnostics &amp; feedback</b>. After a normal shutdown, the diagnostic bundle omits the previous session’s log.</li><li>Some assistive tools may be unable to set the value of the search box or DSP answer field. Type with the keyboard or paste with <b>Ctrl+V</b>.</li><li>If the player and Fidenne use the same DAC, exclusive mode can cause silence and shared mode can produce a double sound.</li><li>Playing at DSD256 (DoP 705.6 kHz) and switching the EQ method several times can leave the DAC silent (seen on some DACs). Lower the app volume by about 10 dB or the EQ preamp by about 6 dB. If that does not help, set the EQ method to Parametric and reconnect the DAC's power or USB. If you need sound right away, play as PCM.</li><li>Turn the DAC / amplifier volume down before sending sound to a device for the first time.</li></ul>
+          <div class="step-header"><h3>Known issues</h3></div>
+          <ul><li>In exclusive output, Apple Music can be silent if you pause it, play another song in Fidenne and press Play in Apple Music again within a few seconds. Pause Apple Music, play a song in Fidenne, then play Apple Music again.</li><li>Closing Fidenne while you listen to Spotify in exclusive output pauses Spotify. Press Play once in Spotify to go on.</li><li>If you close Fidenne in shared output while it plays Spotify or Apple Music, the music goes on at that app's own volume and can suddenly be louder. Pause the music before you close Fidenne.</li><li>If Fidenne or the PC stops unexpectedly, or the DAC is disconnected, while a DSD song plays, a DAC that has its own volume control can be left at 100% in Windows. When the DAC is connected again and Fidenne starts playback on it, your level is restored before anything sounds. Until then other apps also play at 100%, so lower the DAC's volume in Windows before you use them.</li><li>If another program is using the file at startup, a few settings not covered by this update can, rarely, be reset: those of the Spotify, Apple Music and YouTube Music pages, starred headphones and paired Cores. Music files and playlists are not deleted.</li><li>If you close Spotify first and then Fidenne while the DSP path is in use, Spotify may be silent when you open it again on its own. Start Fidenne as well and play again, or set Spotify's output device to the default under Windows Settings &gt; System &gt; Sound &gt; Volume mixer.</li><li>If the EQ is off on the PC and you apply AutoEQ from the phone and then undo or remove it, the EQ stored on the PC is switched on and heard, which can make the sound louder. Lower the volume before you undo, or switch the EQ off on the PC again.</li><li>While Spotify's sound is not going through Fidenne, the player bar may show Spotify's name with the time of your own song. Pressing play there stops Spotify and resumes the song you were listening to in Fidenne.</li><li>When Spotify or Apple Music takes over from one of your own songs, it can be loud, at its own full level, for about the first half second.</li><li>If Fidenne is playing with exclusive output and the first Play in a Spotify or Apple Music app you have just opened stops at once, press Play in that app once more.</li></ul>
         </article>
-        <article class="step-card" id="unchecked">
-          <div class="step-header"><h3>Not yet checked</h3></div>
-          <ul><li>Installing, removing and reinstalling on a physical PC, pairing an iPhone or iPad and installing an update.</li><li>Long listening with real service accounts, and listening by ear on many DACs.</li><li>Real playback of streaming-app capture for each service and route.</li></ul>
+        <article class="step-card" id="spotify">
+          <div class="step-header"><h3>The Spotify tab</h3></div>
+          <ul><li>The Spotify tab stays in 0.1.1. The change to “External apps” announced in the 0.1.0 notes comes in 0.2.0.</li><li>0.1.1 does not delete the Spotify sign-in saved by an earlier beta. To delete it yourself, open <b>Control Panel › Credential Manager › Windows Credentials</b> and remove the <code>Fidenne/Spotify/oauth</code> entry.</li></ul>
+<p>System requirements and other known limits are the same as in the <a href="https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0" target="_blank" rel="noopener">0.1.0-Beta notes<span aria-hidden="true"> ↗</span></a>. Report problems in <b>Settings › Diagnostics &amp; feedback</b>, to fidenne.support@gmail.com or on <a href="https://github.com/fidenne/fidenne/issues" target="_blank" rel="noopener">GitHub Issues<span aria-hidden="true"> ↗</span></a>.</p>
         </article>
         <article class="step-card" id="translation">
           <div class="step-header"><h3>Translation notice</h3></div>
@@ -138,16 +138,16 @@
             <img class="brand-icon" src="img/icon.png" alt="" width="24" height="24">
             <span class="brand-wordmark">Fidenne</span>
           </a>
-          <p class="meta-line">Windows 0.1.0-Beta · Mac 0.8.7 · iPhone and iPad remote</p>
+          <p class="meta-line">Windows 0.1.1-Beta · Mac 0.8.7</p>
           <p class="meta-line">Fidenne is a free, closed-source app. On Windows, the app shows its “Terms of Use” at first launch, and you can use it once you agree.</p>
         </div>
         <div>
           <h2 class="footer-heading">Platforms</h2>
           <ul class="footer-links">
-            <li><a href="windows.html">Windows (0.1.0-Beta)</a></li>
+            <li><a href="windows.html">Windows (0.1.1-Beta)</a></li>
             <li><a href="install.html">Mac (0.8.7)</a></li>
             <li><a href="android.html">Android (Coming soon)</a></li>
-            <li><a href="https://apps.apple.com/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">iPhone · iPad (App Store)<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li>iPhone · iPad (Coming soon)</li>
           </ul>
         </div>
         <div>

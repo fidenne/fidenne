@@ -6,8 +6,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Fidenne Windows 0.1.0 のご案内 · 含まれるものと既知の制限</title>
-  <meta name="description" content="Fidenne Windows 0.1.0-Beta のダウンロードと確認方法、含まれるもの・含まれないもの、Spotify アカウントの接続、既知の制限をまとめました。">
+  <title>Fidenne Windows 0.1.1 のご案内 · 変更点と既知の問題</title>
+  <meta name="description" content="Fidenne Windows 0.1.1-Beta のダウンロードと確認方法、新機能、修正点、既知の問題をまとめました。">
   <link rel="canonical" href="https://fidenne.github.io/fidenne/ja/windows-notes.html">
   <link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/windows-notes.html">
   <link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/windows-notes.html">
@@ -15,8 +15,8 @@
   <link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/windows-notes.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Fidenne">
-  <meta property="og:title" content="Fidenne Windows 0.1.0 のご案内 · 含まれるものと既知の制限">
-  <meta property="og:description" content="Fidenne Windows 0.1.0-Beta のダウンロードと確認方法、含まれるもの・含まれないもの、Spotify アカウントの接続、既知の制限をまとめました。">
+  <meta property="og:title" content="Fidenne Windows 0.1.1 のご案内 · 変更点と既知の問題">
+  <meta property="og:description" content="Fidenne Windows 0.1.1-Beta のダウンロードと確認方法、新機能、修正点、既知の問題をまとめました。">
   <meta property="og:url" content="https://fidenne.github.io/fidenne/ja/windows-notes.html">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:locale:alternate" content="en_US">
@@ -25,8 +25,8 @@
   <meta property="og:image:width" content="1680">
   <meta property="og:image:height" content="1250">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Fidenne Windows 0.1.0 のご案内 · 含まれるものと既知の制限">
-  <meta name="twitter:description" content="Fidenne Windows 0.1.0-Beta のダウンロードと確認方法、含まれるもの・含まれないもの、Spotify アカウントの接続、既知の制限をまとめました。">
+  <meta name="twitter:title" content="Fidenne Windows 0.1.1 のご案内 · 変更点と既知の問題">
+  <meta name="twitter:description" content="Fidenne Windows 0.1.1-Beta のダウンロードと確認方法、新機能、修正点、既知の問題をまとめました。">
   <meta name="twitter:image" content="https://fidenne.github.io/fidenne/img/0.1/windows-guide-light-ja.png">
   <link rel="icon" href="../img/icon.png" type="image/png">
   <link rel="stylesheet" href="../assets/style.css">
@@ -68,12 +68,12 @@
 
     <section class="hero hero-guide">
       <div class="container">
-        <p class="eyebrow">Windows · 0.1.0 · ご案内</p>
-        <h1 id="hero-title">Windows 0.1.0 のご案内</h1>
-        <p class="lead"><span class="sent">Windows 向け初の公開ベータ版です。</span><span class="sent">画面を Windows 用に作り直しました。</span><span class="sent">バージョン番号は Mac 版とは別に 0.1.0 から始まります。</span></p>
+        <p class="eyebrow">Windows · 0.1.1 · ご案内</p>
+        <h1 id="hero-title">Windows 0.1.1 のご案内</h1>
+        <p class="lead">0.1.0 ベータ版を改善するアップデートです。</p>
         <nav class="toc-nav" aria-label="このページの順序">
           <p class="toc-title">このページの順序</p>
-          <ul class="toc-list"><li><a href="#download">ダウンロードと動作環境</a></li><li><a href="#smartscreen">インストール時の警告</a></li><li><a href="#highlights">主な機能</a></li><li><a href="#platforms">プラットフォーム別の状況</a></li><li><a href="#included">この版に含まれるもの</a></li><li><a href="#not-included">この版に含まれないもの</a></li><li><a href="#spotify">Spotify アカウントの接続</a></li><li><a href="#limits">既知の制限とお願い</a></li><li><a href="#unchecked">まだ試験していないこと</a></li></ul>
+          <ul class="toc-list"><li><a href="#download">ダウンロードと動作環境</a></li><li><a href="#update">0.1.0 からの更新</a></li><li><a href="#highlights">新しい点</a></li><li><a href="#changes">変更と修正</a></li><li><a href="#limits">既知の問題</a></li><li><a href="#spotify">Spotify タブ</a></li></ul>
         </nav>
       </div>
     </section>
@@ -84,41 +84,41 @@
           <div class="step-header"><h3>ダウンロードと動作環境</h3></div>
           <p>Fidenne は独立したアプリです。Spotify、Apple、YouTube との提携関係はなく、各社の承認も受けていません。各商標はそれぞれの所有者に帰属し、識別の目的にのみ使用しています。</p>
 <p><b>ダウンロード</b>　<a href="https://github.com/fidenne/fidenne/releases" target="_blank" rel="noopener">リリース一覧<span aria-hidden="true"> ↗</span></a></p>
-<ul><li><code>0.1.0-Beta (15281)</code> · <code>Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe</code> · 35,575,322 バイト</li><li>SHA-256 <code>2f3ce64d60225bc0dc3f19c421bcd8a21f012f3bcb99d550a66f98ad56abe210</code></li></ul>
-<p>PowerShell で <code>Get-FileHash .\Fidenne-0.1.0-Beta.15281-win-x64-distribution-setup.exe</code> を実行し、上記の SHA-256 と照合してください。一致しない場合はインストールしないでください。</p>
-<p><b>動作環境</b>　正式サポートは Windows 11 x64 のみです。Windows 10 はサポート対象外です。32 ビット版や ARM PC にはインストールできません。ユーザーフォルダーにインストールするため管理者権限は不要です。アプリ内の Apple Music には Microsoft Edge WebView2 ランタイムが必要です。</p>
+<ul><li><code>0.1.1-Beta (15452)</code> · <code>Fidenne-0.1.1-Beta.15452-win-x64-distribution-setup.exe</code> · 35,764,991 バイト</li><li>SHA-256 <code>542983268e93c9dc3b13f475160f255b8fd05fb70416752525919b7ae95b731b</code></li></ul>
+<p>PowerShell の <code>Get-FileHash</code> でダウンロードしたファイルの SHA-256 を上記の値と照合してください。一致しない場合はインストールしないでください。このインストーラーにもコード署名がないため、Windows SmartScreen の警告が表示されることがあります。公式リリースから入手したファイルであることを確認してから、<b>詳細情報 → 実行</b>を選んでください。</p>
         </article>
-        <article class="step-card" id="smartscreen">
-          <div class="step-header"><h3>インストール時の警告</h3></div>
-          <p>このベータ版のインストーラーにはコード署名がないため、Windows SmartScreen の警告が表示されることがあります。公式リリースから入手したファイルであることを確認してから、<b>詳細情報 → 実行</b>を選んでください。</p>
+        <article class="step-card" id="update">
+          <div class="step-header"><h3>0.1.0 からの更新</h3></div>
+          <ul><li><b>設定 › 一般 › 情報 › アップデートを確認…</b>から更新するか、インストーラーを実行してください。上書きでインストールし、設定、ライブラリ、プレイリストはそのまま残ります。DSD 出力をお使いの場合は、再生を停止してから更新してください。</li></ul>
         </article>
         <article class="step-card" id="highlights">
-          <div class="step-header"><h3>主な機能</h3></div>
-          <ul><li><b>アプリの音だけ</b>では Spotify または Apple Music のデスクトップアプリの音を受け取ります。YouTube Music はブラウザ単位なので、Chrome や Edge のほかのタブの音も入ることがあります。</li><li><b>歌詞の編集</b>　LRCLIB の版を選んで原文、読み、翻訳を行ごとに編集できます。Ctrl+Shift+L で別ウインドウに表示できます。</li><li><b>再生履歴</b>　履歴をカードにまとめ、画像としてコピーして共有できます。</li><li><b>Apple Music</b>　WebView2 を使い Fidenne 内で再生できます。</li><li><b>自動アップデート</b>　アプリ内で更新を確認できます。</li></ul>
+          <div class="step-header"><h3>新しい点</h3></div>
+          <ul><li><b>入出力</b>で<b>受信中は補助出力をミュート</b>をオンにできます（初期設定はオフ）。</li><li><b>設定 › 操作とショートカット › ヘルプ</b>に<b>操作のヒントを表示</b>を追加しました。</li><li>音声処理の説明画面で<b>用語解説</b>を読めます。</li><li><b>設定 › 一般 › 情報</b>で<b>Fidenne が行うこと・行わないこと</b>を確認できます。</li></ul>
         </article>
-        <article class="step-card" id="platforms">
-          <div class="step-header"><h3>プラットフォーム別の状況</h3></div>
-          <div class="table-wrap"><table><thead><tr><th scope="col">プラットフォーム</th><th scope="col">バージョン</th><th scope="col">状況</th></tr></thead><tbody><tr><td>Windows</td><td>0.1.0-Beta</td><td>公開ベータ版</td></tr><tr><td>Mac</td><td>0.8.7</td><td>公開ベータ版</td></tr><tr><td>Fidenne Remote (iPhone · iPad)</td><td>App Store</td><td>Windows PC または Mac と同じネットワークで接続</td></tr></tbody></table></div>
-        </article>
-        <article class="step-card" id="included">
-          <div class="step-header"><h3>この版に含まれるもの</h3></div>
-          <ul><li>EQ、Ostrum、クロスフィード、コンボリューション（IR）などの音声処理と再生チェーン。</li><li>ライブラリ（アルバム、アーティスト、曲、プレイリストなど）と再生履歴。</li><li>ローカルファイルの再生と外付け DAC への出力（共有・排他モード）。排他モードでは音声を DSD に変換し、DoP で対応 DAC に送れます。</li><li>Spotify タブ（Spotify アプリで聴いている曲、アカウント接続なし）、YouTube Music（Chrome・Edge 拡張機能）、Apple Music。</li><li><b>入出力 › ストリーミングの音の受け取り方</b>で選びます。初期設定の<b>自動</b>では、原音を分離できる場合に限り、アプリの音または VB-Cable の入力に DSP を適用します。<b>システム全体</b>にはほかのアプリの音や通知音も入ります。</li><li>歌詞の表示とご自身の API キーによる AI 翻訳。</li><li>同じネットワーク上の iPhone・iPad から Fidenne Remote で再生を操作できます。Windows では初期設定でオフです。<b>設定 › サービス・プライバシー</b>でオンにしてペアリングしてください。</li><li>アルバム画面で<b>動画</b>を開くと検索サイトを登録できます。</li><li>韓国語・英語・日本語の画面と Windows 向けガイド。</li><li>アンインストール時は設定とライブラリの記録が残ります。「設定、ライブラリの記録、ログイン情報と Cookie も一緒に削除する」を選ぶと、ログイン情報と Cookie も含めて削除します。</li><li>手動で確認するには<b>設定 › 一般 › 情報 › アップデートを確認…</b>を押します。 GitHub への接続と自動確認がオンの場合、4時間ごとに更新を確認します。初回または前回の自動確認から4時間以上経っている場合は、起動の約30秒後に確認します。 自動確認を止めるには<b>設定 › サービス・プライバシー › ネットワークの送信先</b>で<b>新しいバージョンを自動で確認（4時間ごと）</b>をオフにします。 インストール前に確認を求め、更新用の署名を検証してからインストールします。</li></ul>
-        </article>
-        <article class="step-card" id="not-included">
-          <div class="step-header"><h3>この版に含まれないもの</h3></div>
-          <ul><li>Windows 版ではリモコンの Bluetooth 接続、Safari 拡張機能、Mac の Music アプリや MusicKit 経由のライブラリ読み込み、動画の専用設定ページ、広告ブロックには対応していません。</li></ul>
-        </article>
-        <article class="step-card" id="spotify">
-          <div class="step-header"><h3>Spotify アカウントの接続</h3></div>
-          <p>Windows 版には Spotify アカウントの接続はありません。Mac 版も次のアップデートで Spotify アカウントの接続を削除します。Spotify の開発者規約の変更（2027 年 1 月適用）により、ほかのアプリが Spotify アカウントを通じて提供できる機能が狭まります。その範囲では Spotify 公式アプリより優れた点がなく、入れておく理由はないと判断しました。Fidenne の音声処理と歌詞・曲情報は、アカウントを接続しなくても、いま再生中の曲であればどのアプリでも使えます。この版では Spotify アプリで聴いている曲を Spotify タブでそのまま使えます。次のアップデートからは同じ機能を「外部アプリ」で使います。</p>
+        <article class="step-card" id="changes">
+          <div class="step-header"><h3>変更と修正</h3></div>
+          <h4>サウンドと再生</h4>
+<ul><li>出力機器の電源が切れているか取り外されている状態で再生を押すと、どの機器がないかを表示します。接続し直せば、Fidenne を再起動しなくても認識します。</li><li>DAC の電源が切れている間や取り外している間に Fidenne の音量を上げたりミュートを解除したりしても、DAC が戻ると、音が出る前に以前の状態に戻します。</li><li>フローティング歌詞のウィンドウを開いたまま Fidenne を閉じると、Spotify の音が出なくなることがある問題を修正しました。ウィンドウを閉じたときだけでなく、アップデートやサインアウトで終了するときも、DAC の音量と出力機器を元に戻します。</li><li>DSP 経路の使用中に Fidenne を終了すると、先に音楽アプリの Windows の出力先を元に戻します。アンインストールでは、変更されたままのアプリの出力先と補助出力のミュートを元に戻し、戻せない場合は対処方法を表示します。Windows の既定の出力デバイスはそのままです。終了したアプリの出力先がまだ残っている場合は、ウィンドウの上部でお知らせします。</li><li>YouTube Music のタブで始まった再生を Fidenne が止めた場合でも、聴いていた音楽の音声処理はそのまま続きます。</li><li>このバージョンで読み込めない保存済みの EQ（新しいバージョンで作成したものなど）は保持され、別の EQ を保存しても失われなくなりました。</li><li>DSD の再生中にアプリが突然終了したり、PC の電源が突然切れたり、DAC の接続が切れたりしても、次にその DAC で再生を始めるときに元の音量に戻します。その間にご自身で音量を変えた場合は通常そのままにしますが、一部の DAC では一度だけ下がることがあります。</li><li>DSD の再生が終わったり途切れたりした後、本体に音量調節機能がある一部の DAC の音量が元より大きいまま残ることがある問題を修正しました。</li></ul>
+<h4>自分の音楽</h4>
+<ul><li>シャッフルをオンにしてリスト全体を再生すると、すべての曲が 1 回ずつ再生されます。以前は、最初に選ばれた曲より前の曲が再生されませんでした。</li><li>ライブラリの読み込み中に一時的に読めなかった曲は、タイトル・アーティスト・ジャケットを保ちます。読めなかったフォルダーのジャケット画像は、次の読み込みでもう一度読みます。</li><li>Fidenne の起動時に保存したプレイリストを一時的に読み込めないと一覧が空に見え、その状態で新しいプレイリストを作ると以前のプレイリストがすべて消えることがあった問題を修正しました。</li><li><b>あとで聴く</b>のアルバムを再生できるようになりました。0.1.0 ではすべて再生できないと表示されていました。</li></ul>
+<h4>ストリーミングアプリ</h4>
+<ul><li>Fidenne が音を受けている間は、Spotify と Apple Music を切り替えても、下の再生バーが再生中の曲を表示します。</li><li>自分の曲の再生中に Spotify や Apple Music のアプリで再生を押すと、そのアプリの再生がすぐに止まる問題を減らしました。</li><li>アプリ内で Apple Music を長時間再生したとき、認証の期限切れで停止することを減らしました。</li><li>補助出力デバイスがない PC では、Spotify・Apple Music・YouTube Music の画面で、何が必要か、その間の再生は Fidenne の処理なしで続くことを表示します。</li><li>ブラウザ拡張機能 0.4.51 以降では、Fidenne がバックグラウンドで YouTube Music のライブラリを読み込むときに新しいタブを開きません。</li><li>Spotify の曲が見つからないときの操作名を<b>Spotifyを開く</b>に修正しました。</li></ul>
+<h4>スマートフォン</h4>
+<p>モバイルアプリ Fidenne Remote はまだ公開されていません。</p>
+<ul><li><b>iPhone と iPad からの再生操作を許可</b>をオンにすると、Fidenne を再起動してもオンのままになりました。以前のバージョンではこの設定が保存されなかったため、更新後にもう一度だけオンにしてください。</li><li>ジャケット画像が大きい曲で iPhone・iPad リモコンの接続が切れる問題を修正しました。</li></ul>
+<h4>ウィンドウと設定</h4>
+<ul><li>ウィンドウの高さが低くても、設定ウィンドウの上部がタイトルバーに隠れません。</li><li>検索のない画面で <b>Ctrl+F</b> を押すと、<b>Apple Music</b>・<b>YouTube Music</b>・<b>ライブラリ</b>のうち最後に開いた画面が表示されます。</li><li>起動時にウイルス対策やバックアップなどのほかのプログラムがファイルを使っていると、保存した内容が初期値や空の一覧に置き換わることがある問題を修正しました。アプリの設定、出力機器と DSD の設定、EQ、Ostrum、クロスフィードのプリセット、歌詞、再生履歴の設定、高評価と低評価、<b>あとで聴く</b>、グループが対象です。</li><li>出力機器、DSD、再生履歴の設定を保存できないときは、ウィンドウの上部でお知らせします。</li><li>最初に表示されるネットワークの案内ではスクロールバーが常に表示され、一覧の下でオンになっているスイッチの数がわかります。</li><li>問題の報告で、正常な画面を壊れた記録として数えないようにしました。</li><li>Fidenne の実行中にショートカットをもう一度開いても、アプリは二重に起動せず、開いているウィンドウが前面に表示されます。アプリが応答しない場合は、終了して起動し直すかを確認します。データフォルダーが異なるコピーは、別々に起動できます。</li></ul>
+<h4>インストールとアンインストール</h4>
+<ul><li>ブラウザのヘルパーが実行中のためにアップデートが失敗する問題を修正しました。</li><li>Fidenne の実行中にアンインストールすると、終了するかを確認し、終了後にプログラムファイルを削除します。</li></ul>
         </article>
         <article class="step-card" id="limits">
-          <div class="step-header"><h3>既知の制限とお願い</h3></div>
-          <ul><li>Windows 11 のスマート アプリ コントロールがオンの場合、この署名のないインストーラーはブロックされ、インストールできません。現在、この環境はサポート対象外です。今後、署名付きインストーラーの配布を検討しています。</li><li><b>ストリーミングの DSP</b> — ストリーミングに DSP を使うには、原音と処理後の音を分ける必要があります。使っていない出力機器があれば、何もインストールせずに <b>入出力</b> で <b>DSP 用の補助出力（聴かない機器）</b> に選ぶだけです。その機器につないだスピーカーの電源は切り、Windows ではミュートしないでください。空いている機器がなければ VB-Cable（無料）を使えます。分けられない場合、自動モードでは DSP なしで再生します。</li><li><b>Spotify</b> — Spotify アプリで曲が再生されているのに Fidenne の下の再生バーに曲が表示されない、または再生を押してもすぐに止まることがあります。<b>入出力</b> で <b>エンジン</b> をいったんオフにしてからオンに戻すと直ります。次のアップデートで修正する予定です。</li><li><b>ローカルファイル</b> — このベータ版で再生できるローカルファイルは FLAC、MP3、WAV のみです。 M4A（AAC-LC または ALAC）、M4B・MP4 音声（AAC-LC）、DSF・DFF、Ogg Vorbis（.ogg）、Ogg Opus（.ogg または .opus）はライブラリに再生可能な曲として追加されず、直接開いても再生できません。これらの形式は 0.2 で対応する予定です。</li><li>Windows ベータ版でもアプリから診断情報やご意見を送信できます。<b>設定 › 診断・問題の報告</b>の<b>問題を報告</b>で送る内容を確認し、<b>送信</b>を押したときだけ暗号化して開発者に送ります。問題の報告には診断バンドル（数値とコードによる記録で、曲名・ファイルパス・アカウントは含みません）とご記入の文章・返信先アドレスが、ご意見には文章と返信先アドレスだけが送られます。終了報告は、ミニダンプが残っていれば一緒に送り、送信前にウィンドウがお知らせします。保管サーバーでは開発者が受け取ると削除され、遅くとも 90 日後に削除されます。送りたくない場合は<b>送信</b>を押さなければよく、同じウィンドウの<b>メールなど、ほかの方法</b>でサポートファイルを作ってメールに添付することもできます。 fidenne.support@gmail.com · <a href="https://github.com/fidenne/fidenne/issues" target="_blank" rel="noopener">GitHub Issues<span aria-hidden="true"> ↗</span></a></li><li>診断記録は初期設定でオンで、この PC にのみ保存されます。<b>設定 › 診断・問題の報告</b>でオフにできます。 正常終了後の診断ファイルには前回の実行記録は含まれません。</li><li>一部の支援ツールで値を設定しても検索欄や DSP の回答欄に反映されないことがあります。キーボードで入力するか、<b>Ctrl+V</b> で貼り付けてください。</li><li>再生アプリと Fidenne が同じ DAC を使うと、排他モードでは無音になり、共有モードでは音が重なることがあります。</li><li>DSD256（DoP 705.6 kHz）で再生中に EQ の方式を何度も切り替えると、DAC から音が出なくなることがあります（一部の DAC で確認）。アプリの音量を 10 dB ほど、または EQ のプリアンプを 6 dB ほど下げてください。それでも戻らない場合は EQ の方式を Parametric にして、DAC の電源または USB を接続し直してください。すぐに聴きたいときは PCM で再生してください。</li><li>初めて使うデバイスに出力する前に DAC とアンプの音量を下げてください。</li></ul>
+          <div class="step-header"><h3>既知の問題</h3></div>
+          <ul><li>排他出力で Apple Music を一時停止し、Fidenne で別の曲を再生したあと、数秒以内に Apple Music を再び再生すると、音が出ないことがあります。Apple Music を一時停止し、Fidenne で曲を再生してから、もう一度 Apple Music を再生してください。</li><li>排他出力で Spotify を聴いているときに Fidenne を閉じると、Spotify が停止します。Spotify で再生を一度押すと続きます。</li><li>共有出力で Spotify や Apple Music を Fidenne で聴いているときに Fidenne を閉じると、音楽はそのアプリ自身の音量で続くため、急に大きくなることがあります。閉じる前に音楽を一時停止してください。</li><li>DSD の曲の再生中に Fidenne が突然終了したり、PC の電源が突然切れたり、DAC の接続が切れたりすると、本体に音量調節機能がある DAC の Windows の音量が 100% のまま残ることがあります。DAC を接続し直して Fidenne でその DAC の再生を始めると、音が出る前に元の音量に戻します。それまではほかのアプリの音も 100% の音量で出るため、先にほかのアプリを使う場合は Windows の音量でその DAC の音量を下げてください。</li><li>起動時にほかのプログラムがファイルを使っていると、まれに、今回修正できなかった一部の設定（Spotify・Apple Music・YouTube Music の画面の設定、お気に入りのヘッドホン、接続した Core）が初期化されることがあります。音楽ファイルとプレイリストは削除されません。</li><li>DSP 経路の使用中に Spotify を先に終了してから Fidenne を終了し、Spotify だけを開き直すと、音が出ないことがあります。Fidenne も起動してもう一度再生するか、Windows の設定 &gt; システム &gt; サウンド &gt; 音量ミキサーで Spotify の出力デバイスを既定に変更すると解決します。</li><li>PC で EQ をオフにした状態で、スマートフォンから AutoEQ を適用してから取り消すか削除すると、PC に保存されている EQ がオンになって聞こえ、音が大きくなることがあります。取り消す前に音量を下げるか、PC で EQ をもう一度オフにしてください。</li><li>Spotify の音が Fidenne を通っていないとき、下の再生バーに Spotify の名前と自分の曲の時間が一緒に表示されることがあります。このとき再生ボタンを押すと、Spotify が停止し、Fidenne で聴いていた曲がもう一度再生されます。</li><li>自分の曲から Spotify や Apple Music に切り替わるとき、最初の約 0.5 秒間、そのアプリ本来の音量で大きく聞こえることがあります。</li><li>Fidenne が排他出力で再生している間に、開いたばかりの Spotify や Apple Music のアプリで最初に押した再生がすぐに止まる場合は、そのアプリでもう一度再生を押してください。</li></ul>
         </article>
-        <article class="step-card" id="unchecked">
-          <div class="step-header"><h3>まだ試験していないこと</h3></div>
-          <ul><li>実機の PC でのインストール、削除、再インストール、実機の iPhone・iPad との接続、更新のインストール。</li><li>実際のサービスアカウントでの長時間再生と複数の DAC での試聴。</li><li>サービスと取得方法の組み合わせごとの実再生。</li></ul>
+        <article class="step-card" id="spotify">
+          <div class="step-header"><h3>Spotify タブ</h3></div>
+          <ul><li>0.1.1 でも Spotify タブはそのままです。0.1.0 のご案内でお伝えした「外部アプリ」への変更は 0.2.0 で行います。</li><li>以前のベータ版が保存した Spotify のサインイン情報は、0.1.1 では削除されません。ご自身で削除するには、<b>コントロール パネル › 資格情報マネージャー › Windows 資格情報</b>で <code>Fidenne/Spotify/oauth</code> の項目を削除してください。</li></ul>
+<p>動作環境とそのほかの既知の制限は <a href="https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0" target="_blank" rel="noopener">0.1.0-Beta のご案内<span aria-hidden="true"> ↗</span></a>と同じです。問題は<b>設定 › 診断・問題の報告</b>、fidenne.support@gmail.com、または <a href="https://github.com/fidenne/fidenne/issues" target="_blank" rel="noopener">GitHub Issues<span aria-hidden="true"> ↗</span></a> でお知らせください。</p>
 <p>翻訳は AI によるもので、ネイティブスピーカーによる確認は受けていません。</p>
         </article>
         <p class="tile-links"><a href="../ja/windows.html">Windows でのインストールと使い方に戻る <span aria-hidden="true">→</span></a></p>
@@ -135,16 +135,16 @@
             <img class="brand-icon" src="../img/icon.png" alt="" width="24" height="24">
             <span class="brand-wordmark">Fidenne</span>
           </a>
-          <p class="meta-line">Windows 0.1.0-Beta · Mac 0.8.7 · iPhone・iPad リモコン</p>
+          <p class="meta-line">Windows 0.1.1-Beta · Mac 0.8.7</p>
           <p class="meta-line">Fidenne は無料で使えるクローズドソースのアプリです。Windows 版は初回起動時に「利用規約」を表示し、同意すると使えます。</p>
         </div>
         <div>
           <h2 class="footer-heading">プラットフォーム</h2>
           <ul class="footer-links">
-            <li><a href="../ja/windows.html">Windows（0.1.0-Beta）</a></li>
+            <li><a href="../ja/windows.html">Windows（0.1.1-Beta）</a></li>
             <li><a href="../ja/install.html">Mac（0.8.7）</a></li>
             <li><a href="../ja/android.html">Android（準備中）</a></li>
-            <li><a href="https://apps.apple.com/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">iPhone・iPad（App Store）<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li>iPhone・iPad（準備中）</li>
           </ul>
         </div>
         <div>
