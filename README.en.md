@@ -169,7 +169,7 @@ The full list is in the [Privacy notice](/PRIVACY.en.md).
 No. Fidenne is a personal project, and the app's source code is not published. The app stays free.
 
 **Is there an SDK for building extensions?**
-One is planned, but it is not confirmed and there is no date yet. The licence under consideration is Apache-2.0. Details will follow when it is published.
+A streaming service SDK preview is available. Copy the entire [SDK folder](sdk/service-extension/), including NOTICE.txt and LICENSES, and follow the [guide](sdk/service-extension/GUIDE.ko.md) or [AI prompts](sdk/service-extension/PROMPTS.ko.md), both in Korean. Each SDK file’s SPDX notice or accompanying .license file specifies its licence. In-app use requires a compatible Fidenne for Windows 0.2.0 or later host. The preview does not confirm that a compatible build has shipped or that sign-in and playback work with a live service.
 
 ## Issues
 
