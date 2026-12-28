@@ -1,0 +1,10 @@
+SPDX-FileCopyrightText: 2026 The Aural Authors
+SPDX-License-Identifier: Apache-2.0
+
+Fidenne Service Extension SDK
+Copyright 2026 The Aural Authors.
+
+This notice applies only to the service extension SDK in this folder.
+Each SDK file is licensed as indicated by its own SPDX identifier or
+its accompanying .license file. See LICENSES/ in this folder for the
+Apache-2.0 and MIT-0 license texts.

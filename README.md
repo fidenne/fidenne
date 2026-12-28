@@ -172,11 +172,13 @@ Apple · Spotify · Google 과 관계없는 개인이 만든 무료 앱입니다
 
 **[한국어 제작 안내서](sdk/service-extension/GUIDE.ko.md)** · **[AI에 붙여 넣을 한국어 요청문](sdk/service-extension/PROMPTS.ko.md)**
 
-1. [sdk/service-extension](sdk/service-extension/) 폴더 전체를 하위 폴더까지 복사합니다.
+1. [sdk/service-extension](sdk/service-extension/) 폴더 전체를 복사합니다. 폴더 안의 `NOTICE.txt`와 `LICENSES`도 함께 복사합니다.
 2. Node.js 24.2 이상을 준비하고 복사한 폴더에서 안내서에 따라 `template/services/yours.js`를 편집합니다.
 3. 직접 검토한 코드로 `node host-sim/index.mjs --manifest`를 실행한 뒤 `node host-sim/index.mjs`로 가상 데이터를 검사합니다.
 
-앱에서 사용하려면 이 확장 규격을 지원하는 Windows용 Fidenne 0.2.0 이상의 호스트가 필요합니다. 미리보기만으로 호환 앱의 배포 여부나 실제 서비스 로그인·재생 동작을 확인할 수는 없습니다. SDK 라이선스는 각 파일의 SPDX 표기와 [라이선스 문서](LICENSES/)를 확인해 주세요.
+앱에서 사용하려면 이 확장 규격을 지원하는 Windows용 Fidenne 0.2.0 이상의 호스트가 필요합니다. 미리보기만으로 호환 앱의 배포 여부나 실제 서비스 로그인·재생 동작을 확인할 수는 없습니다.
+
+이 SDK 폴더의 파일에는 각 파일 또는 짝을 이루는 `.license` 파일에 적힌 SPDX 라이선스가 적용됩니다. [SDK 고지](sdk/service-extension/NOTICE.txt)와 [라이선스 전문](sdk/service-extension/LICENSES/)을 확인해 주세요.
 
 ## 이슈
 

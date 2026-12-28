@@ -15,7 +15,21 @@ SPDX-PackageSupplier = "Fidenne"
 SPDX-PackageDownloadLocation = "https://github.com/fidenne/fidenne"
 
 [[annotations]]
-path = ["**.md", "**.json", "**.svg", "REUSE.toml", "docs/user/images/**.png", "docs/user/cards/**.png"]
+path = [
+    "PRIVACY.en.md",
+    "PRIVACY.ja.md",
+    "PRIVACY.md",
+    "README.en.md",
+    "README.ja.md",
+    "README.md",
+    "SECURITY.en.md",
+    "SECURITY.ja.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "THIRD_PARTY_NOTICES.md",
+    "docs/**.md", "docs/**.json",
+    "**.svg", "REUSE.toml", "docs/user/images/**.png", "docs/user/cards/**.png"
+]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Fidenne"
 SPDX-License-Identifier = "LicenseRef-Fidenne-Freeware"
