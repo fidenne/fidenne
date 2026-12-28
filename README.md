@@ -168,7 +168,15 @@ Apple · Spotify · Google 과 관계없는 개인이 만든 무료 앱입니다
 아닙니다. Fidenne 은 개인 프로젝트로 만들고 있고, 앱의 소스는 공개하지 않습니다. 앱은 계속 무료로 배포합니다.
 
 **확장을 만들 수 있는 SDK 가 있습니까?**
-지원을 계획하고 있지만 확정된 것은 아니며, 시점도 아직 정하지 않았습니다. 라이선스는 지금 Apache-2.0 을 고려하고 있습니다. 자세한 내용은 공개할 때 알려 드리겠습니다.
+스트리밍 서비스 확장을 만드는 **SDK 미리보기**를 제공합니다.
+
+**[한국어 제작 안내서](sdk/service-extension/GUIDE.ko.md)** · **[AI에 붙여 넣을 한국어 요청문](sdk/service-extension/PROMPTS.ko.md)**
+
+1. [sdk/service-extension](sdk/service-extension/) 폴더 전체를 하위 폴더까지 복사합니다.
+2. Node.js 24.2 이상을 준비하고 복사한 폴더에서 안내서에 따라 `template/services/yours.js`를 편집합니다.
+3. 직접 검토한 코드로 `node host-sim/index.mjs --manifest`를 실행한 뒤 `node host-sim/index.mjs`로 가상 데이터를 검사합니다.
+
+앱에서 사용하려면 이 확장 규격을 지원하는 Windows용 Fidenne 0.2.0 이상의 호스트가 필요합니다. 미리보기만으로 호환 앱의 배포 여부나 실제 서비스 로그인·재생 동작을 확인할 수는 없습니다. SDK 라이선스는 각 파일의 SPDX 표기와 [라이선스 문서](LICENSES/)를 확인해 주세요.
 
 ## 이슈
 

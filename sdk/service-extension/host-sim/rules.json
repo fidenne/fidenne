@@ -1,0 +1,212 @@
+{
+ "ok": {
+  "rule": "",
+  "expected": "",
+  "hint": ""
+ },
+ "declaration_invalid": {
+  "rule": "Installation",
+  "expected": "a declaration the contract accepts",
+  "hint": "Correct the named field of extension.json. See the topic contract, section Installation."
+ },
+ "declaration_unknown_key": {
+  "rule": "Compatibility",
+  "expected": "only the keys of protocol 1",
+  "hint": "Remove every key that the contract does not list."
+ },
+ "declaration_differs": {
+  "rule": "Installation",
+  "expected": "the declaration that belongs to the service object",
+  "hint": "Generate extension.json again from the service object, or correct the named field in one of them."
+ },
+ "needs_newer_fidenne": {
+  "rule": "Compatibility",
+  "expected": "protocol 1 and a minApp this Fidenne has",
+  "hint": "Lower minApp to 0.2.0 unless a newer feature is used."
+ },
+ "too_large": {
+  "rule": "Limits",
+  "expected": "a script of at most 40 KiB and a declaration of at most 16 KiB",
+  "hint": "Remove unused code and long samples."
+ },
+ "script_not_loaded": {
+  "rule": "JavaScript adapter",
+  "expected": "a module whose default export is the service object",
+  "hint": "Check the syntax. Import nothing. Export the service object as default."
+ },
+ "service_settings": {
+  "rule": "Destination and action checks",
+  "expected": "https origins without a path in api, authorize, token and device; optional PKCE registrationUrl and registrationHint only where allowed",
+  "hint": "Write exact https addresses for api, authorize, token and device. registrationUrl and registrationHint are optional for pkce only: registrationHint needs a valid registrationUrl; registrationUrl is a canonical https URL up to 512 characters with a lower-case dotted ASCII host (no port, userinfo, query, fragment, local/private name or xn-- IDN) and optional slash path of [A-Za-z0-9_-]+ segments with an optional trailing slash; registrationHint is plain display text of 1 to 80 UTF-16 units with no leading or trailing space, control or bidi characters and none of : / \\ @ < >."
+ },
+ "hook_missing": {
+  "rule": "JavaScript adapter",
+  "expected": "a function for every declared ability",
+  "hint": "Add the hook from the topic abilities, or remove the ability from capabilities."
+ },
+ "identity_missing": {
+  "rule": "Destination and action checks",
+  "expected": "the identity of the service's Windows app when an app link or capture is declared",
+  "hint": "A capture or app link declaration needs the whole AppID. Ask the person to run Get-StartApps | Format-List Name,AppID and send the one line of that app. For an unpackaged app leave identity blank and appLinks empty instead."
+ },
+ "manual_desktop": {
+  "rule": "Destination and action checks",
+  "expected": "",
+  "hint": "Identity and app links are empty: this is manual desktop mode and no capture is granted. In Fidenne the person can choose a sounding app in Other Apps and manually associate its existing sound target with the extension. Do not invent an AppID; add the whole AppID and matching app link only when verified."
+ },
+ "identity_incomplete": {
+  "rule": "Destination and action checks",
+  "expected": "package family name, an exclamation mark and the app id, as in Name_abcdefgh12345!App",
+  "hint": "Use only a verified, complete AppID for a packaged app. For an unpackaged app leave identity blank, appLinks and capture empty, then let the person choose an approved local app manually in Other Apps. Never guess an AppID."
+ },
+ "identity_differs": {
+  "rule": "Installation",
+  "expected": "the same identity in the service and in each of its app links",
+  "hint": "Copy identity into every entry of appLinks."
+ },
+ "route_form": {
+  "rule": "Destination and action checks",
+  "expected": "a route of the form scheme://word/{id}",
+  "hint": "Use the documented link in this form. If the app only knows another form, leave appLinks empty and drop link.open."
+ },
+ "link_not_in_routes": {
+  "rule": "Optional protocol 1 operations",
+  "expected": "an address that fits a declared route or the api origin",
+  "hint": "Make linkOpen return the declared route with the id filled in."
+ },
+ "runner_name_missing": {
+  "rule": "JavaScript adapter",
+  "expected": "only the language itself, setTimeout and clearTimeout",
+  "hint": "The runner has no browser and no Node. Build queries with encodeURIComponent and join, read addresses with split or a regular expression, use call instead of fetch."
+ },
+ "list_is_no_address": {
+  "rule": "Optional protocol 1 operations, track.play",
+  "expected": "a playback request the service can understand",
+  "hint": "A list with a role, such as liked songs, has an id that the script made up. It is not a playlist of the service. Read the songs of that list from the given position on and send them, or use the address the documents give for it and cite it in documents."
+ },
+ "list_song_not_started": {
+  "rule": "Optional protocol 1 operations, track.play",
+  "expected": "mode started for a song of every root list",
+  "hint": "Handle every id that browseRoot returns as contextRef. Mark the songs playable:false with a reason if they cannot be started."
+ },
+ "row_not_opened": {
+  "rule": "Host to extension, browse.children",
+  "expected": "a page for every row that browse and search return",
+  "hint": "Handle this kind in browseChildren. For an artist return the albums or the most played songs. If the service offers nothing, do not return such rows and set kinds without it."
+ },
+ "row_incomplete": {
+  "rule": "Host to extension, Page",
+  "expected": "rows with every required field of the right type",
+  "hint": "Fill the named field. Use an empty text for an unknown artist or album, never undefined."
+ },
+ "kind_not_searched": {
+  "rule": "Host to extension, search",
+  "expected": "all four kinds, or kinds set to those the service has",
+  "hint": "Add the kind to search, or list the supported ones in kinds."
+ },
+ "no_song_list": {
+  "rule": "Host to extension, browse.root",
+  "expected": "a root list with songs",
+  "hint": "None of the root lists gave a song. Add samples for their answers."
+ },
+ "no_rows": {
+  "rule": "Host to extension, Page",
+  "expected": "at least one row from the sample",
+  "hint": "The sample answer gave no row. Compare its field names with the script."
+ },
+ "needs_sample": {
+  "rule": "Check, samples",
+  "expected": "a sample answer for the call in this line",
+  "hint": "The invented answer could not lead the script to the end. Add the documented answer for this path to samples, with made-up values."
+ },
+ "answered_error": {
+  "rule": "Framing and lifecycle",
+  "expected": "an answer",
+  "hint": "The script itself answered with this error code, or Fidenne refused an undeclared outgoing request with host_denied. Handle the arguments it was given. Send only a declared method, path, query and body with the exact values the hook received, including opaque node and track ids unchanged."
+ },
+ "threw": {
+  "rule": "JavaScript adapter",
+  "expected": "no exception",
+  "hint": "The script failed in this line. Check for missing fields before reading them."
+ },
+ "ability_not_declared": {
+  "rule": "Optional protocol 1 operations",
+  "expected": "",
+  "hint": "The code already has what this ability needs. Declare it, or remove the unused part."
+ },
+ "ability_usual": {
+  "rule": "Optional protocol 1 operations",
+  "expected": "",
+  "hint": "Services with remote control usually offer this too. Look for it in the documents and add it, or tell the person that it does not exist."
+ },
+ "host_unsupported": {
+  "rule": "Optional protocol 1 operations",
+  "expected": "",
+  "hint": "This Fidenne version does not offer this ability yet, so it is skipped and not counted as working. Keep the declaration and hook for a newer host or remove them."
+ },
+ "queue_invalid": {
+  "rule": "Host to extension, queue.get",
+  "expected": "a queue result with fields of the types in the contract",
+  "hint": "Return items as an array of at most 50 songs. complete is an optional boolean. revision is an optional non-blank single-line string; omit it or use null when unknown. source is an optional string."
+ },
+ "root_without_role": {
+  "rule": "Host to extension, Node",
+  "expected": "",
+  "hint": "Set role on the root lists so that Fidenne can place them."
+ },
+ "not_declared": {
+  "rule": "Optional protocol 1 operations",
+  "expected": "",
+  "hint": "The case needs an ability that is not declared."
+ },
+ "runner_unavailable": {
+  "rule": "Installation",
+  "expected": "a proven isolated runner",
+  "hint": "This Fidenne cannot run scripts. Use the offline kit."
+ },
+ "case_timeout": {
+  "rule": "Limits",
+  "expected": "an end within 12 seconds for all cases",
+  "hint": "Look for a loop that does not end or a page that repeats its cursor."
+ },
+ "report_invalid": {
+  "rule": "Check",
+  "expected": "findings in the fixed form",
+  "hint": "The script disturbed the check. Do not change shared objects such as Array.prototype."
+ },
+ "reply_invalid": {
+  "rule": "Host to extension",
+  "expected": "an answer in the form of the contract",
+  "hint": "Correct the named field in the answer of this method."
+ },
+ "service_refused": {
+  "rule": "Extension to host, net.fetch",
+  "expected": "an answer from 200 to 299",
+  "hint": "status is the class of the service's answer. 4 with a path or a scope, 5 is the service itself."
+ },
+ "sign_in_missing": {
+  "rule": "Broker-owned account",
+  "expected": "a signed-in account",
+  "hint": "Ask the person to sign in inside Fidenne. Do not ask for keys or codes."
+ },
+ "sign_in_expired": {
+  "rule": "Broker-owned account",
+  "expected": "an account the service accepts",
+  "hint": "Ask the person to sign in again inside Fidenne."
+ },
+ "nothing_came": {
+  "rule": "Host to extension, Page",
+  "expected": "at least one row",
+  "hint": "The account may have none, or the script read the wrong field. With samples the first place that differs from the documents is named in at."
+ },
+ "timed_out": {
+  "rule": "Limits",
+  "expected": "an answer within 30 seconds",
+  "hint": "Send fewer requests for one answer."
+ },
+ "stopped": {
+  "rule": "Framing and lifecycle",
+  "expected": "frames that keep the rules",
+  "hint": "The host stopped the extension for a broken rule. Run all cases again."
+ }
+}

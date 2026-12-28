@@ -1,0 +1,305 @@
+{
+  "protocol": 1,
+  "id": "org.example.a",
+  "name": "Example A",
+  "version": "1.0.0",
+  "publisher": "Example",
+  "kind": "script",
+  "entry": "main.js",
+  "minApp": "0.2.0",
+  "appLinks": [],
+  "scopes": [
+    "read",
+    "artwork",
+    "playback",
+    "queue",
+    "device",
+    "open",
+    "library",
+    "storage",
+    "capture",
+    "settings"
+  ],
+  "network": [
+    {
+      "origin": "https://pier.invalid",
+      "purpose": "Approved service requests"
+    },
+    {
+      "origin": "https://login.invalid",
+      "purpose": "Approved service requests"
+    }
+  ],
+  "requests": [
+    {
+      "for": [
+        "browse.children"
+      ],
+      "method": "GET",
+      "url": "https://pier.invalid/me/saved?limit=3&offset={any}"
+    },
+    {
+      "for": [
+        "browse.children"
+      ],
+      "method": "GET",
+      "url": "https://pier.invalid/collection/records?limit=3&offset={any}"
+    },
+    {
+      "for": [
+        "browse.children"
+      ],
+      "method": "GET",
+      "url": "https://pier.invalid/me/lists?limit=3&offset={any}"
+    },
+    {
+      "for": [
+        "browse.children"
+      ],
+      "method": "GET",
+      "url": "https://pier.invalid/contents/{nodeId}?limit=3&offset={any}"
+    },
+    {
+      "for": [
+        "search"
+      ],
+      "method": "GET",
+      "url": "https://pier.invalid/find?q={query}&limit=3&offsets={any}"
+    },
+    {
+      "for": [
+        "queue.get"
+      ],
+      "method": "GET",
+      "url": "https://pier.invalid/queue?limit={limit}"
+    },
+    {
+      "for": [
+        "source.listen"
+      ],
+      "method": "GET",
+      "url": "https://pier.invalid/state"
+    },
+    {
+      "for": [
+        "transport.play"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/play",
+      "body": {}
+    },
+    {
+      "for": [
+        "transport.pause",
+        "source.yield"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/pause",
+      "body": {}
+    },
+    {
+      "for": [
+        "transport.toggle"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/toggle",
+      "body": {}
+    },
+    {
+      "for": [
+        "transport.next"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/next",
+      "body": {}
+    },
+    {
+      "for": [
+        "transport.previous"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/previous",
+      "body": {}
+    },
+    {
+      "for": [
+        "transport.seek"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/seek",
+      "body": {
+        "positionMs": "{positionMs}"
+      }
+    },
+    {
+      "for": [
+        "track.play"
+      ],
+      "method": "PUT",
+      "url": "https://pier.invalid/start",
+      "body": {
+        "position": "{position}",
+        "context_uri": "a:{contextRef}",
+        "offset": {
+          "uri": "a:{trackRef}"
+        }
+      }
+    },
+    {
+      "for": [
+        "track.play"
+      ],
+      "method": "PUT",
+      "url": "https://pier.invalid/start",
+      "body": {
+        "context_uri": "a:{contextRef}",
+        "offset": {
+          "uri": "a:{trackRef}"
+        }
+      }
+    },
+    {
+      "for": [
+        "track.play"
+      ],
+      "method": "PUT",
+      "url": "https://pier.invalid/start",
+      "body": {
+        "tracks": [
+          "a:{trackRef}",
+          "a:{following}"
+        ]
+      }
+    },
+    {
+      "for": [
+        "track.play"
+      ],
+      "method": "PUT",
+      "url": "https://pier.invalid/start",
+      "body": {
+        "tracks": [
+          "a:{trackRef}"
+        ]
+      }
+    },
+    {
+      "for": [
+        "queue.append"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/append",
+      "body": {
+        "ref": "{trackRef}"
+      }
+    },
+    {
+      "for": [
+        "queue.next"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/insert",
+      "body": {
+        "ref": "{trackRef}"
+      }
+    },
+    {
+      "for": [
+        "queue.jump"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/jump",
+      "body": {
+        "revision": "{revision}",
+        "position": "{position}"
+      }
+    },
+    {
+      "for": [
+        "shuffle.set"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/shuffle",
+      "body": {
+        "value": "{value}"
+      }
+    },
+    {
+      "for": [
+        "repeat.set"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/repeat",
+      "body": {
+        "value": "{value}"
+      }
+    },
+    {
+      "for": [
+        "devices.list"
+      ],
+      "method": "GET",
+      "url": "https://pier.invalid/devices"
+    },
+    {
+      "for": [
+        "devices.select"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/select",
+      "body": {
+        "id": "{id}"
+      }
+    },
+    {
+      "for": [
+        "library.save"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/save",
+      "body": {
+        "ref": "{trackRef}"
+      }
+    },
+    {
+      "for": [
+        "library.remove"
+      ],
+      "method": "POST",
+      "url": "https://pier.invalid/remove",
+      "body": {
+        "ref": "{trackRef}"
+      }
+    }
+  ],
+  "capture": [
+    {
+      "identity": "Example.PierPlayer_a1b2c3d4e5f6g!App"
+    }
+  ],
+  "settings": [
+    {
+      "key": "clientId",
+      "type": "string",
+      "label": "Your client ID",
+      "required": true
+    }
+  ],
+  "notice": "Experimental desktop integration.",
+  "auth": {
+    "type": "pkce",
+    "origins": [
+      "https://pier.invalid"
+    ],
+    "scopes": [
+      "library",
+      "catalog",
+      "player.read",
+      "player.write",
+      "queue"
+    ],
+    "clientIdSetting": "clientId",
+    "tokenUrl": "https://login.invalid/token",
+    "authorizeUrl": "https://login.invalid/authorize"
+  }
+}
