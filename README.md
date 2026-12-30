@@ -78,7 +78,7 @@ Windows 판의 첫 공개 베타입니다. 들어 있는 것과 이 판에 없�
 
 **Windows에서 먼저 선보인 기능을 이제 Mac에서도**
 
-Windows용 Fidenne 0.2.0에서 선보인 기능 중 일부를 옮겼습니다. 다른 컴퓨터의 Core 보관함에서 Mac으로 음악을 받아 재생할 수 있습니다. 리모컨의 곡 전환 응답과 EQ 정밀 테이블 편집을 개선했습니다. [0.8.8 사용 안내](https://fidenne.github.io/fidenne/ko/mac-0.8.8/)
+Windows용 Fidenne 0.2.0에서 선보인 기능 중 일부를 옮겼습니다. 다른 컴퓨터의 Core 보관함에서 Mac으로 음악을 받아 재생할 수 있습니다. 리모컨의 곡 전환 응답과 EQ 정밀 테이블 편집을 개선했습니다. [화면으로 보는 Mac 0.8.8 사용 안내](https://github.com/fidenne/fidenne/blob/main/docs/ko/mac-0.8.8/README.md) · [웹에서 보기](https://fidenne.github.io/fidenne/ko/mac-0.8.8/)
 
 ## Mac 0.8.7 에서 달라진 것
 
