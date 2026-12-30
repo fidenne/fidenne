@@ -1,0 +1,245 @@
+{
+ "contract": "fidenne-core.1",
+ "version": "1.1",
+ "kind": "status_page",
+ "max_head_bytes": 4096,
+ "head_timeout_sec": 5,
+ "per_address_per_sec": 5,
+ "headers": {
+  "Connection": "close",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+  "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'"
+ },
+ "first_byte_cases": [
+  {
+   "first_byte_hex": "16",
+   "enabled": true,
+   "route": "tls"
+  },
+  {
+   "first_byte_hex": "16",
+   "enabled": false,
+   "route": "tls"
+  },
+  {
+   "first_byte_hex": "47",
+   "enabled": true,
+   "route": "http"
+  },
+  {
+   "first_byte_hex": "47",
+   "enabled": false,
+   "route": "close"
+  },
+  {
+   "first_byte_hex": "00",
+   "enabled": true,
+   "route": "http"
+  },
+  {
+   "first_byte_hex": "00",
+   "enabled": false,
+   "route": "close"
+  }
+ ],
+ "request_cases": [
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 200,
+   "content_type": "text/html; charset=utf-8"
+  },
+  {
+   "request": "GET /status.json HTTP/1.1\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 200,
+   "content_type": "application/json"
+  },
+  {
+   "request": "HEAD /status.json HTTP/1.0\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 200,
+   "content_type": "application/json"
+  },
+  {
+   "request": "GET /status.json?x=1 HTTP/1.1\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 200,
+   "content_type": "application/json"
+  },
+  {
+   "request": "POST /status.json HTTP/1.1\r\nHost: 192.0.2.10:19420\r\nContent-Length: 2\r\n\r\n",
+   "status": 405
+  },
+  {
+   "request": "DELETE / HTTP/1.1\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 405
+  },
+  {
+   "request": "GET /admin HTTP/1.1\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 404
+  },
+  {
+   "request": "GET /../etc/passwd HTTP/1.1\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 404
+  },
+  {
+   "request": "GET / HTTP/2.0\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 400
+  },
+  {
+   "request": "GET /\r\n\r\n",
+   "status": 400
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: x",
+   "status": 400,
+   "why": "head never ends (timeout)"
+  },
+  {
+   "request": "GET / HTTP/1.1\r\nHost: 192.0.2.10:19420\r\nX-Pad: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\r\n\r\n",
+   "status": 400,
+   "why": "head over 4 KiB"
+  },
+  {
+   "request": "GET  / HTTP/1.1\r\nHost: 192.0.2.10:19420\r\n\r\n",
+   "status": 400,
+   "why": "two spaces"
+  }
+ ],
+ "status_json": {
+  "required": [
+   "service",
+   "name",
+   "version",
+   "state",
+   "scan_percent",
+   "tracks",
+   "folders_online",
+   "folders_offline",
+   "uptime_sec",
+   "problems"
+  ],
+  "states": [
+   "unclaimed",
+   "ready",
+   "scanning",
+   "problem"
+  ],
+  "forbidden_keys": [
+   "path",
+   "paths",
+   "folders",
+   "label",
+   "device",
+   "devices",
+   "device_name",
+   "title",
+   "address",
+   "addresses",
+   "ip",
+   "core_id",
+   "code",
+   "claim_code"
+  ],
+  "examples": [
+   {
+    "service": "fidenne-core",
+    "name": "FIDENNE Core (NAS)",
+    "version": "0.2.0",
+    "state": "scanning",
+    "scan_percent": 43,
+    "tracks": 10234,
+    "folders_online": 2,
+    "folders_offline": 0,
+    "uptime_sec": 5400,
+    "problems": []
+   },
+   {
+    "service": "fidenne-core",
+    "name": "FIDENNE Core",
+    "version": "0.2.0",
+    "state": "unclaimed",
+    "scan_percent": null,
+    "tracks": 0,
+    "folders_online": 0,
+    "folders_offline": 0,
+    "uptime_sec": 12,
+    "problems": []
+   },
+   {
+    "service": "fidenne-core",
+    "name": "FIDENNE Core",
+    "version": "0.2.0",
+    "state": "problem",
+    "scan_percent": null,
+    "tracks": 812,
+    "folders_online": 1,
+    "folders_offline": 1,
+    "uptime_sec": 99,
+    "problems": [
+     "root_offline"
+    ]
+   }
+  ],
+  "invalid_examples": [
+   {
+    "doc": {
+     "service": "fidenne-core",
+     "name": "x",
+     "version": "0.2.0",
+     "state": "ready",
+     "scan_percent": null,
+     "tracks": 1,
+     "folders_online": 1,
+     "folders_offline": 0,
+     "uptime_sec": 1,
+     "problems": [],
+     "addresses": [
+      "192.0.2.10"
+     ]
+    },
+    "why": "addresses are never shown"
+   },
+   {
+    "doc": {
+     "service": "fidenne-core",
+     "name": "x",
+     "version": "0.2.0",
+     "state": "busy",
+     "scan_percent": null,
+     "tracks": 1,
+     "folders_online": 1,
+     "folders_offline": 0,
+     "uptime_sec": 1,
+     "problems": []
+    },
+    "why": "unknown state"
+   },
+   {
+    "doc": {
+     "service": "fidenne-core",
+     "name": "x",
+     "version": "0.2.0",
+     "state": "ready",
+     "tracks": 1,
+     "folders_online": 1,
+     "folders_offline": 0,
+     "uptime_sec": 1,
+     "problems": []
+    },
+    "why": "scan_percent missing"
+   }
+  ]
+ },
+ "warnings": [
+  "disk_low",
+  "root_offline",
+  "root_unreadable",
+  "tailscale_unbound",
+  "no_listener",
+  "clock_skew",
+  "library_db_too_new",
+  "backup_stale",
+  "library_put_aside",
+  "library_damaged",
+  "library_was_missing"
+ ]
+}

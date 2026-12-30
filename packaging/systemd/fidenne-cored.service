@@ -1,0 +1,57 @@
+# FIDENNE Core as a systemd service (Linux without Docker).
+# Same contract as Docker "restart: unless-stopped" (FR-REL-03, AC-06):
+# restarted 2 s after any exit, state kept in /var/lib/fidenne-core.
+# Install: see packaging/systemd/README.md
+[Unit]
+Description=FIDENNE Core music server
+# Interfaces are re-read every FIDENNE_IFACE_POLL_SEC, so a late Tailscale
+# address is picked up without waiting for it here.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=fidenne
+Group=fidenne
+EnvironmentFile=/etc/fidenne-core/fidenne-core.env
+Environment=FIDENNE_CONFIG_DIR=/var/lib/fidenne-core
+# journald keeps stdout; the daemon also writes its own rotated log under /config.
+Environment=FIDENNE_LOG_STDERR=true
+ExecStart=/usr/local/bin/fidenne-cored
+Restart=always
+RestartSec=2
+TimeoutStopSec=15
+KillMode=mixed
+
+StateDirectory=fidenne-core
+StateDirectoryMode=0700
+UMask=0077
+
+# Hardening. The daemon only needs: its state dir (rw), music roots (ro),
+# inet sockets on private/Tailscale addresses, and netlink for getifaddrs().
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3028 @@
+{
+ "contract": "fidenne-core.1",
+ "version": "1.1",
+ "kind": "messages",
+ "rule": "every word has at least one refused case; every word-specific refusal has a case; admin words have a listener->forbidden case; schema_violation cases must fail the argument schema",
+ "cases": [
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "ok",
+   "data": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "server_proof": "EN8gaWCehAv8Bm9MjIEHMypdLVJn0_6DV_RB4Kl8kRc",
+    "role": "listener"
+   }
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc",
+    "name": "Living room Mac",
+    "platform": "macos"
+   },
+   "result": "ok",
+   "data": {
+    "device_id": "cj5qbse1cv9eex70zn5s35jhf7",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "server_proof": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "role": "owner"
+   },
+   "note": "claim window: first device becomes owner"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "not_lan",
+   "note": "peer on a Tailscale or other address"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "pairing_closed"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "pairing_locked"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "pairing_locked",
+   "data": {
+    "retry_after_sec": 60
+   },
+   "note": "v1.1 server: remaining lock of this source key"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "pairing_locked",
+   "data": {
+    "retry_after_sec": 900
+   },
+   "note": "upper bound 900"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "unauthenticated",
+   "note": "wrong proof, fewer than 3 failures"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "auth.db write failed"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "proof missing"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc",
+    "platform": "symbian"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc",
+    "name": ""
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc",
+    "name": "a\u0007b"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "control character in name"
+  },
+  {
+   "word": "pair",
+   "as": "listener",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "unknown_command",
+   "note": "pre-auth word inside a session"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "not_lan",
+   "note": "100.64/10 source arriving on a LAN listener: peer_class other (CGNAT), never tailscale"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc"
+   },
+   "result": "refused",
+   "code": "not_lan",
+   "note": "tailscale-class connection: codes and claim need peer_class lan"
+  },
+  {
+   "word": "pair",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "proof": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc",
+    "name": "Mac‮cod.exe"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "bidi override in name (Cf)"
+  },
+  {
+   "word": "auth",
+   "as": "unauth",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "ok",
+   "data": {
+    "session_gen": 12,
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "role": "listener"
+   }
+  },
+  {
+   "word": "auth",
+   "as": "unauth",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "unauthenticated"
+  },
+  {
+   "word": "auth",
+   "as": "unauth",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "revoked"
+  },
+  {
+   "word": "auth",
+   "as": "unauth",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "busy_session"
+  },
+  {
+   "word": "auth",
+   "as": "unauth",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI",
+    "extra": 1
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "auth",
+   "as": "unauth",
+   "args": {
+    "device_id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "auth",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "unknown_command"
+  },
+  {
+   "word": "auth",
+   "as": "unauth",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "an approval request is pending on this connection"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "accepted",
+   "data": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "core_nonce": "8RsLNH_hDq-ujiMOlre72_uuC_54YZVbW_-9aSLG20o",
+    "expires_in_sec": 120
+   }
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "not_lan"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "not_claimed"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "3 requests pending, or this connection already has one"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "rate_limited",
+   "note": "more than 6 requests from this address in 10 minutes"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "commit not 32 bytes"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "name required for approval"
+  },
+  {
+   "word": "pair.request",
+   "as": "listener",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "unknown_command"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "not_lan",
+   "note": "peer_class other, e.g. 100.64/10 source on a LAN listener"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "rate_limited",
+   "note": "this source key was denied less than 10 minutes ago"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "this source key already has an open request (revealed or not)"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgJBsuRVkj9AmtNytE6YkL3dVjWeHucgOKQqbKhvYylBfw",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "compressed-point SPKI is not p256spki"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "KYwb0I7Zv1qzEJay_27Dyxr91e0t9A1FR4FJ7MAUVYZAGNlGvqnxhpAt7d6xwyjWHETUJUVdXaO9yaFk1E2NATp8FJWDWpoe-vDmKkUALg6hsEMA_3X_PZV2bA",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "91 bytes but not the P-256 SPKI prefix"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "GalaxyS26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "C1 control in name"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "Galaxy​S26",
+    "platform": "android"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "zero-width space in name (Cf)"
+  },
+  {
+   "word": "pair.request",
+   "as": "unauth",
+   "args": {
+    "device_pub": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+    "commit": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+    "name": "거실 아이패드",
+    "platform": "ipados"
+   },
+   "result": "accepted",
+   "data": {
+    "request_id": "gy2q2tn7q7jnszzww2bjxqgd0v",
+    "core_nonce": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "expires_in_sec": 120
+   },
+   "note": "over a tailscale-class connection"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "accepted",
+   "data": {
+    "state": "pending"
+   },
+   "note": "interim reply; the final reply reuses the same id"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "ok",
+   "data": {
+    "device_id": "0dgtfzpvec85wvmz5jrd5b4xvr",
+    "token": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "server_proof": "SjEKiwhvrm1fFLikIrk725TqtMCYiVYeTn5VtHlbLl4",
+    "role": "listener"
+   },
+   "note": "final reply after approval"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "3UooVNs2WiIcwVeoM0u6OJGIpK4y5Lk8sYhxm-RTwo8",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "unauthenticated",
+   "note": "commit mismatch; request dropped"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "not_found",
+   "note": "unknown request_id on this connection"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "denied",
+   "note": "final reply"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "expired",
+   "note": "final reply, 120 s after pair.request"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "ABC",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "unauthenticated",
+   "note": "bad signature; request dropped (pairing/dropped reason bad_reveal)"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "not_found",
+   "note": "reveal after the 10 s deadline; request already dropped"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "unauth",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "second pair.reveal while the first is pending"
+  },
+  {
+   "word": "pair.reveal",
+   "as": "owner",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "device_nonce": "jJEhYs9BTcKKKtjSJceCHdY61zyR-EHLF-DF_uw9sNU",
+    "sig": "MEUCIQAjQsNNsiUulDRlfTbiefNcCAK6B22ZFq9--QP9vpiV3AIgX6pa9HmIv6zvXWfOMeif6A0GrhdU5mwGjd3S-y2zpWI"
+   },
+   "result": "refused",
+   "code": "unknown_command"
+  },
+  {
+   "word": "core.info",
+   "as": "listener",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "host_type": "headless",
+    "protocol_ver": "fidenne-core.1",
+    "stream_protocol_ver": "fidenne-stream.1",
+    "version": "0.2.0",
+    "capabilities": {
+     "tiers": [
+      "original",
+      "opus-256",
+      "opus-128"
+     ]
+    },
+    "features": [
+     "admin.1",
+     "events.1"
+    ],
+    "role": "listener",
+    "name": "FIDENNE Core"
+   }
+  },
+  {
+   "word": "core.info",
+   "as": "listener",
+   "args": {
+    "verbose": true
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "core.info",
+   "as": "unauth",
+   "args": {},
+   "result": "refused",
+   "code": "unauthenticated"
+  },
+  {
+   "word": "core.info",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "revoked",
+   "note": "device revoked while connected"
+  },
+  {
+   "word": "core.health",
+   "as": "listener",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "active_streams": 0,
+    "active_transcodes": 0,
+    "uptime_sec": 60,
+    "scanning": false,
+    "disk_warning": false
+   }
+  },
+  {
+   "word": "core.health",
+   "as": "listener",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "roots_online": 1,
+    "roots_offline": 2,
+    "roots_unreadable": 1,
+    "active_streams": 0,
+    "active_transcodes": 0,
+    "uptime_sec": 60,
+    "scanning": false,
+    "disk_warning": false
+   },
+   "note": "v1 meaning kept: roots_offline counts every root that is not online, the unreadable one included; roots_unreadable (v1.1, additive) is how many of them are unreadable"
+  },
+  {
+   "word": "core.health",
+   "as": "listener",
+   "args": {
+    "x": 1
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "library.browse",
+   "as": "listener",
+   "args": {
+    "section": "albums",
+    "limit": 50
+   },
+   "result": "ok",
+   "data": {
+    "items": [],
+    "next_cursor": null
+   }
+  },
+  {
+   "word": "library.browse",
+   "as": "listener",
+   "args": {
+    "section": "album_tracks",
+    "id": "6w1mmnhepc3bfkpc9szbhav9gv"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "library.browse",
+   "as": "listener",
+   "args": {
+    "section": "albums",
+    "limit": 101
+   },
+   "result": "refused",
+   "code": "too_large",
+   "note": "range is a handler check in v1, not schema"
+  },
+  {
+   "word": "library.browse",
+   "as": "listener",
+   "args": {
+    "limit": 5
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "library.search",
+   "as": "listener",
+   "args": {
+    "q": "bach"
+   },
+   "result": "ok",
+   "data": {
+    "artists": [],
+    "albums": [],
+    "tracks": []
+   }
+  },
+  {
+   "word": "library.search",
+   "as": "listener",
+   "args": {
+    "q": "bach",
+    "limit": 51
+   },
+   "result": "refused",
+   "code": "too_large"
+  },
+  {
+   "word": "library.search",
+   "as": "listener",
+   "args": {
+    "q": 7
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "library.track_meta",
+   "as": "listener",
+   "args": {
+    "track_id": "jj5batpaehfpa4hecewcs6k1f7",
+    "client_platform": "windows"
+   },
+   "result": "ok",
+   "data": {
+    "tiers": {}
+   }
+  },
+  {
+   "word": "library.track_meta",
+   "as": "listener",
+   "args": {
+    "track_id": "jj5batpaehfpa4hecewcs6k1f7",
+    "client_platform": "windows"
+   },
+   "result": "ok",
+   "data": {
+    "track_id": "jj5batpaehfpa4hecewcs6k1f7",
+    "status": "missing",
+    "title": "Song",
+    "artist": "Artist",
+    "tiers": {
+     "original": "not_found",
+     "opus-256": "not_found",
+     "opus-128": "not_found"
+    }
+   },
+   "note": "v1.1, section 2.5: the file is gone, the song keeps its id, title and artist; a v1 Core answers not_found"
+  },
+  {
+   "word": "library.track_meta",
+   "as": "listener",
+   "args": {
+    "track_id": "jj5batpaehfpa4hecewcs6k1f7",
+    "client_platform": "windows"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "library.track_meta",
+   "as": "listener",
+   "args": {
+    "track_id": "jj5batpaehfpa4hecewcs6k1f7",
+    "client_platform": "windows"
+   },
+   "result": "refused",
+   "code": "offline"
+  },
+  {
+   "word": "library.track_meta",
+   "as": "listener",
+   "args": {
+    "track_id": "jj5batpaehfpa4hecewcs6k1f7"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "library.artwork",
+   "as": "listener",
+   "args": {
+    "artwork_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "size": "thumb_256"
+   },
+   "result": "ok",
+   "data": {
+    "binary_follows": true
+   }
+  },
+  {
+   "word": "library.artwork",
+   "as": "listener",
+   "args": {
+    "artwork_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "size": "thumb_256"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "library.artwork",
+   "as": "listener",
+   "args": {
+    "artwork_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "size": "full_1024"
+   },
+   "result": "refused",
+   "code": "too_large"
+  },
+  {
+   "word": "library.artwork",
+   "as": "listener",
+   "args": {
+    "artwork_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "accepted",
+   "data": {
+    "stream_ticket": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "ticket_id": "bx42y5xhry4d82874me8gcea7c",
+    "effective_tier": "original",
+    "codec_info": {},
+    "expires_in_sec": 30,
+    "stream_path": "/stream"
+   }
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "offline"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "changed"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "busy_stream"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "busy_transcode"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "unsupported"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "corrupt"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "dsd"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "sample_rate_too_low"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "channels"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "needs_conversion"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos"
+   },
+   "result": "refused",
+   "code": "rate_limited",
+   "note": "more than 2 ticket requests per second"
+  },
+  {
+   "word": "stream.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": "txvnvx41b3pt0zvzxnny4necms",
+    "tier": "original",
+    "client_platform": "macos",
+    "start_ms": 1.5
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "float is not an integer"
+  },
+  {
+   "word": "stream.cancel",
+   "as": "listener",
+   "args": {
+    "ticket_id": "bx42y5xhry4d82874me8gcea7c"
+   },
+   "result": "ok",
+   "data": {}
+  },
+  {
+   "word": "stream.cancel",
+   "as": "listener",
+   "args": {
+    "ticket_id": "bx42y5xhry4d82874me8gcea7c"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "stream.cancel",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "playlist.list",
+   "as": "listener",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "items": [],
+    "next_cursor": null
+   }
+  },
+  {
+   "word": "playlist.list",
+   "as": "listener",
+   "args": {
+    "limit": 500
+   },
+   "result": "refused",
+   "code": "too_large"
+  },
+  {
+   "word": "playlist.list",
+   "as": "listener",
+   "args": {
+    "cursor": 3
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "playlist.create",
+   "as": "listener",
+   "args": {
+    "name": "Morning"
+   },
+   "result": "ok",
+   "data": {
+    "playlist_id": "rqwav06jzb1qqter46qsb89ksn"
+   }
+  },
+  {
+   "word": "playlist.create",
+   "as": "listener",
+   "args": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "result": "refused",
+   "code": "too_large"
+  },
+  {
+   "word": "playlist.create",
+   "as": "listener",
+   "args": {
+    "name": "Morning"
+   },
+   "result": "refused",
+   "code": "busy"
+  },
+  {
+   "word": "playlist.create",
+   "as": "listener",
+   "args": {
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "string over 512 bytes"
+  },
+  {
+   "word": "playlist.mutate",
+   "as": "listener",
+   "args": {
+    "playlist_id": "rqwav06jzb1qqter46qsb89ksn",
+    "op": "add",
+    "track_id": "txvnvx41b3pt0zvzxnny4necms"
+   },
+   "result": "ok",
+   "data": {}
+  },
+  {
+   "word": "playlist.mutate",
+   "as": "listener",
+   "args": {
+    "playlist_id": "6qa926bk095byrb4v4f3mv10th",
+    "op": "add",
+    "track_id": "txvnvx41b3pt0zvzxnny4necms"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "playlist.mutate",
+   "as": "listener",
+   "args": {
+    "playlist_id": "rqwav06jzb1qqter46qsb89ksn",
+    "op": "add",
+    "track_id": "txvnvx41b3pt0zvzxnny4necms"
+   },
+   "result": "refused",
+   "code": "too_large"
+  },
+  {
+   "word": "playlist.mutate",
+   "as": "listener",
+   "args": {
+    "playlist_id": "rqwav06jzb1qqter46qsb89ksn",
+    "op": "add",
+    "track_id": "txvnvx41b3pt0zvzxnny4necms"
+   },
+   "result": "refused",
+   "code": "busy"
+  },
+  {
+   "word": "playlist.mutate",
+   "as": "listener",
+   "args": {
+    "op": "add"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "download.request_ticket",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "unsupported"
+  },
+  {
+   "word": "download.request_ticket",
+   "as": "listener",
+   "args": {
+    "track_id": 1
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "library.changes_since",
+   "as": "listener",
+   "args": {
+    "since_seq": 0
+   },
+   "result": "refused",
+   "code": "unsupported"
+  },
+  {
+   "word": "library.changes_since",
+   "as": "listener",
+   "args": {
+    "since_seq": "0"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.status",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "name": "FIDENNE Core (NAS)",
+    "version": "0.2.0",
+    "protocol": "fidenne-core.1",
+    "build": "unknown",
+    "arch": "x86_64",
+    "os": "linux",
+    "host_type": "headless",
+    "uptime_sec": 5400,
+    "serving": true,
+    "bind_mode": "lan_and_tailscale",
+    "addresses": [
+     {
+      "address": "192.0.2.10",
+      "class": "lan"
+     },
+     {
+      "address": "2001:db8::10",
+      "class": "tailscale"
+     }
+    ],
+    "discovery": true,
+    "status_page": true,
+    "schema": {
+     "library": 3,
+     "auth": 2
+    },
+    "last_backup_ms": 1766300000000
+   }
+  },
+  {
+   "word": "admin.status",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.status",
+   "as": "admin",
+   "args": {
+    "x": true
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.health",
+   "as": "owner",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "roots_online": 2,
+    "roots_offline": 0,
+    "roots_unreadable": 1,
+    "tracks": 10234,
+    "scanning": false,
+    "active_streams": 1,
+    "active_transcodes": 0,
+    "max_streams": 4,
+    "max_transcodes": 2,
+    "rss_bytes": 23068672,
+    "cpu_percent": 0.2,
+    "config_disk_free_mb": 81234,
+    "warnings": [
+     "root_unreadable",
+     "tailscale_unbound"
+    ]
+   }
+  },
+  {
+   "word": "admin.health",
+   "as": "owner",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "roots_online": 1,
+    "roots_offline": 0,
+    "roots_unreadable": 0,
+    "tracks": 820,
+    "scanning": false,
+    "active_streams": 0,
+    "active_transcodes": 0,
+    "max_streams": 4,
+    "max_transcodes": 2,
+    "rss_bytes": 23068672,
+    "cpu_percent": 0.2,
+    "config_disk_free_mb": 81234,
+    "warnings": [
+     "bridge_network",
+     "config_not_persistent",
+     "music_mount_writable"
+    ]
+   },
+   "note": "Docker host self-checks (C-10): bridge network, non-volume config, writable music mount"
+  },
+  {
+   "word": "admin.health",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.folders.list",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "folders": [
+     {
+      "root_id": "0ggjpnsdearrp7xe8yxbxnq4p6",
+      "label": "music",
+      "state": "online",
+      "tracks": 10234,
+      "last_scan_ms": 1766300000000,
+      "auto_added": true,
+      "locked": false
+     },
+     {
+      "root_id": "1ggjpnsdearrp7xe8yxbxnq4p6",
+      "label": "drive",
+      "state": "offline",
+      "reason": "unreachable",
+      "tracks": 0,
+      "last_scan_ms": null,
+      "auto_added": false,
+      "locked": false
+     }
+    ],
+    "max_folders": 32
+   }
+  },
+  {
+   "word": "admin.folders.list",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.folders.candidates",
+   "as": "admin",
+   "args": {
+    "refresh": true
+   },
+   "result": "ok",
+   "data": {
+    "candidates": [
+     {
+      "cand_id": "7zgakkhr8y28zqg1q09v2d7z48",
+      "label": "flac",
+      "est_tracks": 820,
+      "readable": true
+     }
+    ],
+    "detecting": true,
+    "detected_ms": null
+   }
+  },
+  {
+   "word": "admin.folders.candidates",
+   "as": "admin",
+   "args": {
+    "refresh": true
+   },
+   "result": "refused",
+   "code": "rate_limited",
+   "note": "refresh again within 30 s"
+  },
+  {
+   "word": "admin.folders.candidates",
+   "as": "admin",
+   "args": {
+    "refresh": "yes"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.folders.candidates",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.folders.candidates",
+   "as": "admin",
+   "args": {},
+   "result": "refused",
+   "code": "locked",
+   "note": "app host with locked roots"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "dir_id": "6p6mywn8s92vkq8ky1y9xq6ge0",
+    "label": "nas",
+    "parent_id": null,
+    "dirs": [
+     {
+      "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv",
+      "label": "volume1",
+      "audio_files": 0,
+      "has_subdirs": true,
+      "readable": true,
+      "root_id": null,
+      "inside_root": false,
+      "contains_root": false,
+      "addable": true
+     }
+    ],
+    "truncated": false,
+    "audio_files": 0,
+    "addable": false,
+    "crumbs": [
+     {
+      "dir_id": "6p6mywn8s92vkq8ky1y9xq6ge0",
+      "label": "nas"
+     }
+    ]
+   },
+   "note": "one detection base: it is the top level; the base itself is not addable, folders below it are"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "dir_id": "3m9t0q5rk2h8w4z7c1v6b9n0xe",
+    "label": "",
+    "parent_id": null,
+    "dirs": [
+     {
+      "dir_id": "6p6mywn8s92vkq8ky1y9xq6ge0",
+      "label": "nas",
+      "audio_files": 0,
+      "has_subdirs": true,
+      "readable": true,
+      "root_id": null,
+      "inside_root": false,
+      "contains_root": false,
+      "addable": false
+     },
+     {
+      "dir_id": "9d4fz2kq7w1n8c5x0v3b6m2hte",
+      "label": "media",
+      "audio_files": 0,
+      "has_subdirs": false,
+      "readable": true,
+      "root_id": null,
+      "inside_root": false,
+      "contains_root": false,
+      "addable": false
+     }
+    ],
+    "truncated": false,
+    "audio_files": 0,
+    "addable": false,
+    "crumbs": [
+     {
+      "dir_id": "3m9t0q5rk2h8w4z7c1v6b9n0xe",
+      "label": ""
+     }
+    ]
+   },
+   "note": "two detection bases: a synthetic top level (empty label) lists the bases"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "admin",
+   "args": {
+    "dir_id": "6p6mywn8s92vkq8ky1y9xq6ge0"
+   },
+   "result": "ok",
+   "data": {
+    "dir_id": "6p6mywn8s92vkq8ky1y9xq6ge0",
+    "label": "nas",
+    "parent_id": "3m9t0q5rk2h8w4z7c1v6b9n0xe",
+    "dirs": [
+     {
+      "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv",
+      "label": "volume1",
+      "audio_files": 0,
+      "has_subdirs": true,
+      "readable": true,
+      "root_id": null,
+      "inside_root": false,
+      "contains_root": false,
+      "addable": true
+     }
+    ],
+    "truncated": false,
+    "audio_files": 0,
+    "addable": false,
+    "crumbs": [
+     {
+      "dir_id": "3m9t0q5rk2h8w4z7c1v6b9n0xe",
+      "label": ""
+     },
+     {
+      "dir_id": "6p6mywn8s92vkq8ky1y9xq6ge0",
+      "label": "nas"
+     }
+    ]
+   },
+   "note": "two detection bases: a base's parent_id is the top level; null only at the top"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "owner",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "ok",
+   "data": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv",
+    "label": "volume1",
+    "parent_id": "6p6mywn8s92vkq8ky1y9xq6ge0",
+    "dirs": [
+     {
+      "dir_id": "7zgakkhr8y28zqg1q09v2d7z48",
+      "label": "flac",
+      "audio_files": 0,
+      "has_subdirs": false,
+      "readable": true,
+      "root_id": null,
+      "inside_root": false,
+      "contains_root": false,
+      "addable": true
+     },
+     {
+      "dir_id": "h2c5r8w3n6q9t1v4x7z0b3d6fe",
+      "label": "music",
+      "audio_files": 0,
+      "has_subdirs": false,
+      "readable": true,
+      "root_id": "x526b920rcfx3f1175emk63mwa",
+      "inside_root": false,
+      "contains_root": false,
+      "addable": false
+     }
+    ],
+    "truncated": false,
+    "audio_files": 0,
+    "addable": false,
+    "crumbs": [
+     {
+      "dir_id": "6p6mywn8s92vkq8ky1y9xq6ge0",
+      "label": "nas"
+     },
+     {
+      "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv",
+      "label": "volume1"
+     }
+    ]
+   },
+   "note": "a music folder below: its root_id; the folder holding it has contains_root and is not addable"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "admin",
+   "args": {
+    "dir_id": "7a04behkg0ac11eqwberhzc3ht"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "unreadable"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "admin",
+   "args": {
+    "dir_id": "qwqacjk49yzq5qvgjqbcwmcmw0"
+   },
+   "result": "refused",
+   "code": "outside_base",
+   "note": "symlink now resolves outside the base"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "admin",
+   "args": {
+    "dir_id": "../etc"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.folders.browse",
+   "as": "admin",
+   "args": {},
+   "result": "refused",
+   "code": "locked",
+   "note": "app host with locked roots"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "cand_id": "7zgakkhr8y28zqg1q09v2d7z48"
+   },
+   "result": "ok",
+   "data": {
+    "root_id": "x526b920rcfx3f1175emk63mwa",
+    "scan_started": true
+   }
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "owner",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "ok",
+   "data": {
+    "root_id": "a70dveaxae78pdz72ykg148dqd",
+    "scan_started": true
+   }
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "exists"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "overlaps"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "unreadable"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "outside_base"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "limit"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "locked"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "cand_id": "7zgakkhr8y28zqg1q09v2d7z48",
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "exactly one of cand_id, dir_id"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {},
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "exactly one of cand_id, dir_id"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "path": "/nas/volume1/music"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "paths are never accepted over the network"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "6p6mywn8s92vkq8ky1y9xq6ge0"
+   },
+   "result": "refused",
+   "code": "outside_base",
+   "note": "the detection base itself (/nas): only folders below it can be added"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "settings.json could not be written; nothing changed"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "admin",
+   "args": {
+    "dir_id": "bjp57cmd2t6tf9d50gdf9d42nv"
+   },
+   "result": "refused",
+   "code": "unsupported",
+   "note": "the folder's name (or a folder above it) is not UTF-8 or holds a control character; browse shows it with addable false"
+  },
+  {
+   "word": "admin.folders.add",
+   "as": "listener",
+   "args": {
+    "cand_id": "7zgakkhr8y28zqg1q09v2d7z48"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.folders.remove",
+   "as": "admin",
+   "args": {
+    "root_id": "x526b920rcfx3f1175emk63mwa"
+   },
+   "result": "ok",
+   "data": {
+    "removed_tracks": 820
+   }
+  },
+  {
+   "word": "admin.folders.remove",
+   "as": "admin",
+   "args": {
+    "root_id": "ykqwetfy1mhy79e0zys4fvprpg"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "admin.folders.remove",
+   "as": "admin",
+   "args": {
+    "root_id": "0ggjpnsdearrp7xe8yxbxnq4p6"
+   },
+   "result": "refused",
+   "code": "locked",
+   "note": "root from FIDENNE_MUSIC_ROOTS"
+  },
+  {
+   "word": "admin.folders.remove",
+   "as": "admin",
+   "args": {},
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.folders.remove",
+   "as": "admin",
+   "args": {
+    "root_id": "x526b920rcfx3f1175emk63mwa"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "settings.json could not be written; nothing changed"
+  },
+  {
+   "word": "admin.folders.remove",
+   "as": "listener",
+   "args": {
+    "root_id": "x526b920rcfx3f1175emk63mwa"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.rescan",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "started": true
+   }
+  },
+  {
+   "word": "admin.rescan",
+   "as": "admin",
+   "args": {
+    "root_id": "0ggjpnsdearrp7xe8yxbxnq4p6",
+    "full": true
+   },
+   "result": "ok",
+   "data": {
+    "started": false
+   },
+   "note": "already scanning"
+  },
+  {
+   "word": "admin.rescan",
+   "as": "admin",
+   "args": {
+    "root_id": "ykqwetfy1mhy79e0zys4fvprpg"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "admin.rescan",
+   "as": "admin",
+   "args": {
+    "root_id": "0ggjpnsdearrp7xe8yxbxnq4p6"
+   },
+   "result": "refused",
+   "code": "offline"
+  },
+  {
+   "word": "admin.rescan",
+   "as": "admin",
+   "args": {
+    "full": 1
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.rescan",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.devices.list",
+   "as": "owner",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "devices": [
+     {
+      "device_id": "cj5qbse1cv9eex70zn5s35jhf7",
+      "name": "Living room Mac",
+      "platform": "macos",
+      "role": "owner",
+      "created_ms": 1766000000000,
+      "last_seen_ms": 1766300000000,
+      "online": true,
+      "this_device": true,
+      "peer_class": "lan"
+     },
+     {
+      "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+      "name": null,
+      "platform": null,
+      "role": "admin",
+      "created_ms": 1765000000000,
+      "last_seen_ms": null,
+      "online": false,
+      "this_device": false,
+      "peer_class": null
+     }
+    ]
+   },
+   "note": "owner, then admins, then listeners, each by created_ms; peer_class only for online devices"
+  },
+  {
+   "word": "admin.devices.list",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.devices.rename",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "name": "서재 PC"
+   },
+   "result": "ok",
+   "data": {}
+  },
+  {
+   "word": "admin.devices.rename",
+   "as": "admin",
+   "args": {
+    "device_id": "darfksgj5e4jnmfr9x6vsst7fz",
+    "name": "x"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "admin.devices.rename",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "more than 64 code points"
+  },
+  {
+   "word": "admin.devices.rename",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "name": "é"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "not NFC"
+  },
+  {
+   "word": "admin.devices.rename",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "name": "PC⁦x"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "bidi isolate (Cf)"
+  },
+  {
+   "word": "admin.devices.rename",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "result": "ok",
+   "data": {},
+   "note": "device names allow 64 code points; only the Core name has the 63-byte limit"
+  },
+  {
+   "word": "admin.devices.rename",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "name": "x"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "auth.db write failed; nothing changed"
+  },
+  {
+   "word": "admin.devices.rename",
+   "as": "listener",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "name": "x"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "role": "listener"
+   },
+   "result": "ok",
+   "data": {
+    "role": "listener",
+    "previous_owner": null
+   }
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "owner",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "role": "owner"
+   },
+   "result": "ok",
+   "data": {
+    "role": "owner",
+    "previous_owner": "cj5qbse1cv9eex70zn5s35jhf7"
+   },
+   "note": "ownership transfer; caller becomes admin"
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "admin",
+   "args": {
+    "device_id": "darfksgj5e4jnmfr9x6vsst7fz",
+    "role": "admin"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "role": "owner"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "only the owner can give owner"
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "admin",
+   "args": {
+    "device_id": "cj5qbse1cv9eex70zn5s35jhf7",
+    "role": "admin"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "target is the owner"
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "owner",
+   "args": {
+    "device_id": "cj5qbse1cv9eex70zn5s35jhf7",
+    "role": "listener"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "owner demotes itself without a transfer"
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "role": "root"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "admin",
+   "args": {
+    "device_id": "7q7q7q7q7q7q7q7q7q7q7q7q7q",
+    "role": "listener"
+   },
+   "result": "ok",
+   "data": {
+    "role": "listener",
+    "previous_owner": null
+   },
+   "note": "an admin lowers its own role"
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "role": "listener"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "auth.db write failed; nothing changed"
+  },
+  {
+   "word": "admin.devices.set_role",
+   "as": "listener",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx",
+    "role": "admin"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.devices.revoke",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx"
+   },
+   "result": "ok",
+   "data": {
+    "sockets_closed": 2
+   }
+  },
+  {
+   "word": "admin.devices.revoke",
+   "as": "admin",
+   "args": {
+    "device_id": "darfksgj5e4jnmfr9x6vsst7fz"
+   },
+   "result": "refused",
+   "code": "not_found",
+   "note": "unknown or already revoked"
+  },
+  {
+   "word": "admin.devices.revoke",
+   "as": "admin",
+   "args": {
+    "device_id": "cj5qbse1cv9eex70zn5s35jhf7"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "target is the owner"
+  },
+  {
+   "word": "admin.devices.revoke",
+   "as": "owner",
+   "args": {
+    "device_id": "cj5qbse1cv9eex70zn5s35jhf7"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "owner revokes itself"
+  },
+  {
+   "word": "admin.devices.revoke",
+   "as": "admin",
+   "args": {
+    "device_id": 5
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.devices.revoke",
+   "as": "admin",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "auth.db write failed; the device's connections are closed anyway"
+  },
+  {
+   "word": "admin.devices.revoke",
+   "as": "listener",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.pairing.open",
+   "as": "admin",
+   "args": {
+    "ttl_sec": 120,
+    "role": "listener"
+   },
+   "result": "ok",
+   "data": {
+    "code": "7KQ2-MX4P-9TRB",
+    "qr_payload": "fidenne-core://pair?v=1&id=bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42&c=7KQ2MX4P9TRB&a=192.0.2.10:19420",
+    "expires_in_sec": 120
+   }
+  },
+  {
+   "word": "admin.pairing.open",
+   "as": "owner",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "code": "7KQ2-MX4P-9TRB",
+    "qr_payload": "fidenne-core://pair?v=1&id=bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42&c=7KQ2MX4P9TRB&a=192.0.2.10:19420,[2001:db8::10]:19420",
+    "expires_in_sec": 120
+   }
+  },
+  {
+   "word": "admin.pairing.open",
+   "as": "admin",
+   "args": {},
+   "result": "refused",
+   "code": "pairing_locked"
+  },
+  {
+   "word": "admin.pairing.open",
+   "as": "admin",
+   "args": {
+    "ttl_sec": 301
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.pairing.open",
+   "as": "admin",
+   "args": {
+    "ttl_sec": 29
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.pairing.open",
+   "as": "admin",
+   "args": {
+    "role": "owner"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "owner only through claim or transfer"
+  },
+  {
+   "word": "admin.pairing.open",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.pairing.close",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "was_open": true
+   }
+  },
+  {
+   "word": "admin.pairing.close",
+   "as": "admin",
+   "args": {
+    "now": true
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.pairing.close",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.pairing.requests",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "requests": [
+     {
+      "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+      "name": "Galaxy S26",
+      "platform": "android",
+      "sas": "064104",
+      "peer_class": "tailscale",
+      "expires_in_sec": 87
+     }
+    ]
+   }
+  },
+  {
+   "word": "admin.pairing.requests",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.pairing.approve",
+   "as": "admin",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd"
+   },
+   "result": "ok",
+   "data": {
+    "device_id": "0dgtfzpvec85wvmz5jrd5b4xvr"
+   }
+  },
+  {
+   "word": "admin.pairing.approve",
+   "as": "owner",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "role": "admin"
+   },
+   "result": "ok",
+   "data": {
+    "device_id": "0dgtfzpvec85wvmz5jrd5b4xvr"
+   }
+  },
+  {
+   "word": "admin.pairing.approve",
+   "as": "admin",
+   "args": {
+    "request_id": "sz999e9zmj8zz7j7aad9hh8zfr"
+   },
+   "result": "refused",
+   "code": "not_found",
+   "note": "unknown, expired, denied or withdrawn"
+  },
+  {
+   "word": "admin.pairing.approve",
+   "as": "admin",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd"
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "auth.db could not be written (C-05)"
+  },
+  {
+   "word": "admin.pairing.approve",
+   "as": "admin",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "role": "owner"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.pairing.approve",
+   "as": "listener",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.pairing.deny",
+   "as": "admin",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd"
+   },
+   "result": "ok",
+   "data": {}
+  },
+  {
+   "word": "admin.pairing.deny",
+   "as": "admin",
+   "args": {
+    "request_id": "sz999e9zmj8zz7j7aad9hh8zfr"
+   },
+   "result": "refused",
+   "code": "not_found"
+  },
+  {
+   "word": "admin.pairing.deny",
+   "as": "admin",
+   "args": {},
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.pairing.deny",
+   "as": "listener",
+   "args": {
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd"
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.settings.get",
+   "as": "admin",
+   "args": {
+    "keys": [
+     "name",
+     "max_streams"
+    ]
+   },
+   "result": "ok",
+   "data": {
+    "values": {
+     "name": {
+      "value": "FIDENNE Core (NAS)",
+      "default": "FIDENNE Core",
+      "locked": false,
+      "restart_required": false
+     },
+     "max_streams": {
+      "value": 4,
+      "default": 4,
+      "locked": true,
+      "restart_required": false,
+      "env": "FIDENNE_MAX_STREAMS"
+     }
+    }
+   },
+   "note": "a locked key names the install setting (environment variable) that decides it"
+  },
+  {
+   "word": "admin.settings.get",
+   "as": "owner",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "values": {}
+   },
+   "note": "no keys = all keys (values elided here)"
+  },
+  {
+   "word": "admin.settings.get",
+   "as": "admin",
+   "args": {
+    "keys": [
+     "password"
+    ]
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "unknown key"
+  },
+  {
+   "word": "admin.settings.get",
+   "as": "admin",
+   "args": {
+    "keys": []
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.settings.get",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "owner",
+   "args": {
+    "values": {
+     "name": "가가가가가가가가가가가가가가가가가가가가가"
+    }
+   },
+   "result": "ok",
+   "data": {
+    "applied": [
+     "name"
+    ],
+    "restart_required": []
+   },
+   "note": "21 Hangul syllables = 63 bytes"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "name": "가가가가가가가가가가가가가가가가가가가가가가"
+    }
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "66 bytes: over the 63-byte DNS-SD limit"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    }
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "64 bytes"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "name": "Music shelf",
+     "status_page": false,
+     "rescan_interval_min": 0
+    }
+   },
+   "result": "ok",
+   "data": {
+    "applied": [
+     "name",
+     "status_page",
+     "rescan_interval_min"
+    ],
+    "restart_required": []
+   }
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "max_streams": 8
+    }
+   },
+   "result": "refused",
+   "code": "locked",
+   "note": "FIDENNE_MAX_STREAMS is set; nothing applied"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "bind_mode": "lan_only"
+    }
+   },
+   "result": "refused",
+   "code": "self_lockout",
+   "note": "caller is connected over Tailscale"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "max_streams": 17
+    }
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "rescan_interval_min": 3
+    }
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "0 or 5-10080"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "serving": false
+    }
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "serving is not a network setting"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {}
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "discovery": "on"
+    }
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "admin",
+   "args": {
+    "values": {
+     "max_streams": 3
+    }
+   },
+   "result": "refused",
+   "code": "busy",
+   "note": "settings.json could not be written; nothing applied"
+  },
+  {
+   "word": "admin.settings.set",
+   "as": "listener",
+   "args": {
+    "values": {
+     "name": "x"
+    }
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.diag.export",
+   "as": "admin",
+   "args": {},
+   "result": "accepted",
+   "data": {
+    "stream_ticket": "7jpfSuvaej_YS4y3jWrg9G5DwvDgyD5jnTEf_sIB51I",
+    "ticket_id": "gyzmeb2pa7sen801grqcrchztg",
+    "expires_in_sec": 30,
+    "stream_path": "/stream",
+    "kind": "diag"
+   }
+  },
+  {
+   "word": "admin.diag.export",
+   "as": "admin",
+   "args": {},
+   "result": "refused",
+   "code": "busy"
+  },
+  {
+   "word": "admin.diag.export",
+   "as": "admin",
+   "args": {},
+   "result": "refused",
+   "code": "busy_stream"
+  },
+  {
+   "word": "admin.diag.export",
+   "as": "admin",
+   "args": {
+    "path": "/tmp"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "admin.diag.export",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.backup.status",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "library": {
+     "last_ms": 1766300000000,
+     "count": 7
+    },
+    "auth": {
+     "last_ms": 1766300000000,
+     "count": 7
+    },
+    "settings": {
+     "last_ms": null,
+     "count": 0
+    },
+    "keep": 7
+   }
+  },
+  {
+   "word": "admin.backup.status",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "listener calls an admin word"
+  },
+  {
+   "word": "admin.backup.status",
+   "as": "unauth",
+   "args": {},
+   "result": "refused",
+   "code": "unauthenticated"
+  },
+  {
+   "word": "device.forget",
+   "as": "listener",
+   "args": {},
+   "result": "ok",
+   "data": {}
+  },
+  {
+   "word": "device.forget",
+   "as": "admin",
+   "args": {},
+   "result": "ok",
+   "data": {}
+  },
+  {
+   "word": "device.forget",
+   "as": "owner",
+   "args": {},
+   "result": "refused",
+   "code": "forbidden",
+   "note": "owner must transfer first"
+  },
+  {
+   "word": "device.forget",
+   "as": "listener",
+   "args": {},
+   "result": "refused",
+   "code": "busy",
+   "note": "auth.db write failed; the connection is closed anyway, the client reconnects and learns the outcome from auth"
+  },
+  {
+   "word": "device.forget",
+   "as": "listener",
+   "args": {
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "self only, no arguments"
+  },
+  {
+   "word": "device.forget",
+   "as": "unauth",
+   "args": {},
+   "result": "refused",
+   "code": "unauthenticated"
+  },
+  {
+   "word": "events.subscribe",
+   "as": "listener",
+   "args": {
+    "topics": [
+     "scan",
+     "health"
+    ]
+   },
+   "result": "ok",
+   "data": {
+    "topics": [
+     "scan",
+     "health"
+    ]
+   }
+  },
+  {
+   "word": "events.subscribe",
+   "as": "admin",
+   "args": {
+    "topics": [
+     "devices",
+     "pairing"
+    ]
+   },
+   "result": "ok",
+   "data": {
+    "topics": [
+     "scan",
+     "health",
+     "devices",
+     "pairing"
+    ]
+   }
+  },
+  {
+   "word": "events.subscribe",
+   "as": "listener",
+   "args": {
+    "topics": [
+     "pairing"
+    ]
+   },
+   "result": "refused",
+   "code": "forbidden",
+   "note": "admin-only topic"
+  },
+  {
+   "word": "events.subscribe",
+   "as": "listener",
+   "args": {
+    "topics": [
+     "weather"
+    ]
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "events.subscribe",
+   "as": "listener",
+   "args": {
+    "topics": []
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  },
+  {
+   "word": "events.subscribe",
+   "as": "listener",
+   "args": {
+    "topics": [
+     "scan",
+     "scan"
+    ]
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true,
+   "note": "duplicates"
+  },
+  {
+   "word": "events.unsubscribe",
+   "as": "listener",
+   "args": {},
+   "result": "ok",
+   "data": {
+    "topics": []
+   }
+  },
+  {
+   "word": "events.unsubscribe",
+   "as": "listener",
+   "args": {
+    "topics": [
+     "scan"
+    ]
+   },
+   "result": "ok",
+   "data": {
+    "topics": [
+     "health"
+    ]
+   }
+  },
+  {
+   "word": "events.unsubscribe",
+   "as": "listener",
+   "args": {
+    "topics": "scan"
+   },
+   "result": "refused",
+   "code": "bad_request",
+   "schema_violation": true
+  }
+ ]
+}

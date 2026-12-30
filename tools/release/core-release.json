@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "base_image": "ubuntu:24.04",
+  "base_digest": {
+    "amd64": "sha256:2cdbdced2e493da98397988c0b9d4da21e8d4e4294a9bda51ee17d2df95e246a",
+    "arm64": "sha256:90aa95dc2dc1c90f4757324b71c82f19bcafc69e46b22ac44fa3aeef7541a563"
+  },
+  "apt_snapshot": "",
+  "arches": ["amd64", "arm64"]
+}

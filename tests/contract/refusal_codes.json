@@ -1,0 +1,173 @@
+{
+ "contract": "fidenne-core.1",
+ "version": "1.1",
+ "kind": "refusal_codes",
+ "rule": "append-only; clients show unknown codes as a generic failure",
+ "codes": [
+  {
+   "code": "bad_request",
+   "since": "1.0",
+   "meaning": "malformed message or argument schema violation"
+  },
+  {
+   "code": "unknown_command",
+   "since": "1.0",
+   "meaning": "unknown command (also: a pre-auth word sent inside a session)"
+  },
+  {
+   "code": "rate_limited",
+   "since": "1.0",
+   "meaning": "rate limit"
+  },
+  {
+   "code": "unauthenticated",
+   "since": "1.0",
+   "meaning": "authentication needed, or a proof/signature is wrong"
+  },
+  {
+   "code": "revoked",
+   "since": "1.0",
+   "meaning": "device revoked"
+  },
+  {
+   "code": "busy_session",
+   "since": "1.0",
+   "meaning": "control session cap"
+  },
+  {
+   "code": "not_lan",
+   "since": "1.0",
+   "meaning": "source address class not allowed"
+  },
+  {
+   "code": "pairing_closed",
+   "since": "1.0",
+   "meaning": "no pairing window"
+  },
+  {
+   "code": "pairing_locked",
+   "since": "1.0",
+   "meaning": "locked after wrong proofs"
+  },
+  {
+   "code": "busy",
+   "since": "1.0",
+   "meaning": "temporarily unable (queue full, operation already running)"
+  },
+  {
+   "code": "not_found",
+   "since": "1.0",
+   "meaning": "target does not exist"
+  },
+  {
+   "code": "offline",
+   "since": "1.0",
+   "meaning": "root offline"
+  },
+  {
+   "code": "changed",
+   "since": "1.0",
+   "meaning": "file differs from the index"
+  },
+  {
+   "code": "too_large",
+   "since": "1.0",
+   "meaning": "size or count limit"
+  },
+  {
+   "code": "unsupported",
+   "since": "1.0",
+   "meaning": "unsupported request"
+  },
+  {
+   "code": "busy_stream",
+   "since": "1.0",
+   "meaning": "stream cap"
+  },
+  {
+   "code": "busy_transcode",
+   "since": "1.0",
+   "meaning": "transcode cap"
+  },
+  {
+   "code": "corrupt",
+   "since": "1.0",
+   "meaning": "tier decision: corrupt file"
+  },
+  {
+   "code": "dsd",
+   "since": "1.0",
+   "meaning": "tier decision: DSD source"
+  },
+  {
+   "code": "sample_rate_too_low",
+   "since": "1.0",
+   "meaning": "tier decision: below 44.1 kHz"
+  },
+  {
+   "code": "channels",
+   "since": "1.0",
+   "meaning": "tier decision: more than 2 channels"
+  },
+  {
+   "code": "needs_conversion",
+   "since": "1.0",
+   "meaning": "tier decision: floating-point PCM"
+  },
+  {
+   "code": "forbidden",
+   "since": "1.1",
+   "meaning": "caller role too low, or owner protection"
+  },
+  {
+   "code": "exists",
+   "since": "1.1",
+   "meaning": "root already present"
+  },
+  {
+   "code": "overlaps",
+   "since": "1.1",
+   "meaning": "root is an ancestor or descendant of an existing root"
+  },
+  {
+   "code": "unreadable",
+   "since": "1.1",
+   "meaning": "no read permission"
+  },
+  {
+   "code": "outside_base",
+   "since": "1.1",
+   "meaning": "outside the detection base"
+  },
+  {
+   "code": "limit",
+   "since": "1.1",
+   "meaning": "32-root limit"
+  },
+  {
+   "code": "locked",
+   "since": "1.1",
+   "meaning": "setting or folders fixed by environment variables"
+  },
+  {
+   "code": "self_lockout",
+   "since": "1.1",
+   "meaning": "the change would cut the caller's own connection"
+  },
+  {
+   "code": "not_claimed",
+   "since": "1.1",
+   "meaning": "no owner yet: approval pairing impossible, claim first"
+  },
+  {
+   "code": "denied",
+   "since": "1.1",
+   "meaning": "an admin denied the request"
+  },
+  {
+   "code": "expired",
+   "since": "1.1",
+   "meaning": "approval request expired"
+  }
+ ]
+}

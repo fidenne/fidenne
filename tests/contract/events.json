@@ -1,0 +1,394 @@
+{
+ "contract": "fidenne-core.1",
+ "version": "1.1",
+ "kind": "events",
+ "topics": {
+  "scan": {
+   "min_role": "listener",
+   "kind": "state",
+   "data_keys": [
+    "root_id",
+    "phase",
+    "files_seen",
+    "files_done",
+    "errors",
+    "percent"
+   ],
+   "enums": {
+    "phase": [
+     "detect",
+     "walk",
+     "parse",
+     "index",
+     "done",
+     "failed",
+     "cancelled"
+    ]
+   }
+  },
+  "health": {
+   "min_role": "listener",
+   "kind": "state",
+   "data_keys": [
+    "warnings",
+    "scanning",
+    "roots_online",
+    "roots_offline",
+    "active_streams"
+   ]
+  },
+  "devices": {
+   "min_role": "admin",
+   "kind": "occurrence",
+   "data_keys": [
+    "change",
+    "device_id"
+   ],
+   "enums": {
+    "change": [
+     "paired",
+     "renamed",
+     "role_changed",
+     "revoked",
+     "online",
+     "offline"
+    ]
+   }
+  },
+  "pairing": {
+   "min_role": "admin",
+   "kind": "occurrence",
+   "data_keys": [
+    "change"
+   ],
+   "enums": {
+    "change": [
+     "requested",
+     "approved",
+     "denied",
+     "expired",
+     "withdrawn",
+     "dropped",
+     "window_opened",
+     "window_closed"
+    ]
+   },
+   "requested_keys": [
+    "request_id",
+    "name",
+    "platform",
+    "sas",
+    "peer_class",
+    "expires_in_sec"
+   ],
+   "dropped_keys": [
+    "request_id",
+    "reason"
+   ],
+   "dropped_reasons": [
+    "reveal_timeout",
+    "bad_reveal",
+    "connection_closed"
+   ],
+   "peer_classes": [
+    "lan",
+    "tailscale"
+   ]
+  }
+ },
+ "limits": {
+  "per_topic_per_sec": 2,
+  "occurrence_queue": 32
+ },
+ "frames": [
+  {
+   "type": "event",
+   "topic": "scan",
+   "seq": 1,
+   "lost": 0,
+   "data": {
+    "root_id": "0ggjpnsdearrp7xe8yxbxnq4p6",
+    "phase": "parse",
+    "files_seen": 1200,
+    "files_done": 800,
+    "errors": 0,
+    "percent": 66
+   }
+  },
+  {
+   "type": "event",
+   "topic": "scan",
+   "seq": 2,
+   "lost": 0,
+   "data": {
+    "root_id": null,
+    "phase": "done",
+    "files_seen": 1200,
+    "files_done": 1200,
+    "errors": 3,
+    "percent": 100
+   }
+  },
+  {
+   "type": "event",
+   "topic": "health",
+   "seq": 3,
+   "lost": 0,
+   "data": {
+    "warnings": [
+     "disk_low"
+    ],
+    "scanning": false,
+    "roots_online": 2,
+    "roots_offline": 0,
+    "active_streams": 1
+   }
+  },
+  {
+   "type": "event",
+   "topic": "devices",
+   "seq": 4,
+   "lost": 2,
+   "data": {
+    "change": "revoked",
+    "device_id": "mgv4j81g0p579gqhwpm80zhfsx"
+   }
+  },
+  {
+   "type": "event",
+   "topic": "pairing",
+   "seq": 5,
+   "lost": 0,
+   "data": {
+    "change": "requested",
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+    "name": "Galaxy S26",
+    "platform": "android",
+    "sas": "064104",
+    "peer_class": "lan",
+    "expires_in_sec": 120
+   }
+  },
+  {
+   "type": "event",
+   "topic": "pairing",
+   "seq": 6,
+   "lost": 0,
+   "data": {
+    "change": "approved",
+    "request_id": "fk2gkm41wed9h22qsf6fg959qd"
+   }
+  },
+  {
+   "type": "event",
+   "topic": "pairing",
+   "seq": 7,
+   "lost": 0,
+   "data": {
+    "change": "dropped",
+    "request_id": "3456k30c8tk66vh1fgg94088rx",
+    "reason": "reveal_timeout"
+   }
+  },
+  {
+   "type": "event",
+   "topic": "pairing",
+   "seq": 8,
+   "lost": 0,
+   "data": {
+    "change": "window_opened"
+   }
+  }
+ ],
+ "invalid_frames": [
+  {
+   "frame": {
+    "type": "event",
+    "id": 0,
+    "topic": "scan",
+    "seq": 1,
+    "lost": 0,
+    "data": {
+     "root_id": null,
+     "phase": "done",
+     "files_seen": 0,
+     "files_done": 0,
+     "errors": 0,
+     "percent": null
+    }
+   },
+   "why": "events never carry id"
+  },
+  {
+   "frame": {
+    "type": "event",
+    "topic": "weather",
+    "seq": 1,
+    "lost": 0,
+    "data": {}
+   },
+   "why": "unknown topic"
+  },
+  {
+   "frame": {
+    "type": "event",
+    "topic": "devices",
+    "seq": 0,
+    "lost": 0,
+    "data": {
+     "change": "paired",
+     "device_id": "mgv4j81g0p579gqhwpm80zhfsx"
+    }
+   },
+   "why": "seq starts at 1"
+  },
+  {
+   "frame": {
+    "type": "event",
+    "topic": "devices",
+    "seq": 3,
+    "lost": 0,
+    "data": {
+     "change": "paired"
+    }
+   },
+   "why": "device_id missing"
+  },
+  {
+   "frame": {
+    "type": "event",
+    "topic": "pairing",
+    "seq": 3,
+    "lost": 0,
+    "data": {
+     "change": "requested",
+     "request_id": "fk2gkm41wed9h22qsf6fg959qd"
+    }
+   },
+   "why": "requested needs name, platform, sas, peer_class, expires_in_sec"
+  },
+  {
+   "frame": {
+    "type": "event",
+    "topic": "pairing",
+    "seq": 3,
+    "lost": 0,
+    "data": {
+     "change": "dropped",
+     "request_id": "3456k30c8tk66vh1fgg94088rx"
+    }
+   },
+   "why": "dropped needs a reason"
+  },
+  {
+   "frame": {
+    "type": "event",
+    "topic": "pairing",
+    "seq": 3,
+    "lost": 0,
+    "data": {
+     "change": "dropped",
+     "request_id": "3456k30c8tk66vh1fgg94088rx",
+     "reason": "bored"
+    }
+   },
+   "why": "unknown dropped reason"
+  },
+  {
+   "frame": {
+    "type": "event",
+    "topic": "pairing",
+    "seq": 3,
+    "lost": 0,
+    "data": {
+     "change": "requested",
+     "request_id": "fk2gkm41wed9h22qsf6fg959qd",
+     "name": "x",
+     "platform": "ios",
+     "sas": "000001",
+     "peer_class": "other",
+     "expires_in_sec": 120
+    }
+   },
+   "why": "peer_class other can never request"
+  },
+  {
+   "frame": {
+    "type": "event",
+    "topic": "scan",
+    "seq": 3,
+    "lost": -1,
+    "data": {
+     "root_id": null,
+     "phase": "walk",
+     "files_seen": 0,
+     "files_done": 0,
+     "errors": 0,
+     "percent": null
+    }
+   },
+   "why": "lost is never negative"
+  }
+ ],
+ "unknown_value_frames": {
+  "rule": "enum values in events are open: a v1.1 Core never emits these, but a client that meets one drops the push, counts it and keeps the session; only a broken frame (seq, lost, data shape) ends it",
+  "frames": [
+   {
+    "frame": {
+     "type": "event",
+     "topic": "pairing",
+     "seq": 1,
+     "lost": 0,
+     "data": {
+      "change": "window_extended"
+     }
+    },
+    "why": "unknown pairing change"
+   },
+   {
+    "frame": {
+     "type": "event",
+     "topic": "scan",
+     "seq": 1,
+     "lost": 0,
+     "data": {
+      "root_id": null,
+      "phase": "paused",
+      "files_seen": 10,
+      "files_done": 2,
+      "errors": 0,
+      "percent": 20
+     }
+    },
+    "why": "unknown scan phase"
+   },
+   {
+    "frame": {
+     "type": "event",
+     "topic": "devices",
+     "seq": 1,
+     "lost": 0,
+     "data": {
+      "change": "moved",
+      "device_id": "mgv4j81g0p579gqhwpm80zhfsx"
+     }
+    },
+    "why": "unknown devices change"
+   },
+   {
+    "frame": {
+     "type": "event",
+     "topic": "pairing",
+     "seq": 1,
+     "lost": 0,
+     "data": {
+      "change": "dropped",
+      "request_id": "3456k30c8tk66vh1fgg94088rx",
+      "reason": "bored"
+     }
+    },
+    "why": "unknown dropped reason"
+   }
+  ]
+ }
+}

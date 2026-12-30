@@ -1,0 +1,23 @@
+# Example: docker compose -f docker/compose.yaml up -d
+# Then watch the log for the claim code: docker logs fidenne-core
+services:
+  fidenne-core:
+    image: fidenne-core:0.2.0
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: fidenne-core
+    network_mode: host          # sees LAN and Tailscale interfaces; binds no wildcard
+    restart: unless-stopped
+    volumes:
+      - ./config:/config
+      # Read-only music folder: the Core only offers folders it finds music in here,
+      # and an admin may pick other folders. Mount less if you want to expose less.
+      - /path/to/music:/nas/music:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, DAC_READ_SEARCH]
+    security_opt:
+      - no-new-privileges:true

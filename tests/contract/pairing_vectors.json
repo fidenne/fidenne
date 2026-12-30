@@ -1,0 +1,372 @@
+{
+ "contract": "fidenne-core.1",
+ "version": "1.1",
+ "kind": "pairing_vectors",
+ "labels": {
+  "pair_client": "fidenne-pair-c1",
+  "pair_server": "fidenne-pair-s1",
+  "sas_commit": "fidenne-sas-c1",
+  "sas": "fidenne-sas-v1",
+  "approve_server": "fidenne-pair-s2",
+  "request_sig": "fidenne-pair-r1"
+ },
+ "formulas": {
+  "code_normalize": "drop '-' and ' ', upper-case, I/L->1, O->0; then exactly 12 chars of 0-9A-Z without U",
+  "pair_proof": "HMAC-SHA256(key=normalized code, 'fidenne-pair-c1' || exporter || device_pub_der)",
+  "pair_server_proof": "HMAC-SHA256(key=normalized code, 'fidenne-pair-s1' || exporter || core_id_ascii || device_id_ascii)",
+  "commit": "SHA-256('fidenne-sas-c1' || device_nonce)",
+  "sas_key": "HMAC-SHA256(key=exporter, 'fidenne-sas-v1' || core_id_ascii || device_pub_der || device_nonce || core_nonce)",
+  "sas": "uint64_be(sas_key[0..8]) mod 1000000, zero-padded to 6 digits; display 'ddd ddd'",
+  "approve_server_proof": "HMAC-SHA256(key=sas_key, 'fidenne-pair-s2' || exporter || core_id_ascii || device_id_ascii)",
+  "request_sig_msg": "'fidenne-pair-r1' || exporter || core_id_ascii || device_nonce (signed ECDSA-P256-SHA256, DER)"
+ },
+ "note": "device_pub_der uses a real P-256 SPKI prefix with a synthetic point; these formulas never validate the point",
+ "code_normalize": [
+  {
+   "in": "7KQ2-MX4P-9TRB",
+   "out": "7KQ2MX4P9TRB"
+  },
+  {
+   "in": "7kq2 mx4p 9trb",
+   "out": "7KQ2MX4P9TRB"
+  },
+  {
+   "in": "ab1o-ilxz-0000",
+   "out": "AB1011XZ0000"
+  },
+  {
+   "in": "7KQ2-MX4P-9TRU",
+   "out": null
+  },
+  {
+   "in": "7KQ2-MX4P-9TR",
+   "out": null
+  },
+  {
+   "in": "7KQ2_MX4P_9TRB",
+   "out": null
+  },
+  {
+   "in": "7KQ2-MX4P-9TRB-0",
+   "out": null
+  }
+ ],
+ "pair": [
+  {
+   "name": "pair-a",
+   "typed_code": "7KQ2-MX4P-9TRB",
+   "normalized_code": "7KQ2MX4P9TRB",
+   "exporter_hex": "183b6455d3642b737e18f8d68e30b5c064111d8b49c067b72d1ff1015ead0cbf",
+   "core_id": "a613a529ea3a35412f1492e0676f356179e191d950169f44f95f395398bca6f9",
+   "device_pub_der_hex": "3059301306072a8648ce3d020106082a8648ce3d030107034200045c1f3e87398c65fd834d1b65fad6a62f0d9308e0518b41d4ae669878214211c8ee12b0135e49c300a3cee808924210e17b34cfa537bd6b2f6baee3cf5d9e459e",
+   "device_id": "3wtgs7rx0rmn86cmbnbvd6wp1v",
+   "proof_b64url": "DnjCx584eprd6l-RfIPl9CXPevw4g9Bu687ycJyNGzc",
+   "server_proof_b64url": "EN8gaWCehAv8Bm9MjIEHMypdLVJn0_6DV_RB4Kl8kRc"
+  },
+  {
+   "name": "pair-b",
+   "typed_code": "7kq2 mx4p 9trb",
+   "normalized_code": "7KQ2MX4P9TRB",
+   "exporter_hex": "7f155e682e7dfc9d24e8f377575973abba9e7d3ec26a1c21c704d48ed585ff23",
+   "core_id": "bd65825de0ad5277d70f72ceff3ad3db44b7ac490f8d0dce87c48febb6fe87ce",
+   "device_pub_der_hex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004e36a749fdd7557fa2fe9fbb11fc94bddec70c37bcf1702b378b5963a25a118a405e20bc423134c72784d74b0b847233bb742be871ffcca621504c94a6a9397e9",
+   "device_id": "7jn7cnmgmd62s42cp0gammefsn",
+   "proof_b64url": "ABY-Nxwx1N4Wd6RvOqWimhs3ngAIUz4p3LPxvpK__bI",
+   "server_proof_b64url": "xUI47yXgW-xYiavup6QOCINduJUR4iWkLIa8XA2d0xA"
+  },
+  {
+   "name": "pair-c",
+   "typed_code": "ab1o-ilxz-0000",
+   "normalized_code": "AB1011XZ0000",
+   "exporter_hex": "2eeb15f7ad0fee85c0ec32482452abc54c9d350d2f62b554d10759f72fc65c17",
+   "core_id": "e1b46251ec5eec9b6d4589d70ab405af9bda3c976781bf01918fa3e5a9069d70",
+   "device_pub_der_hex": "3059301306072a8648ce3d020106082a8648ce3d0301070342000481db1c766a1a1f84b6f1e35bca4aa8dcf95bcd618517a2f378ca6f7b92457925fed10cffaea238ebe9c2a97cbbf72c5199cd1024955d6540d6cc36c1ca0cba80",
+   "device_id": "x0msa8gm7z9ngtxcjcta0n0awh",
+   "proof_b64url": "skKotmSUGMNZwFFNj8wlu7KXxogit9a6CPCsQvoUKv4",
+   "server_proof_b64url": "HKpYqH-YUbCosXmCMIpImEZ8M87hyqK2GSvtAxjfbwU"
+  }
+ ],
+ "sas": [
+  {
+   "name": "sas-a",
+   "exporter_hex": "7ed718c5bf98778e65cbef787ccc99003c1331bc45f6d740fcc2015df6c9c3e2",
+   "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+   "device_pub_der_hex": "3059301306072a8648ce3d020106082a8648ce3d030107034200043f0e9607f32d428bd05799686d2c4e049eff0091d037356add4d615ff08690f78a7b2cb29579dbfa40a76621d1621564b59a9b465354878622211810fbf2c03b",
+   "device_nonce_hex": "8c912162cf414dc28a2ad8d225c7821dd63ad73c91f841cb17e0c5feec3db0d5",
+   "core_nonce_hex": "f11b0b347fe10eafae8e230e96b7bbdbfbae0bfe7861955b5bffbd6922c6db4a",
+   "device_id": "0dgtfzpvec85wvmz5jrd5b4xvr",
+   "commit_b64url": "LpfzYMh2CaCN1V_AosCR3YzuSg1tUQ2RAwRQDiKnzDs",
+   "sas_key_hex": "1a5282a32cb9f2e8c2a4b89fe249f783b81eafd4c9cabf9e3dfae1b365bce2cb",
+   "sas": "064104",
+   "sas_display": "064 104",
+   "server_proof_b64url": "SjEKiwhvrm1fFLikIrk725TqtMCYiVYeTn5VtHlbLl4",
+   "request_sig_msg_hex": "666964656e6e652d706169722d72317ed718c5bf98778e65cbef787ccc99003c1331bc45f6d740fcc2015df6c9c3e2626337666132333635396534663332386330386463326237353837666530393264353435616635653036363139393634373137343131613332613330356334328c912162cf414dc28a2ad8d225c7821dd63ad73c91f841cb17e0c5feec3db0d5"
+  },
+  {
+   "name": "sas-b",
+   "exporter_hex": "32835058f5c411306b25bc733399f3e6e09aea240fcda98fa88e40c4f3ba84d0",
+   "core_id": "b3a6aef245c2149ead63a5b183b7c039c37a3943d2f0708bf6ee9f1039202e2d",
+   "device_pub_der_hex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004e1fa1f37b658eb747e6a4e98273d429b0896cb8c061aa5e429ed4cede7c7f64bb518847bc8cc043f6fd75191087b7c9e75df5547efc202ba18bcfd8d0ecc6d66",
+   "device_nonce_hex": "5f249f9d5cbd47829fa45c7145cd223344f3b9d55d26b5acffc7b7a05d0cf1e3",
+   "core_nonce_hex": "10327e79a232aad283c2475e068957dbcf0c5fbeb537bb7db60d0086b66675f7",
+   "device_id": "wbgeqvsjkb4cxyxqm1gv8gfnj0",
+   "commit_b64url": "hDabx8VdgyAkjeQUX1o8ahFKvOf9NHnsyHZbgHqMc_k",
+   "sas_key_hex": "4ce6ce5f7b2d0e07b026308183ac2f3fffd66be4c2ee69a1b493eed9380cf1ec",
+   "sas": "739271",
+   "sas_display": "739 271",
+   "server_proof_b64url": "l-JoPspCwSAE9nMBv9jMFKyDgAh-M16HI7HVtMAfq_0",
+   "request_sig_msg_hex": "666964656e6e652d706169722d723132835058f5c411306b25bc733399f3e6e09aea240fcda98fa88e40c4f3ba84d0623361366165663234356332313439656164363361356231383362376330333963333761333934336432663037303862663665653966313033393230326532645f249f9d5cbd47829fa45c7145cd223344f3b9d55d26b5acffc7b7a05d0cf1e3"
+  },
+  {
+   "name": "sas-c",
+   "exporter_hex": "ce3a07fddacfc021a30cf921c4da823ddd6ce1f601f75531ca1ee7d421c56542",
+   "core_id": "a958330b012f1fba4be30a63492fe488c6b23041c5a99ab284d75caac79f421d",
+   "device_pub_der_hex": "3059301306072a8648ce3d020106082a8648ce3d030107034200048580f19ab6f5ca92b73f866cdaa6fe21138a615a3a55ca2d53ef463800f5f4b17e7db22e2149b0f9ad405a9cb9344e6957138316f2c22e3c1e8dc615ba6e0e17",
+   "device_nonce_hex": "6aaf2ef5993b5faeaa5148d57854b940be7dce60396dda934e25136180fd7e42",
+   "core_nonce_hex": "993e4367e35fb173ed076d8c0fa9bed2e569072a97d99a0308102a803fe37b0d",
+   "device_id": "xcme1p279wcesk53n264xd8v78",
+   "commit_b64url": "Oe_xYqpsuUYccr4LhkHvpVvaYe1sZC9xtDJh9WNUK0E",
+   "sas_key_hex": "230a08739c02488b03b7b1b000b17b889463d68c7222c3af7c372282dcf95c1e",
+   "sas": "240907",
+   "sas_display": "240 907",
+   "server_proof_b64url": "jj0JmtC0jxGwOgtEfX97fNx_bWPvj6hbuYnVOGtM7WA",
+   "request_sig_msg_hex": "666964656e6e652d706169722d7231ce3a07fddacfc021a30cf921c4da823ddd6ce1f601f75531ca1ee7d421c56542613935383333306230313266316662613462653330613633343932666534383863366232333034316335613939616232383464373563616163373966343231646aaf2ef5993b5faeaa5148d57854b940be7dce60396dda934e25136180fd7e42"
+  }
+ ],
+ "claim_lockout": {
+  "fails_per_lock": 3,
+  "backoff_sec": [
+   60,
+   120,
+   240,
+   480,
+   900,
+   900,
+   900
+  ],
+  "global_fail_cap": 10000,
+  "rule": "failures counted per source key; the n-th lock of a source lasts min(60*2^(n-1), 900) s; the claim window closes only at the global cap",
+  "source_keys": [
+   {
+    "addr": "192.0.2.7",
+    "key": "v4:c0000207"
+   },
+   {
+    "addr": "198.51.100.200",
+    "key": "v4:c63364c8"
+   },
+   {
+    "addr": "2001:db8:1:2:3:4:5:6",
+    "key": "v6:20010db800010002"
+   },
+   {
+    "addr": "2001:db8:1:2:ffff::1",
+    "key": "v6:20010db800010002",
+    "note": "same /64 = same key"
+   },
+   {
+    "addr": "2001:db8:1:3::1",
+    "key": "v6:20010db800010003"
+   },
+   {
+    "addr": "::ffff:192.0.2.7",
+    "key": "v4:c0000207",
+    "note": "IPv4-mapped IPv6 counts as the IPv4 address"
+   }
+  ]
+ },
+ "approval_limits": {
+  "open_requests_max": 3,
+  "counts_unrevealed": true,
+  "reveal_deadline_sec": 10,
+  "per_source_open": 1,
+  "per_source_per_10min": 6,
+  "deny_cooldown_sec": 600,
+  "expiry_sec": 120,
+  "per_pairing_mitm_bound": "3e-6"
+ },
+ "peer_class": {
+  "rule": "lan: listener and source both in private LAN ranges (fd7a:115c:a1e0::/48 excluded); tailscale: listener on a tailscale interface with a 100.64/10 or fd7a:115c:a1e0::/48 address and source in the same tailscale range; else other",
+  "cases": [
+   {
+    "listener": "192.168.1.10",
+    "iface": "ethernet",
+    "source": "192.168.1.20",
+    "class": "lan"
+   },
+   {
+    "listener": "10.0.0.5",
+    "iface": "ethernet",
+    "source": "172.16.4.9",
+    "class": "lan"
+   },
+   {
+    "listener": "fd12:3456::1",
+    "iface": "ethernet",
+    "source": "fd12:3456::9",
+    "class": "lan"
+   },
+   {
+    "listener": "100.101.102.103",
+    "iface": "tailscale",
+    "source": "100.64.0.7",
+    "class": "tailscale"
+   },
+   {
+    "listener": "fd7a:115c:a1e0::1",
+    "iface": "tailscale",
+    "source": "fd7a:115c:a1e0::2",
+    "class": "tailscale"
+   },
+   {
+    "listener": "192.168.1.10",
+    "iface": "ethernet",
+    "source": "100.64.0.7",
+    "class": "other",
+    "note": "CGNAT source on a LAN listener"
+   },
+   {
+    "listener": "100.101.102.103",
+    "iface": "ethernet",
+    "source": "100.64.0.7",
+    "class": "other",
+    "note": "100.64/10 on a non-tailscale interface (never bound)"
+   },
+   {
+    "listener": "100.101.102.103",
+    "iface": "tailscale",
+    "source": "192.168.1.20",
+    "class": "other"
+   },
+   {
+    "listener": "192.168.1.10",
+    "iface": "ethernet",
+    "source": "fd7a:115c:a1e0::2",
+    "class": "other"
+   },
+   {
+    "listener": "192.168.1.10",
+    "iface": "ethernet",
+    "source": "198.51.100.7",
+    "class": "other",
+    "note": "public source (port forward)"
+   },
+   {
+    "listener": "fd7a:115c:a1e0::1",
+    "iface": "ethernet",
+    "source": "fd7a:115c:a1e0::2",
+    "class": "other"
+   }
+  ],
+  "allowed": {
+   "pair": [
+    "lan"
+   ],
+   "claim": [
+    "lan"
+   ],
+   "pair.request": [
+    "lan",
+    "tailscale"
+   ]
+  }
+ },
+ "format_cases": [
+  {
+   "format": "p256spki",
+   "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEy1kbIPz0QV19xnSt8oF5Yovx4Iteeip1ChOSNhXi_-gWoHRe4qlLk0MiSiZ7efC5Q4OiqyZhXfBGPGRDp0U01A",
+   "valid": true
+  },
+  {
+   "format": "p256spki",
+   "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE7QGR-9rR4GfJVq1ZHekm7fnv6vA2OW9zrFkjHyTJGtGDhlFwTEMxAmM3HXMOXv1Ti3xEBCisht-XmIrzWE4V",
+   "valid": false
+  },
+  {
+   "format": "p256spki",
+   "value": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgJBsuRVkj9AmtNytE6YkL3dVjWeHucgOKQqbKhvYylBfw",
+   "valid": false
+  },
+  {
+   "format": "name",
+   "value": "Galaxy S26",
+   "valid": true
+  },
+  {
+   "format": "name",
+   "value": "서재 PC",
+   "valid": true
+  },
+  {
+   "format": "name",
+   "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "valid": true
+  },
+  {
+   "format": "name",
+   "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "valid": false
+  },
+  {
+   "format": "name",
+   "value": "ab",
+   "valid": false
+  },
+  {
+   "format": "name",
+   "value": "a​b",
+   "valid": false
+  },
+  {
+   "format": "name",
+   "value": "a‮b",
+   "valid": false
+  },
+  {
+   "format": "name",
+   "value": "a⁧b",
+   "valid": false
+  },
+  {
+   "format": "name",
+   "value": "a﻿b",
+   "valid": false
+  },
+  {
+   "format": "name",
+   "value": "a b",
+   "valid": false
+  },
+  {
+   "format": "name",
+   "value": "a­b",
+   "valid": false,
+   "note": "soft hyphen is Cf"
+  },
+  {
+   "format": "name",
+   "value": "é",
+   "valid": false
+  },
+  {
+   "format": "core_name",
+   "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "valid": true
+  },
+  {
+   "format": "core_name",
+   "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "valid": false
+  },
+  {
+   "format": "core_name",
+   "value": "가가가가가가가가가가가가가가가가가가가가가",
+   "valid": true
+  },
+  {
+   "format": "core_name",
+   "value": "가가가가가가가가가가가가가가가가가가가가가가",
+   "valid": false
+  }
+ ]
+}

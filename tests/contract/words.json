@@ -1,0 +1,1224 @@
+{
+ "contract": "fidenne-core.1",
+ "version": "1.1",
+ "kind": "words",
+ "roles": [
+  "none",
+  "listener",
+  "admin",
+  "owner"
+ ],
+ "callers": [
+  "unauth",
+  "listener",
+  "admin",
+  "owner"
+ ],
+ "features": [
+  "core.1",
+  "admin.1",
+  "events.1",
+  "claim.1",
+  "pair.approve.1",
+  "discovery.1",
+  "status_page.1"
+ ],
+ "common_refusals": {
+  "pre_auth": [
+   "bad_request",
+   "unknown_command"
+  ],
+  "session": [
+   "bad_request",
+   "rate_limited",
+   "revoked",
+   "unauthenticated"
+  ],
+  "admin_role": [
+   "forbidden"
+  ]
+ },
+ "check_order": [
+  "unauthenticated (session word before auth)",
+  "unknown_command (pre-auth word inside a session)",
+  "rate_limited",
+  "unknown_command",
+  "bad_request (schema)",
+  "ticket rate",
+  "revoked",
+  "forbidden (role)",
+  "word-specific"
+ ],
+ "arg_types": {
+  "str": "UTF-8 string, max_bytes (default 512)",
+  "int": "JSON integer, optional min/max",
+  "bool": "JSON true/false",
+  "str_list": "array of strings: enum, min_items, max_items, unique",
+  "object": "of=settings: 1+ keys from settings, each value per its schema"
+ },
+ "formats": {
+  "id26": "26 chars of 0-9a-hjkmnp-tv-z",
+  "hex64": "64 lowercase hex",
+  "b64url": "non-empty unpadded base64url",
+  "b64url32": "unpadded base64url of exactly 32 bytes",
+  "p256spki": "unpadded base64url of exactly 91 bytes starting with 3059301306072a8648ce3d020106082a8648ce3d03010703420004 (uncompressed P-256 SPKI DER)",
+  "name": "valid UTF-8, NFC, 1-64 code points, no code point of general category Cc, Cf, Zl or Zp (C0/C1 controls, U+200B-200F, U+202A-202E, U+2066-2069, U+FEFF ...; Unicode version not fixed: the server check is authoritative, clients pre-check best effort)",
+  "core_name": "name rules and at most 63 UTF-8 bytes (DNS-SD instance name limit)"
+ },
+ "settings": {
+  "name": {
+   "type": "str",
+   "format": "core_name",
+   "default_headless": "FIDENNE Core",
+   "default_app": "FIDENNE Core",
+   "restart_required": false
+  },
+  "bind_mode": {
+   "type": "str",
+   "enum": [
+    "lan_and_tailscale",
+    "lan_only"
+   ],
+   "default_headless": "lan_and_tailscale",
+   "default_app": "lan_and_tailscale",
+   "restart_required": false
+  },
+  "discovery": {
+   "type": "bool",
+   "default_headless": true,
+   "default_app": false,
+   "restart_required": false
+  },
+  "status_page": {
+   "type": "bool",
+   "default_headless": true,
+   "default_app": false,
+   "restart_required": false
+  },
+  "max_streams": {
+   "type": "int",
+   "min": 1,
+   "max": 16,
+   "default_headless": 4,
+   "default_app": 2,
+   "restart_required": false
+  },
+  "max_transcodes": {
+   "type": "int",
+   "min": 1,
+   "max": 8,
+   "default_headless": 2,
+   "default_app": 1,
+   "restart_required": false
+  },
+  "rescan_interval_min": {
+   "type": "int",
+   "min": 0,
+   "max": 10080,
+   "not_between": [
+    1,
+    4
+   ],
+   "default_headless": 360,
+   "default_app": 360,
+   "restart_required": false
+  },
+  "art_cache_mb": {
+   "type": "int",
+   "min": 16,
+   "max": 4096,
+   "default_headless": 512,
+   "default_app": 512,
+   "restart_required": false
+  }
+ },
+ "words": [
+  {
+   "name": "pair",
+   "plane": "pre_auth",
+   "min_role": "none",
+   "feature": "core.1",
+   "args": {
+    "device_pub": {
+     "type": "str",
+     "required": true,
+     "format": "b64url"
+    },
+    "proof": {
+     "type": "str",
+     "required": true,
+     "format": "b64url"
+    },
+    "name": {
+     "type": "str",
+     "required": false,
+     "format": "name"
+    },
+    "platform": {
+     "type": "str",
+     "required": false,
+     "enum": [
+      "windows",
+      "macos",
+      "linux",
+      "ios",
+      "ipados",
+      "android"
+     ]
+    }
+   },
+   "refusals": [
+    "not_lan",
+    "pairing_closed",
+    "pairing_locked",
+    "unauthenticated",
+    "busy"
+   ],
+   "refusal_data": {
+    "pairing_locked": {
+     "retry_after_sec": {
+      "type": "int",
+      "min": 1,
+      "max": 900,
+      "optional_data": true
+     }
+    }
+   },
+   "reply_keys": {
+    "ok": [
+     "device_id",
+     "token",
+     "core_id",
+     "server_proof"
+    ]
+   }
+  },
+  {
+   "name": "auth",
+   "plane": "pre_auth",
+   "min_role": "none",
+   "feature": "core.1",
+   "args": {
+    "device_id": {
+     "type": "str",
+     "required": true,
+     "max_bytes": 40
+    },
+    "token": {
+     "type": "str",
+     "required": true,
+     "max_bytes": 64
+    },
+    "sig": {
+     "type": "str",
+     "required": true,
+     "format": "b64url"
+    }
+   },
+   "refusals": [
+    "unauthenticated",
+    "revoked",
+    "busy_session",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": [
+     "session_gen",
+     "core_id"
+    ]
+   }
+  },
+  {
+   "name": "pair.request",
+   "plane": "pre_auth",
+   "min_role": "none",
+   "feature": "pair.approve.1",
+   "args": {
+    "device_pub": {
+     "type": "str",
+     "required": true,
+     "format": "p256spki"
+    },
+    "commit": {
+     "type": "str",
+     "required": true,
+     "format": "b64url32"
+    },
+    "name": {
+     "type": "str",
+     "required": true,
+     "format": "name"
+    },
+    "platform": {
+     "type": "str",
+     "required": true,
+     "enum": [
+      "windows",
+      "macos",
+      "linux",
+      "ios",
+      "ipados",
+      "android"
+     ]
+    }
+   },
+   "refusals": [
+    "not_lan",
+    "not_claimed",
+    "busy",
+    "rate_limited"
+   ],
+   "reply_keys": {
+    "accepted": [
+     "request_id",
+     "core_nonce",
+     "expires_in_sec"
+    ]
+   }
+  },
+  {
+   "name": "pair.reveal",
+   "plane": "pre_auth",
+   "min_role": "none",
+   "feature": "pair.approve.1",
+   "args": {
+    "request_id": {
+     "type": "str",
+     "required": true,
+     "format": "id26"
+    },
+    "device_nonce": {
+     "type": "str",
+     "required": true,
+     "format": "b64url32"
+    },
+    "sig": {
+     "type": "str",
+     "required": true,
+     "format": "b64url"
+    }
+   },
+   "refusals": [
+    "unauthenticated",
+    "not_found",
+    "busy",
+    "denied",
+    "expired"
+   ],
+   "reply_keys": {
+    "accepted": [
+     "state"
+    ],
+    "ok": [
+     "device_id",
+     "token",
+     "core_id",
+     "server_proof",
+     "role"
+    ]
+   }
+  },
+  {
+   "name": "core.info",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "core_id",
+     "host_type",
+     "protocol_ver",
+     "stream_protocol_ver",
+     "version",
+     "capabilities"
+    ]
+   }
+  },
+  {
+   "name": "core.health",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "active_streams",
+     "active_transcodes",
+     "uptime_sec",
+     "scanning",
+     "disk_warning"
+    ]
+   }
+  },
+  {
+   "name": "library.browse",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "section": {
+     "type": "str",
+     "required": true
+    },
+    "id": {
+     "type": "str",
+     "required": false
+    },
+    "cursor": {
+     "type": "str",
+     "required": false
+    },
+    "limit": {
+     "type": "int",
+     "required": false
+    }
+   },
+   "refusals": [
+    "not_found",
+    "too_large"
+   ],
+   "reply_keys": {
+    "ok": [
+     "items",
+     "next_cursor"
+    ]
+   }
+  },
+  {
+   "name": "library.search",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "q": {
+     "type": "str",
+     "required": true
+    },
+    "limit": {
+     "type": "int",
+     "required": false
+    }
+   },
+   "refusals": [
+    "too_large"
+   ],
+   "reply_keys": {
+    "ok": [
+     "artists",
+     "albums",
+     "tracks"
+    ]
+   }
+  },
+  {
+   "name": "library.track_meta",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "track_id": {
+     "type": "str",
+     "required": true
+    },
+    "client_platform": {
+     "type": "str",
+     "required": true
+    }
+   },
+   "refusals": [
+    "not_found",
+    "offline"
+   ],
+   "reply_keys": {
+    "ok": [
+     "tiers"
+    ]
+   }
+  },
+  {
+   "name": "library.artwork",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "artwork_hash": {
+     "type": "str",
+     "required": true
+    },
+    "size": {
+     "type": "str",
+     "required": true
+    }
+   },
+   "refusals": [
+    "not_found",
+    "too_large"
+   ],
+   "reply_keys": {
+    "ok": [
+     "binary_follows"
+    ]
+   }
+  },
+  {
+   "name": "stream.request_ticket",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "track_id": {
+     "type": "str",
+     "required": true
+    },
+    "tier": {
+     "type": "str",
+     "required": true
+    },
+    "start_ms": {
+     "type": "int",
+     "required": false
+    },
+    "client_platform": {
+     "type": "str",
+     "required": true
+    },
+    "replaces_ticket": {
+     "type": "str",
+     "required": false
+    }
+   },
+   "refusals": [
+    "not_found",
+    "offline",
+    "changed",
+    "busy_stream",
+    "busy_transcode",
+    "unsupported",
+    "corrupt",
+    "dsd",
+    "sample_rate_too_low",
+    "channels",
+    "needs_conversion"
+   ],
+   "reply_keys": {
+    "accepted": [
+     "stream_ticket",
+     "ticket_id",
+     "effective_tier",
+     "codec_info",
+     "expires_in_sec",
+     "stream_path"
+    ]
+   }
+  },
+  {
+   "name": "stream.cancel",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "ticket_id": {
+     "type": "str",
+     "required": true
+    }
+   },
+   "refusals": [
+    "not_found"
+   ],
+   "reply_keys": {
+    "ok": []
+   }
+  },
+  {
+   "name": "playlist.list",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "cursor": {
+     "type": "str",
+     "required": false
+    },
+    "limit": {
+     "type": "int",
+     "required": false
+    }
+   },
+   "refusals": [
+    "too_large"
+   ],
+   "reply_keys": {
+    "ok": [
+     "items",
+     "next_cursor"
+    ]
+   }
+  },
+  {
+   "name": "playlist.create",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "name": {
+     "type": "str",
+     "required": true
+    }
+   },
+   "refusals": [
+    "too_large",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": [
+     "playlist_id"
+    ]
+   }
+  },
+  {
+   "name": "playlist.mutate",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "playlist_id": {
+     "type": "str",
+     "required": true
+    },
+    "op": {
+     "type": "str",
+     "required": true
+    },
+    "track_id": {
+     "type": "str",
+     "required": false
+    },
+    "pos": {
+     "type": "int",
+     "required": false
+    }
+   },
+   "refusals": [
+    "not_found",
+    "too_large",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": []
+   }
+  },
+  {
+   "name": "download.request_ticket",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "track_id": {
+     "type": "str",
+     "required": false
+    },
+    "tier": {
+     "type": "str",
+     "required": false
+    }
+   },
+   "refusals": [
+    "unsupported"
+   ],
+   "reply_keys": {},
+   "reserved": true
+  },
+  {
+   "name": "library.changes_since",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "core.1",
+   "args": {
+    "since_seq": {
+     "type": "int",
+     "required": false
+    },
+    "limit": {
+     "type": "int",
+     "required": false
+    }
+   },
+   "refusals": [
+    "unsupported"
+   ],
+   "reply_keys": {},
+   "reserved": true
+  },
+  {
+   "name": "admin.status",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "core_id",
+     "name",
+     "version",
+     "protocol",
+     "build",
+     "arch",
+     "os",
+     "host_type",
+     "uptime_sec",
+     "serving",
+     "bind_mode",
+     "addresses",
+     "discovery",
+     "status_page",
+     "schema",
+     "last_backup_ms"
+    ]
+   }
+  },
+  {
+   "name": "admin.health",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "roots_online",
+     "roots_offline",
+     "roots_unreadable",
+     "tracks",
+     "scanning",
+     "active_streams",
+     "active_transcodes",
+     "max_streams",
+     "max_transcodes",
+     "rss_bytes",
+     "cpu_percent",
+     "config_disk_free_mb",
+     "warnings"
+    ]
+   }
+  },
+  {
+   "name": "admin.folders.list",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "folders",
+     "max_folders"
+    ]
+   }
+  },
+  {
+   "name": "admin.folders.candidates",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "refresh": {
+     "type": "bool",
+     "required": false
+    }
+   },
+   "refusals": [
+    "rate_limited",
+    "locked"
+   ],
+   "reply_keys": {
+    "ok": [
+     "candidates",
+     "detecting",
+     "detected_ms"
+    ]
+   }
+  },
+  {
+   "name": "admin.folders.browse",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "dir_id": {
+     "type": "str",
+     "required": false,
+     "format": "id26"
+    }
+   },
+   "refusals": [
+    "not_found",
+    "unreadable",
+    "outside_base",
+    "locked"
+   ],
+   "reply_keys": {
+    "ok": [
+     "dir_id",
+     "label",
+     "parent_id",
+     "dirs",
+     "truncated",
+     "audio_files",
+     "addable",
+     "crumbs"
+    ]
+   }
+  },
+  {
+   "name": "admin.folders.add",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "cand_id": {
+     "type": "str",
+     "required": false,
+     "format": "id26"
+    },
+    "dir_id": {
+     "type": "str",
+     "required": false,
+     "format": "id26"
+    }
+   },
+   "refusals": [
+    "not_found",
+    "exists",
+    "overlaps",
+    "unreadable",
+    "outside_base",
+    "limit",
+    "locked",
+    "busy",
+    "unsupported"
+   ],
+   "reply_keys": {
+    "ok": [
+     "root_id",
+     "scan_started"
+    ]
+   },
+   "one_of": [
+    "cand_id",
+    "dir_id"
+   ]
+  },
+  {
+   "name": "admin.folders.remove",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "root_id": {
+     "type": "str",
+     "required": true,
+     "format": "id26"
+    }
+   },
+   "refusals": [
+    "not_found",
+    "locked",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": [
+     "removed_tracks"
+    ]
+   }
+  },
+  {
+   "name": "admin.rescan",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "root_id": {
+     "type": "str",
+     "required": false,
+     "format": "id26"
+    },
+    "full": {
+     "type": "bool",
+     "required": false
+    }
+   },
+   "refusals": [
+    "not_found",
+    "offline"
+   ],
+   "reply_keys": {
+    "ok": [
+     "started"
+    ]
+   }
+  },
+  {
+   "name": "admin.devices.list",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "devices"
+    ]
+   }
+  },
+  {
+   "name": "admin.devices.rename",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "device_id": {
+     "type": "str",
+     "required": true,
+     "format": "id26"
+    },
+    "name": {
+     "type": "str",
+     "required": true,
+     "format": "name"
+    }
+   },
+   "refusals": [
+    "not_found",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": []
+   }
+  },
+  {
+   "name": "admin.devices.set_role",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "device_id": {
+     "type": "str",
+     "required": true,
+     "format": "id26"
+    },
+    "role": {
+     "type": "str",
+     "required": true,
+     "enum": [
+      "owner",
+      "admin",
+      "listener"
+     ]
+    }
+   },
+   "refusals": [
+    "not_found",
+    "forbidden",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": [
+     "role",
+     "previous_owner"
+    ]
+   }
+  },
+  {
+   "name": "admin.devices.revoke",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "device_id": {
+     "type": "str",
+     "required": true,
+     "format": "id26"
+    }
+   },
+   "refusals": [
+    "not_found",
+    "forbidden",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": [
+     "sockets_closed"
+    ]
+   }
+  },
+  {
+   "name": "admin.pairing.open",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "ttl_sec": {
+     "type": "int",
+     "required": false,
+     "min": 30,
+     "max": 300
+    },
+    "role": {
+     "type": "str",
+     "required": false,
+     "enum": [
+      "admin",
+      "listener"
+     ]
+    }
+   },
+   "refusals": [
+    "pairing_locked"
+   ],
+   "reply_keys": {
+    "ok": [
+     "code",
+     "qr_payload",
+     "expires_in_sec"
+    ]
+   }
+  },
+  {
+   "name": "admin.pairing.close",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "was_open"
+    ]
+   }
+  },
+  {
+   "name": "admin.pairing.requests",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "requests"
+    ]
+   }
+  },
+  {
+   "name": "admin.pairing.approve",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "request_id": {
+     "type": "str",
+     "required": true,
+     "format": "id26"
+    },
+    "role": {
+     "type": "str",
+     "required": false,
+     "enum": [
+      "admin",
+      "listener"
+     ]
+    }
+   },
+   "refusals": [
+    "not_found",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": [
+     "device_id"
+    ]
+   }
+  },
+  {
+   "name": "admin.pairing.deny",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "request_id": {
+     "type": "str",
+     "required": true,
+     "format": "id26"
+    }
+   },
+   "refusals": [
+    "not_found"
+   ],
+   "reply_keys": {
+    "ok": []
+   }
+  },
+  {
+   "name": "admin.settings.get",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "keys": {
+     "type": "str_list",
+     "required": false,
+     "enum": [
+      "name",
+      "bind_mode",
+      "discovery",
+      "status_page",
+      "max_streams",
+      "max_transcodes",
+      "rescan_interval_min",
+      "art_cache_mb"
+     ],
+     "min_items": 1,
+     "max_items": 8
+    }
+   },
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "values"
+    ]
+   }
+  },
+  {
+   "name": "admin.settings.set",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {
+    "values": {
+     "type": "object",
+     "required": true,
+     "of": "settings"
+    }
+   },
+   "refusals": [
+    "locked",
+    "self_lockout",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": [
+     "applied",
+     "restart_required"
+    ]
+   }
+  },
+  {
+   "name": "admin.diag.export",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [
+    "busy",
+    "busy_stream"
+   ],
+   "reply_keys": {
+    "accepted": [
+     "stream_ticket",
+     "ticket_id",
+     "expires_in_sec",
+     "stream_path",
+     "kind"
+    ]
+   }
+  },
+  {
+   "name": "admin.backup.status",
+   "plane": "session",
+   "min_role": "admin",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "library",
+     "auth",
+     "settings",
+     "keep"
+    ]
+   }
+  },
+  {
+   "name": "device.forget",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "admin.1",
+   "args": {},
+   "refusals": [
+    "forbidden",
+    "busy"
+   ],
+   "reply_keys": {
+    "ok": []
+   }
+  },
+  {
+   "name": "events.subscribe",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "events.1",
+   "args": {
+    "topics": {
+     "type": "str_list",
+     "required": true,
+     "enum": [
+      "scan",
+      "health",
+      "devices",
+      "pairing"
+     ],
+     "min_items": 1,
+     "max_items": 4
+    }
+   },
+   "refusals": [
+    "forbidden"
+   ],
+   "reply_keys": {
+    "ok": [
+     "topics"
+    ]
+   }
+  },
+  {
+   "name": "events.unsubscribe",
+   "plane": "session",
+   "min_role": "listener",
+   "feature": "events.1",
+   "args": {
+    "topics": {
+     "type": "str_list",
+     "required": false,
+     "enum": [
+      "scan",
+      "health",
+      "devices",
+      "pairing"
+     ],
+     "min_items": 1,
+     "max_items": 4
+    }
+   },
+   "refusals": [],
+   "reply_keys": {
+    "ok": [
+     "topics"
+    ]
+   }
+  }
+ ]
+}

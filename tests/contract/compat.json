@@ -1,0 +1,150 @@
+{
+ "contract": "fidenne-core.1",
+ "version": "1.1",
+ "kind": "compat",
+ "v1_client_hello_rule": "type=='hello' && protocol=='fidenne-core.1' && core_id==observed (64 lowercase hex) && nonce decodes to 32 bytes; other keys ignored",
+ "hellos": [
+  {
+   "server": "1.0",
+   "hello": {
+    "type": "hello",
+    "protocol": "fidenne-core.1",
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "nonce": "9IOYivjTbetzMCE_7bIX558Fy_w6mPYKtnl2DcZsJU8",
+    "pairing_open": false
+   },
+   "v1_client_accepts": true
+  },
+  {
+   "server": "1.1",
+   "hello": {
+    "type": "hello",
+    "protocol": "fidenne-core.1",
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "nonce": "9IOYivjTbetzMCE_7bIX558Fy_w6mPYKtnl2DcZsJU8",
+    "pairing_open": true,
+    "features": [
+     "admin.1",
+     "events.1",
+     "claim.1",
+     "pair.approve.1",
+     "discovery.1",
+     "status_page.1"
+    ],
+    "claimed": false,
+    "claim_expires_in_sec": 1740
+   },
+   "v1_client_accepts": true
+  },
+  {
+   "server": "1.1",
+   "hello": {
+    "type": "hello",
+    "protocol": "fidenne-core.1",
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "nonce": "9IOYivjTbetzMCE_7bIX558Fy_w6mPYKtnl2DcZsJU8",
+    "pairing_open": false,
+    "features": [
+     "admin.1"
+    ],
+    "claimed": true
+   },
+   "v1_client_accepts": true
+  },
+  {
+   "server": "bad",
+   "hello": {
+    "type": "hello",
+    "protocol": "fidenne-core.2",
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "nonce": "9IOYivjTbetzMCE_7bIX558Fy_w6mPYKtnl2DcZsJU8",
+    "pairing_open": false
+   },
+   "v1_client_accepts": false,
+   "why": "changing the protocol id breaks every shipped client"
+  },
+  {
+   "server": "bad",
+   "hello": {
+    "type": "hello",
+    "protocol": "fidenne-core.1",
+    "core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "nonce": "AQEBAQEBAQEBAQEBAQEBAQ",
+    "pairing_open": false
+   },
+   "v1_client_accepts": false
+  }
+ ],
+ "client_gating": [
+  {
+   "needs": "pair args name/platform",
+   "feature": "admin.1"
+  },
+  {
+   "needs": "pair.request / pair.reveal",
+   "feature": "pair.approve.1"
+  },
+  {
+   "needs": "admin.*",
+   "feature": "admin.1"
+  },
+  {
+   "needs": "events.*",
+   "feature": "events.1"
+  },
+  {
+   "needs": "hello.claimed meaningful",
+   "feature": "claim.1"
+  }
+ ],
+ "additive_keys": {
+  "hello": [
+   "features",
+   "claimed",
+   "claim_expires_in_sec"
+  ],
+  "auth.ok": [
+   "role"
+  ],
+  "core.info": [
+   "features",
+   "role",
+   "name"
+  ],
+  "pair.ok": [
+   "role"
+  ],
+  "stream.start": [
+   "kind",
+   "content_type",
+   "actual_start_frame"
+  ]
+ },
+ "v1_keys_kept": {
+  "hello": [
+   "type",
+   "protocol",
+   "core_id",
+   "nonce",
+   "pairing_open"
+  ],
+  "auth.ok": [
+   "session_gen",
+   "core_id"
+  ],
+  "core.info": [
+   "core_id",
+   "host_type",
+   "protocol_ver",
+   "stream_protocol_ver",
+   "version",
+   "capabilities"
+  ],
+  "pair.ok": [
+   "device_id",
+   "token",
+   "core_id",
+   "server_proof"
+  ]
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "contract": "fidenne-core.1",
+ "version": "1.1",
+ "kind": "discovery",
+ "service": "_fidenne-core._tcp",
+ "default_port": 19420,
+ "txt_keys": [
+  "v",
+  "id",
+  "st",
+  "ht"
+ ],
+ "values": {
+  "v": [
+   "1"
+  ],
+  "st": [
+   "unclaimed",
+   "ready"
+  ],
+  "ht": [
+   "headless",
+   "app"
+  ],
+  "id": "first 16 lowercase hex chars of core_id"
+ },
+ "instance_name": {
+  "default": "FIDENNE Core",
+  "max_bytes": 63
+ },
+ "txt_cases": [
+  {
+   "txt": {
+    "v": "1",
+    "id": "bc7fa23659e4f328",
+    "st": "unclaimed",
+    "ht": "headless"
+   },
+   "server_may_emit": true,
+   "client_accepts": true
+  },
+  {
+   "txt": {
+    "v": "1",
+    "id": "bc7fa23659e4f328",
+    "st": "ready",
+    "ht": "app"
+   },
+   "server_may_emit": true,
+   "client_accepts": true
+  },
+  {
+   "txt": {
+    "v": "1",
+    "id": "bc7fa23659e4f328",
+    "st": "ready",
+    "ht": "headless",
+    "fw": "x"
+   },
+   "server_may_emit": false,
+   "client_accepts": true,
+   "why": "unknown keys are ignored by clients, never emitted by v1.1 servers"
+  },
+  {
+   "txt": {
+    "v": "2",
+    "id": "bc7fa23659e4f328",
+    "st": "ready",
+    "ht": "headless"
+   },
+   "server_may_emit": false,
+   "client_accepts": false,
+   "why": "unknown TXT format version"
+  },
+  {
+   "txt": {
+    "v": "1",
+    "id": "BC7FA23659E4F328",
+    "st": "ready",
+    "ht": "headless"
+   },
+   "server_may_emit": false,
+   "client_accepts": false,
+   "why": "id must be lowercase hex"
+  },
+  {
+   "txt": {
+    "v": "1",
+    "id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+    "st": "ready",
+    "ht": "headless"
+   },
+   "server_may_emit": false,
+   "client_accepts": false,
+   "why": "id is exactly 16 chars"
+  },
+  {
+   "txt": {
+    "v": "1",
+    "id": "bc7fa23659e4f328",
+    "st": "open",
+    "ht": "headless"
+   },
+   "server_may_emit": false,
+   "client_accepts": false,
+   "why": "unknown st"
+  },
+  {
+   "txt": {
+    "v": "1",
+    "id": "bc7fa23659e4f328",
+    "ht": "headless"
+   },
+   "server_may_emit": false,
+   "client_accepts": false,
+   "why": "st missing"
+  },
+  {
+   "txt": {
+    "v": "1",
+    "id": "bc7fa23659e4f328",
+    "st": "ready",
+    "ht": "nas"
+   },
+   "server_may_emit": false,
+   "client_accepts": false,
+   "why": "unknown ht"
+  },
+  {
+   "txt": {
+    "v": "1",
+    "id": "bc7fa23659e4f328",
+    "st": "ready",
+    "ht": "headless",
+    "host": "example-nas"
+   },
+   "server_may_emit": false,
+   "client_accepts": true,
+   "why": "a host name must never be advertised"
+  }
+ ],
+ "instance_cases": [
+  {
+   "name": "FIDENNE Core",
+   "valid": true
+  },
+  {
+   "name": "FIDENNE Core (NAS)",
+   "valid": true
+  },
+  {
+   "name": "음악 서버",
+   "valid": true
+  },
+  {
+   "name": "",
+   "valid": false
+  },
+  {
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "valid": false
+  },
+  {
+   "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "valid": true
+  },
+  {
+   "name": "a\nb",
+   "valid": false
+  },
+  {
+   "name": "가가가가가가가가가가가가가가가가가가가가가",
+   "valid": true
+  },
+  {
+   "name": "가가가가가가가가가가가가가가가가가가가가가가",
+   "valid": false
+  },
+  {
+   "name": "Core‮",
+   "valid": false
+  },
+  {
+   "name": "é",
+   "valid": false
+  }
+ ],
+ "pin_cases": [
+  {
+   "txt_id": "bc7fa23659e4f328",
+   "tls_core_id": "bc7fa23659e4f328c08dc2b7587fe092d545af5e06619964717411a32a305c42",
+   "connect": true
+  },
+  {
+   "txt_id": "bc7fa23659e4f328",
+   "tls_core_id": "b3a6aef245c2149ead63a5b183b7c039c37a3943d2f0708bf6ee9f1039202e2d",
+   "connect": false,
+   "why": "prefix differs from the key seen in TLS"
+  }
+ ]
+}

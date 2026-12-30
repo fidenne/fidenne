@@ -1,0 +1,4 @@
+module FidenneCoreClient {
+    header "fidenne_core_client.h"
+    export *
+}

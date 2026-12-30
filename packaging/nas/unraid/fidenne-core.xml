@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+  Unraid Docker template for Fidenne Core.
+  Copy to /boot/config/plugins/dockerMan/templates-user/my-fidenne-core.xml,
+  then Docker > Add Container > Template: my-fidenne-core.
+  The image must already be loaded (docker load); no registry image yet.
+  NOT TESTED ON REAL UNRAID HARDWARE.
+-->
+<Container version="2">
+  <Name>fidenne-core</Name>
+  <Repository>fidenne-core:0.2.0</Repository>
+  <!-- image: ghcr.io/<owner>/fidenne-core:0.2  (optional registry image; inactive until published) -->
+  <Registry/>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support/>
+  <Project/>
+  <Overview>Fidenne Core streams your music files to Fidenne apps on your LAN and Tailscale. The claim code is printed in the container log; enter it in the Fidenne app.</Overview>
+  <Category>MediaServer:Music</Category>
+  <WebUI/>
+  <TemplateURL/>
+  <Icon/>
+  <ExtraParams>--read-only --tmpfs /tmp --cap-drop=ALL --cap-add=CHOWN --cap-add=SETUID --cap-add=SETGID --cap-add=DAC_OVERRIDE --cap-add=DAC_READ_SEARCH --security-opt no-new-privileges:true --restart unless-stopped</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <Description>Fidenne Core music server (headless).</Description>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/fidenne-core" Mode="rw" Description="Databases, keys, logs, artwork cache" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fidenne-core</Config>
+  <!-- Read-only wide mount: the Core only offers folders it finds music in,
+       an admin may pick others, and whoever wants less mounts less. -->
+  <Config Name="Music" Target="/nas/user" Default="/mnt/user" Mode="ro" Description="Read-only share: Core only offers folders it finds music in; an admin may pick others. Mount less to expose less." Type="Path" Display="always" Required="true" Mask="false">/mnt/user</Config>
+</Container>

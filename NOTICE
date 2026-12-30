@@ -1,0 +1,13 @@
+FIDENNE Core
+Copyright 2026 The FIDENNE Core authors
+
+The FIDENNE Core server as a whole and its project-owned server-only
+source files are distributed under the GNU General Public License,
+version 3 only (GPL-3.0-only). See LICENSE.
+
+The app client library, bridge, reference client, SDK and shared
+project code remain under Apache-2.0 (LICENSES/Apache-2.0.txt).
+The server source license change on 2026-12-31 preserves previous
+Apache-2.0 grants, copyrights and third-party attributions.
+See LICENSING.md for component boundaries and THIRD_PARTY_NOTICES.md
+and the individual component files for external software notices.

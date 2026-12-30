@@ -1,0 +1,27 @@
+{
+  "_comment": "Software bill of materials input for tools/release/sbom.py. bundled lists server components under the selected license alternatives. clientlib_only lists source headers excluded from the server SBOM. System libraries are read from dpkg at build time. Keep in step with THIRD_PARTY_NOTICES.md.",
+  "bundled": [
+    {"name": "nlohmann-json", "version": "3.12.0", "license": "MIT AND Apache-2.0", "path": "third_party/json", "url": "https://github.com/nlohmann/json"},
+    {"name": "qrcodegen", "version": "vendored-8948b57053de-675b7c4f8e84", "license": "MIT", "path": "third_party/qrcodegen", "url": "https://github.com/nayuki/QR-Code-generator"},
+    {"name": "utf8proc", "version": "2.10.0", "license": "MIT AND Unicode-DFS-2015", "path": "third_party/utf8proc", "url": "https://github.com/JuliaStrings/utf8proc"},
+    {"name": "stb_image", "version": "2.34", "license": "MIT", "path": "third_party/stb/stb_image.h", "url": "https://github.com/nothings/stb"},
+    {"name": "stb_image_write", "version": "1.19", "license": "MIT", "path": "third_party/stb/stb_image_write.h", "url": "https://github.com/nothings/stb"},
+    {"name": "dr_wav", "header_status": "TBD", "version": "0.14.7", "license": "MIT-0", "path": "third_party/dr_libs/dr_wav.h", "url": "https://github.com/mackron/dr_libs"}
+  ],
+  "clientlib_only": [
+    {"name": "dr_flac", "header_status": "TBD", "version": "0.13.5", "license": "MIT-0", "path": "third_party/dr_libs/dr_flac.h", "url": "https://github.com/mackron/dr_libs"},
+    {"name": "dr_mp3", "header_status": "UNRELEASED", "version": "0.7.5", "license": "MIT-0 AND CC0-1.0", "path": "third_party/dr_libs/dr_mp3.h", "url": "https://github.com/mackron/dr_libs"}
+  ],
+  "system_licenses": {
+    "libflac": "BSD-3-Clause",
+    "libopus": "BSD-3-Clause",
+    "libopusenc": "BSD-3-Clause",
+    "libogg": "BSD-3-Clause",
+    "libssl": "Apache-2.0",
+    "libsqlite3": "blessing",
+    "zlib1g": "Zlib",
+    "libc6": "LGPL-2.1-or-later",
+    "libstdc++6": "GPL-3.0-or-later WITH GCC-exception-3.1",
+    "libgcc-s1": "GPL-3.0-or-later WITH GCC-exception-3.1"
+  }
+}

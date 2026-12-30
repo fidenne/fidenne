@@ -1,0 +1,47 @@
+[unauth shapes] HTTP/1.1 101 Switching Protocols
+hello <- text {"core_id":"<core_id>","features":["admin.1","discovery.1","status_page.1"],"nonce":"<nonce>","pairing_open":false,"protocol":"fidenne-core.1","type":"hello"}
+notjson <- text {"code":"bad_request","id":null,"result":"refused"}
+noid <- text {"code":"bad_request","id":null,"result":"refused"}
+badidtype <- text {"code":"bad_request","id":[1],"result":"refused"}
+longid <- text {"code":"bad_request","id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","result":"refused"}
+extrakey <- text {"code":"bad_request","id":2,"result":"refused"}
+argsnotobj <- text {"code":"bad_request","id":3,"result":"refused"}
+deep <- text {"code":"bad_request","id":null,"result":"refused"}
+cmd-before-auth <- text {"code":"unauthenticated","id":4,"result":"refused"}
+cmd-string-id <- text {"code":"unauthenticated","id":"abc","result":"refused"}
+pair-extra-arg <- text {"code":"bad_request","id":5,"result":"refused"}
+pair-bad-key <- text {"code":"pairing_closed","id":6,"result":"refused"}
+pair-closed <- text {"code":"pairing_closed","id":7,"result":"refused"}
+pair-number <- text {"code":"bad_request","id":8,"result":"refused"}
+pair-null <- text {"code":"bad_request","id":9,"result":"refused"}
+[auth bad request] HTTP/1.1 101 Switching Protocols
+hello <- text {"core_id":"<core_id>","features":["admin.1","discovery.1","status_page.1"],"nonce":"<nonce>","pairing_open":false,"protocol":"fidenne-core.1","type":"hello"}
+auth-extra <- text {"code":"bad_request","id":1,"result":"refused"}
+auth-number <- text {"code":"bad_request","id":3,"result":"refused"}
+auth-list <- text {"code":"bad_request","id":4,"result":"refused"}
+auth-object <- text {"code":"bad_request","id":5,"result":"refused"}
+auth-empty <- text {"code":"bad_request","id":2,"result":"refused"}
+[auth unknown device] HTTP/1.1 101 Switching Protocols
+hello <- text {"core_id":"<core_id>","features":["admin.1","discovery.1","status_page.1"],"nonce":"<nonce>","pairing_open":false,"protocol":"fidenne-core.1","type":"hello"}
+auth-unknown <- text {"code":"unauthenticated","id":1,"result":"refused"}
+after-failed-auth <- close 1000
+[binary frame] HTTP/1.1 101 Switching Protocols
+hello <- text {"core_id":"<core_id>","features":["admin.1","discovery.1","status_page.1"],"nonce":"<nonce>","pairing_open":false,"protocol":"fidenne-core.1","type":"hello"}
+binary <- close 1003
+[stream badjson] HTTP/1.1 101 Switching Protocols
+reply1 <- text {"bytes":0,"reason":"bad_request","type":"stream.end"}
+reply2 <- close 1008
+[stream noticket] HTTP/1.1 101 Switching Protocols
+reply1 <- text {"bytes":0,"reason":"bad_request","type":"stream.end"}
+reply2 <- close 1008
+[stream badticket] HTTP/1.1 101 Switching Protocols
+reply1 <- text {"bytes":0,"reason":"ticket_invalid","type":"stream.end"}
+reply2 <- close 1008
+[stream extra] HTTP/1.1 101 Switching Protocols
+reply1 <- text {"bytes":0,"reason":"bad_request","type":"stream.end"}
+reply2 <- close 1008
+[stream nonstring] HTTP/1.1 101 Switching Protocols
+reply1 <- text {"bytes":0,"reason":"bad_request","type":"stream.end"}
+reply2 <- close 1008
+[bad proto] HTTP/1.1 400 Bad Request
+[bad path] HTTP/1.1 404 Not Found

@@ -1,0 +1,28 @@
+# QNAP QTS / QuTS hero, Container Station 3 > Applications > Create
+# Paste this file as the application's YAML.
+#
+# Before you start (see packaging/nas/README.md):
+#   1. Load the image: Container Station > Images > Import
+#      (fidenne-core-0.2.0-amd64.tar.gz made with `docker save`).
+#   2. Create /share/Container/fidenne-core/config in File Station.
+#
+# NOT TESTED ON REAL QNAP HARDWARE.
+services:
+  fidenne-core:
+    image: fidenne-core:0.2.0      # imported from file; no registry image yet
+    # image: ghcr.io/<owner>/fidenne-core:0.2  (optional registry image; inactive until published)
+    container_name: fidenne-core
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - /share/Container/fidenne-core/config:/config
+      # Read-only share: the Core only offers folders it finds music in here,
+      # and an admin may pick other folders. Mount less if you want to expose less.
+      - /share:/nas/share:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE, DAC_READ_SEARCH]
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,88 @@
+{
+  "_comment": [
+    "Performance and leak budgets for FIDENNE Core (coreplan PLAN section 6.4), enforced by tests/perf/gate.py.",
+    "All values are first proposals. 'Core' means the daemon plus the scan worker unless a metric says otherwise.",
+    "Changing a value needs a 'note' on that metric with the reason; loosening one also needs owner approval.",
+    "Each metric: max (or min) limit, unit, the result kind and key that carries the measurement, and the PLAN row."
+  ],
+  "schema": 1,
+  "library_tracks_default": 10000,
+  "profiles": {
+    "headless-x86_64": {
+      "description": "Headless Linux x86-64 (WSL Ubuntu 24.04 reference host, Docker on amd64 NAS)",
+      "metrics": {
+        "idle.cpu_pct":               {"max": 0.3,  "unit": "% of one core", "row": "Idle CPU (30 min avg, no clients, after scan)"},
+        "idle.wakeups_per_s":         {"max": 2,    "unit": "1/s", "row": "Idle wakeups/s", "note": "Linux: voluntary+involuntary context switches of every daemon and worker thread per second (proxy for powermetrics wakeups)"},
+        "idle.rss_mib":               {"max": 40,   "unit": "MiB", "row": "Idle RSS"},
+        "stream.original_cpu_pct":    {"max": 1,    "unit": "% of one core per real-time stream", "row": "Per original stream"},
+        "stream.original_rss_delta_mib": {"max": 2, "unit": "MiB", "row": "Per original stream"},
+        "stream.opus256_cpu_pct":     {"max": 8,    "unit": "% of one core per real-time stream", "row": "Per opus-256 transcode (44.1/16 FLAC)"},
+        "stream.opus256_rss_delta_mib": {"max": 8,  "unit": "MiB", "row": "Per opus-256 transcode (44.1/16 FLAC)"},
+        "stream.full_underruns":      {"max": 0,    "unit": "count", "row": "Full load (4 streams incl. 2 transcodes)", "note": "a fetch that failed or delivered slower than real time"},
+        "stream.full_first_byte_p99_ms": {"max": 300, "unit": "ms", "row": "Full load: p99 first byte after ticket"},
+        "scan.daemon_peak_rss_mib":   {"max": 150,  "unit": "MiB", "row": "Scan 100k synthetic tracks (NFR-02)"},
+        "scan.worker_peak_rss_mib":   {"max": 64,   "unit": "MiB", "row": "Scan 100k synthetic tracks"},
+        "scan.post_rss_mib":          {"max": 80,   "unit": "MiB", "row": "Scan 100k: within 10 min after the scan"},
+        "scan.tracks_per_s":          {"min": null, "unit": "tracks/s", "row": "Scan 100k: throughput recorded", "note": "floor to be set from the recorded baselines (owner)"},
+        "leak.rss_slope_mib_per_day": {"max": 0.25, "unit": "MiB/day", "row": "Leak verdict (soak)", "min_duration_h": 6, "note": "Theil-Sen over the samples after warm-up; below min_duration_h the slope is reported but not gated (page-size noise dominates)"},
+        "leak.rss_growth_pct":        {"max": 5,    "unit": "%", "row": "Leak verdict (soak), AC-08"},
+        "leak.fd_delta":              {"max": 4,    "unit": "count", "row": "Leak verdict (soak)"},
+        "leak.threads_delta":         {"max": 2,    "unit": "count", "row": "Leak verdict (soak)"},
+        "leak.restarts":              {"max": 0,    "unit": "count", "row": "Leak verdict (soak)"},
+        "leak.failures":              {"max": 0,    "unit": "count", "row": "Leak verdict (soak)"},
+        "mem.lsan_leaks":             {"max": 0,    "unit": "reports", "row": "Leak tools: LSan 0 leaks in e2e"},
+        "mem.asan_errors":            {"max": 0,    "unit": "reports", "row": "Leak tools: ASan/UBSan e2e clean (PLAN 6.2)"},
+        "mem.asan_e2e_failures":      {"max": 0,    "unit": "checks", "row": "ASan/UBSan e2e (PLAN 6.2)", "note": "an e2e check failing only under the sanitizer build is a finding too"},
+        "mem.valgrind_definitely_lost_bytes": {"max": 0, "unit": "bytes", "row": "Leak tools: valgrind definitely lost 0"},
+        "mem.heaptrack_max_site_growth_mib": {"max": 1, "unit": "MiB", "row": "Leak tools: heaptrack no site growing > 1 MiB over 2 h"}
+      }
+    },
+    "apple-silicon": {
+      "description": "Apple Silicon Mac, native daemon or arm64 Linux VM container",
+      "inherits": "headless-x86_64",
+      "metrics": {
+        "idle.wakeups_per_s":         {"max": 2,    "unit": "1/s", "row": "Idle wakeups/s (powermetrics)", "note": "macOS: idle wakeups from powermetrics tasks, or top idlew without root"},
+        "stream.opus256_cpu_pct":     {"max": 6,    "unit": "% of one core per real-time stream", "row": "Per opus-256 transcode (44.1/16 FLAC)"},
+        "mac.energy_impact_idle":     {"max": 1.0,  "unit": "energy impact", "row": "macOS energy: idle"},
+        "mac.energy_impact_streaming": {"max": 5.0, "unit": "energy impact", "row": "macOS energy: streaming original"},
+        "mac.idle_sleep_assertions":  {"max": 0,    "unit": "count", "row": "macOS energy: no sleep assertion while idle"},
+        "mac.wake_rebind_s":          {"max": 10,   "unit": "s", "row": "macOS energy: wake -> re-bind"},
+        "mem.macos_leaks":            {"max": 0,    "unit": "leaks", "row": "Leak tools: leaks 0"},
+        "mem.valgrind_definitely_lost_bytes": null,
+        "mem.heaptrack_max_site_growth_mib": null
+      }
+    },
+    "arm-nas": {
+      "description": "ARM NAS class (Cortex-A55 reference)",
+      "inherits": "headless-x86_64",
+      "metrics": {
+        "idle.cpu_pct":               {"max": 1,    "unit": "% of one core", "row": "Idle CPU"},
+        "idle.wakeups_per_s":         null,
+        "stream.original_cpu_pct":    {"max": 3,    "unit": "% of one core per real-time stream", "row": "Per original stream"},
+        "stream.opus256_cpu_pct":     {"max": 35,   "unit": "% of one core per real-time stream", "row": "Per opus-256 transcode (real-time factor >= 3)"},
+        "scan.daemon_peak_rss_mib":   null,
+        "scan.worker_peak_rss_mib":   null,
+        "scan.post_rss_mib":          null,
+        "scan.tracks_per_s":          null,
+        "mem.lsan_leaks":             null,
+        "mem.asan_errors":            null,
+        "mem.asan_e2e_failures":      null,
+        "mem.valgrind_definitely_lost_bytes": null,
+        "mem.heaptrack_max_site_growth_mib": null
+      }
+    },
+    "app-host": {
+      "description": "Desktop app host with send on (Windows or Mac app acting as a Core)",
+      "inherits": "headless-x86_64",
+      "metrics": {
+        "idle.cpu_pct":               {"max": 0.2,  "unit": "% of one core", "row": "Idle CPU (desktop app host)"},
+        "idle.rss_mib":               {"max": 35,   "unit": "MiB", "row": "Idle RSS (send off = no process)"},
+        "mem.valgrind_definitely_lost_bytes": null,
+        "mem.heaptrack_max_site_growth_mib": null,
+        "mem.lsan_leaks":             null,
+        "mem.asan_errors":            null,
+        "mem.asan_e2e_failures":      null
+      }
+    }
+  }
+}
