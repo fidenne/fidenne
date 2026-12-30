@@ -1,6 +1,6 @@
 # NAS에 FIDENNE Core 0.2.0 설치하기
 
-0.2.0 공개 서버는 **NAS(Docker)와 Ubuntu Linux 24.04 LTS**를 지원합니다. Windows와 macOS 자체 서버는 0.2.1에 계획하고 있습니다.
+FIDENNE Core 0.2.0 독립 서버는 **NAS(Docker)와 Ubuntu Linux 24.04 LTS**를 지원합니다. Windows용 Fidenne 0.2.0 출시 후보에서는 **라이브러리 → Core → 이 PC의 음악 보내기**에서 PC의 음악을 다른 기기로 보낼 수 있습니다. Mac용 Fidenne 0.8.8에서는 Core 서버에 연결해 음악을 들을 수 있습니다.
 
 이 문서는 Synology, QNAP, Unraid에서 Docker로 실행하는 방법을 안내합니다. 이번 첫 실행 시험은 WSL Linux amd64에서만 진행했고 합성 자료 3개 사례의 8개 확인 항목을 통과했습니다. **실물 NAS 설치와 Ubuntu 직접 설치 후 systemd 구동은 이 시험에서 검증하지 않았습니다.** NAS의 사용자 권한, 메뉴 위치, ARM 성능은 제품과 버전에 따라 달라질 수 있습니다.
 

@@ -1,6 +1,6 @@
 # FIDENNE Core 0.2.0
 
-0.2.0에서 공개 지원하는 서버 환경은 **NAS(Docker)와 Ubuntu Linux 24.04 LTS**입니다. Windows와 macOS에서 자체 서버를 실행하는 기능은 0.2.1에 계획하고 있습니다. 이 구분은 서버를 실행하는 기기에 적용됩니다.
+FIDENNE Core 0.2.0 독립 서버는 **NAS(Docker)와 Ubuntu Linux 24.04 LTS**를 지원합니다. Windows용 Fidenne 0.2.0 출시 후보에서는 **라이브러리 → Core → 이 PC의 음악 보내기**에서 PC의 음악을 다른 기기로 보낼 수 있습니다. Mac용 Fidenne 0.8.8에서는 Core 서버에 연결해 음악을 들을 수 있습니다.
 
 FIDENNE Core는 음악 폴더를 읽기 전용으로 색인하고, 등록한 기기에 원본 또는 Opus로 음악을 전송합니다. [NAS 설치 안내](packaging/nas/README.md)와 [통신 규격](docs/PROTOCOL.md)을 참고하세요.
 
