@@ -16,7 +16,7 @@
 
 <p align="center">
   <b>Windows 0.1.0-Beta パブリックベータ — <a href="https://github.com/fidenne/fidenne/releases">ダウンロード</a> · <a href="https://fidenne.github.io/fidenne/ja/windows.html">インストール・使い方ガイド</a></b><br>
-  <b>Mac · パブリックベータ 1 · 0.8.7 — <a href="https://github.com/fidenne/fidenne/releases/latest">ダウンロード</a> · <a href="https://fidenne.github.io/fidenne/ja/install.html">インストール・使い方ガイド</a></b>
+  <b>Mac · パブリックベータ 1 · 0.8.8 — <a href="https://github.com/fidenne/fidenne/releases/tag/v0.8.8">ダウンロード</a> · <a href="https://fidenne.github.io/fidenne/ja/install.html">インストール・使い方ガイド</a></b>
 </p>
 
 <br>
@@ -40,7 +40,7 @@ Apple Music · Spotify · YouTube Music など普段使っているアプリは�
 | プラットフォーム | バージョン | 状況 | 必要なもの |
 |---|---|---|---|
 | Windows | 0.1.0-Beta | パブリックベータ（最初の版） | Windows 11（64ビット、x64）を推奨 |
-| Mac | 0.8.7 | パブリックベータ 1 | Apple シリコンの Mac、macOS 15 以上 |
+| Mac | 0.8.8 | パブリックベータ 1 | Apple シリコンの Mac、macOS 15 以上 |
 | iPhone · iPad リモコン（Fidenne Remote） | App Store 版 | 公開中 | Windows PC または Mac と同じネットワークで接続 |
 
 Windows 版と Mac 版はバージョン番号を別々に付けています。Windows 版に先に入った機能（例：ストリーミングアプリ 1 つの音だけを受け取る）もあれば、Mac 版にしかない機能（Fidenne Inlet、Audio Unit、Safari 機能拡張など）もあります。各バージョンに含まれるものは[インストール・使い方ガイド](https://fidenne.github.io/fidenne/ja/)にあります。
@@ -73,6 +73,10 @@ PCM Direct は、Fidenne が音を処理せず OS を経由して直接 DAC に�
 ## Windows 0.1.0-Beta
 
 Windows 版の最初のパブリックベータです。含まれるものとこのバージョンにないものは、[リリースノート](https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0)と[Windows インストール・使い方ガイド](https://fidenne.github.io/fidenne/ja/windows.html)にあります。
+
+## Mac 0.8.8 での変更点
+
+別の機器の Fidenne Core にある音楽を Mac で再生できます。リモコンの操作応答と歌詞を待機中のカバー画像より優先し、EQ テーブルの編集処理も改善しました。 [変更点](https://github.com/fidenne/fidenne/releases/tag/v0.8.8)
 
 ## Mac 0.8.7 での変更点
 
@@ -129,9 +133,9 @@ Windows 11 のスマート アプリ コントロールがオンの場合、こ�
 
 初めて再生する前に、DAC とアンプの音量を下げておいてください。詳しい手順とアンインストール後に残るデータは[Windows インストール・使い方ガイド](https://fidenne.github.io/fidenne/ja/windows.html)に、このベータ版の既知の問題は[既知の制限事項](/docs/user/ja/KNOWN_LIMITATIONS.md)の「Windows 0.1.0-Beta」の節にあります。
 
-**Mac 0.8.7**
+**Mac 0.8.8**
 
-1. このリポジトリの[リリースページ](https://github.com/fidenne/fidenne/releases/latest)から `.dmg` ファイルをダウンロードします。
+1. このリポジトリの[リリースページ](https://github.com/fidenne/fidenne/releases/tag/v0.8.8)から `.dmg` ファイルをダウンロードします。
 2. `.dmg` を開き、Fidenne を **アプリケーション** フォルダにドラッグ＆ドロップします。ディスクイメージ内やダウンロードフォルダから直接開かないでください（Safari 機能拡張が表示されません）。
 3. アプリケーションから Fidenne を開き、確認ダイアログが表示されたら **開く** をクリックします。
 4. 初回設定ウィンドウの案内に従います。macOS がアクセス権を求めた場合は許可してください。
@@ -169,7 +173,7 @@ Apple · Spotify · Google とは関係のない個人が制作した無料ア�
 いいえ。Fidenne は個人プロジェクトとして開発しており、アプリのソースコードは非公開です。アプリは引き続き無料で配布します。
 
 **拡張機能を作成できる SDK はありますか？**
-ストリーミングサービス用 SDK のプレビューを提供しています。NOTICE.txt と LICENSES を含む [SDK フォルダー](sdk/service-extension/)全体をコピーし、韓国語の[作成ガイド](sdk/service-extension/GUIDE.ko.md)または [AI 用プロンプト](sdk/service-extension/PROMPTS.ko.md)をご覧ください。SDK のライセンスは各ファイルまたは対応する .license ファイルの SPDX 表記で確認できます。アプリで使うには、この規格に対応した Windows 版 Fidenne 0.2.0 以降が必要です。このプレビューだけでは、対応版の配布状況や実際のサービスでのログイン・再生の可否は確認できません。
+ストリーミングサービス用 SDK のプレビューを提供しています。NOTICE.txt と LICENSES を含む [SDK フォルダー](https://github.com/fidenne/fidenne/tree/main/sdk/service-extension)全体をコピーし、韓国語の[作成ガイド](https://github.com/fidenne/fidenne/blob/main/sdk/service-extension/GUIDE.ko.md)または [AI 用プロンプト](https://github.com/fidenne/fidenne/blob/main/sdk/service-extension/PROMPTS.ko.md)をご覧ください。SDK のライセンスは各ファイルまたは対応する .license ファイルの SPDX 表記で確認できます。アプリで使うには、この規格に対応した Windows 版 Fidenne 0.2.0 以降が必要です。このプレビューだけでは、対応版の配布状況や実際のサービスでのログイン・再生の可否は確認できません。
 
 ## イシュー
 

@@ -16,7 +16,7 @@
 
 <p align="center">
   <b>Windows 0.1.0-Beta public beta — <a href="https://github.com/fidenne/fidenne/releases">Download</a> · <a href="https://fidenne.github.io/fidenne/windows.html">Install and use guide</a></b><br>
-  <b>Mac · Public beta 1 · 0.8.7 — <a href="https://github.com/fidenne/fidenne/releases/latest">Download</a> · <a href="https://fidenne.github.io/fidenne/install.html">Install and use guide</a></b>
+  <b>Mac · Public beta 1 · 0.8.8 — <a href="https://github.com/fidenne/fidenne/releases/tag/v0.8.8">Download</a> · <a href="https://fidenne.github.io/fidenne/install.html">Install and use guide</a></b>
 </p>
 
 <br>
@@ -40,7 +40,7 @@ The music still plays in each service's own app, so play counts and ads stay wit
 | Platform | Version | Status | What you need |
 |---|---|---|---|
 | Windows | 0.1.0-Beta | Public beta (first version) | Windows 11, 64-bit (x64), recommended |
-| Mac | 0.8.7 | Public beta 1 | A Mac with Apple silicon, macOS 15 or later |
+| Mac | 0.8.8 | Public beta 1 | A Mac with Apple silicon, macOS 15 or later |
 | iPhone · iPad remote (Fidenne Remote) | App Store version | Released | Connect on the same network as your Windows PC or Mac |
 
 The Windows and Mac versions are numbered separately. Some features came to the Windows version first (for example, receiving the sound of just one streaming app), and some are only in the Mac version (Fidenne Inlet, Audio Unit, the Safari extension and others). What each version includes is in the [install and use guide](https://fidenne.github.io/fidenne/).
@@ -73,6 +73,10 @@ The Playback Chain in the app shows at a glance which path is in use.
 ## Windows 0.1.0-Beta
 
 The first public beta of the Windows version. What it includes, and what this version does not have, are in the [release notes](https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0) and the [Windows install and use guide](https://fidenne.github.io/fidenne/windows.html).
+
+## What's new in Mac 0.8.8
+
+Play music from a separate Fidenne Core through your Mac. Remote controls and lyrics take priority over queued cover images. Editing the EQ table now takes less work per band. [Release notes](https://github.com/fidenne/fidenne/releases/tag/v0.8.8)
 
 ## What's new in Mac 0.8.7
 
@@ -129,9 +133,9 @@ When Smart App Control is on in Windows 11, it blocks this unsigned installer an
 
 Before the first playback, turn down the volume on your DAC and amplifier. The steps in detail, and what stays after uninstalling, are in the [Windows install and use guide](https://fidenne.github.io/fidenne/windows.html); known problems in this beta are in the "Windows 0.1.0-Beta" section of [Known limitations](/docs/user/en/KNOWN_LIMITATIONS.md).
 
-**Mac 0.8.7**
+**Mac 0.8.8**
 
-1. Download the `.dmg` file from the [releases page](https://github.com/fidenne/fidenne/releases/latest) of this repository.
+1. Download the `.dmg` file from the [releases page](https://github.com/fidenne/fidenne/releases/tag/v0.8.8) of this repository.
 2. Open the `.dmg` and drag Fidenne into the **Applications** folder. Do not run it straight from the disk image or the Downloads folder (the Safari extension would not show).
 3. Open Fidenne from Applications and press **Open** if a confirmation window appears.
 4. Follow the first-run setup. Allow the permissions macOS asks for.
@@ -169,7 +173,7 @@ The full list is in the [Privacy notice](/PRIVACY.en.md).
 No. Fidenne is a personal project, and the app's source code is not published. The app stays free.
 
 **Is there an SDK for building extensions?**
-A streaming service SDK preview is available. Copy the entire [SDK folder](sdk/service-extension/), including NOTICE.txt and LICENSES, and follow the [guide](sdk/service-extension/GUIDE.ko.md) or [AI prompts](sdk/service-extension/PROMPTS.ko.md), both in Korean. Each SDK file’s SPDX notice or accompanying .license file specifies its licence. In-app use requires a compatible Fidenne for Windows 0.2.0 or later host. The preview does not confirm that a compatible build has shipped or that sign-in and playback work with a live service.
+A streaming service SDK preview is available. Copy the entire [SDK folder](https://github.com/fidenne/fidenne/tree/main/sdk/service-extension), including NOTICE.txt and LICENSES, and follow the [guide](https://github.com/fidenne/fidenne/blob/main/sdk/service-extension/GUIDE.ko.md) or [AI prompts](https://github.com/fidenne/fidenne/blob/main/sdk/service-extension/PROMPTS.ko.md), both in Korean. Each SDK file’s SPDX notice or accompanying .license file specifies its licence. In-app use requires a compatible Fidenne for Windows 0.2.0 or later host. The preview does not confirm that a compatible build has shipped or that sign-in and playback work with a live service.
 
 ## Issues
 

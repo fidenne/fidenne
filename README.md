@@ -15,7 +15,7 @@
 
 <p align="center">
   <b>Windows 0.1.0-Beta 공개 베타 — <a href="https://github.com/fidenne/fidenne/releases">내려받기</a> · <a href="https://fidenne.github.io/fidenne/ko/windows.html">설치 · 사용 안내</a></b><br>
-  <b>Mac · 공개 베타 1 · 0.8.7 — <a href="https://github.com/fidenne/fidenne/releases/latest">내려받기</a> · <a href="https://fidenne.github.io/fidenne/ko/install.html">설치 · 사용 안내</a></b>
+  <b>Mac · 공개 베타 1 · 0.8.8 — <a href="https://github.com/fidenne/fidenne/releases/tag/v0.8.8">내려받기</a> · <a href="https://fidenne.github.io/fidenne/ko/install.html">설치 · 사용 안내</a></b>
 </p>
 
 <br>
@@ -39,7 +39,7 @@ Apple Music · Spotify · YouTube Music 등 듣던 앱은 그대로 쓰고, Fide
 | 플랫폼 | 판 | 상태 | 필요한 것 |
 |---|---|---|---|
 | Windows | 0.1.0-Beta | 공개 베타(첫 판) | Windows 11, 64비트(x64) 권장 |
-| Mac | 0.8.7 | 공개 베타 1 | Apple 실리콘 Mac, macOS 15 이상 |
+| Mac | 0.8.8 | 공개 베타 1 | Apple 실리콘 Mac, macOS 15 이상 |
 | iPhone · iPad 리모컨(Fidenne Remote) | App Store 판 | 공개 | Windows PC나 Mac과 같은 네트워크에서 연결 |
 
 Windows 판과 Mac 판은 판 번호를 따로 매깁니다. Windows 판에서 먼저 들어온 기능(예: 스트리밍 앱 하나의 소리만 받기)도 있고, Mac 판에만 있는 기능(Fidenne Inlet, Audio Unit, Safari 확장 등)도 있습니다. 판마다 들어 있는 것은 [설치 · 사용 안내](https://fidenne.github.io/fidenne/ko/)에 있습니다.
@@ -72,6 +72,10 @@ PCM Direct 는 Fidenne 이 소리를 처리하지 않고 운영체제를 거쳐 
 ## Windows 0.1.0-Beta
 
 Windows 판의 첫 공개 베타입니다. 들어 있는 것과 이 판에 없는 것은 [릴리스 노트](https://github.com/fidenne/fidenne/releases/tag/windows-v0.1.0)와 [Windows 설치 · 사용 안내](https://fidenne.github.io/fidenne/ko/windows.html)에 있습니다.
+
+## Mac 0.8.8 에서 달라진 것
+
+다른 컴퓨터의 Core 보관함에서 Mac으로 음악을 받아 재생할 수 있습니다. 리모컨의 곡 전환 응답과 EQ 정밀 테이블 편집을 개선했습니다. [0.8.8 사용 안내](https://fidenne.github.io/fidenne/ko/mac-0.8.8/)
 
 ## Mac 0.8.7 에서 달라진 것
 
@@ -128,9 +132,9 @@ Windows 11에서 스마트 앱 컨트롤이 켜져 있으면 서명 없는 이 �
 
 처음 재생하기 전에 DAC 와 앰프의 음량을 낮춰 두세요. 자세한 순서와 제거할 때 남는 데이터는 [Windows 설치 · 사용 안내](https://fidenne.github.io/fidenne/ko/windows.html)에, 이 베타의 알려진 문제는 [알려진 한계](/docs/user/KNOWN_LIMITATIONS.md)의 「Windows 0.1.0-Beta」 절에 있습니다.
 
-**Mac 0.8.7**
+**Mac 0.8.8**
 
-1. 이 저장소의 [릴리스 페이지](https://github.com/fidenne/fidenne/releases/latest)에서 `.dmg` 파일을 받습니다.
+1. 이 저장소의 [릴리스 페이지](https://github.com/fidenne/fidenne/releases/tag/v0.8.8)에서 `.dmg` 파일을 받습니다.
 2. `.dmg` 를 열고 Fidenne 을 **응용 프로그램** 폴더로 끌어 넣습니다. 디스크 이미지 안이나 다운로드 폴더에서 바로 열지 않습니다(Safari 확장이 보이지 않습니다).
 3. 응용 프로그램에서 Fidenne 을 열고, 확인 창이 뜨면 **열기** 를 누릅니다.
 4. 처음 설정 창의 안내를 따릅니다. macOS 가 권한을 물으면 허용합니다.
@@ -170,15 +174,15 @@ Apple · Spotify · Google 과 관계없는 개인이 만든 무료 앱입니다
 **확장을 만들 수 있는 SDK 가 있습니까?**
 스트리밍 서비스 확장을 만드는 **SDK 미리보기**를 제공합니다.
 
-**[한국어 제작 안내서](sdk/service-extension/GUIDE.ko.md)** · **[AI에 붙여 넣을 한국어 요청문](sdk/service-extension/PROMPTS.ko.md)**
+**[한국어 제작 안내서](https://github.com/fidenne/fidenne/blob/main/sdk/service-extension/GUIDE.ko.md)** · **[AI에 붙여 넣을 한국어 요청문](https://github.com/fidenne/fidenne/blob/main/sdk/service-extension/PROMPTS.ko.md)**
 
-1. [sdk/service-extension](sdk/service-extension/) 폴더 전체를 복사합니다. 폴더 안의 `NOTICE.txt`와 `LICENSES`도 함께 복사합니다.
+1. [sdk/service-extension](https://github.com/fidenne/fidenne/tree/main/sdk/service-extension) 폴더 전체를 복사합니다. 폴더 안의 `NOTICE.txt`와 `LICENSES`도 함께 복사합니다.
 2. Node.js 24.2 이상을 준비하고 복사한 폴더에서 안내서에 따라 `template/services/yours.js`를 편집합니다.
 3. 직접 검토한 코드로 `node host-sim/index.mjs --manifest`를 실행한 뒤 `node host-sim/index.mjs`로 가상 데이터를 검사합니다.
 
 앱에서 사용하려면 이 확장 규격을 지원하는 Windows용 Fidenne 0.2.0 이상의 호스트가 필요합니다. 미리보기만으로 호환 앱의 배포 여부나 실제 서비스 로그인·재생 동작을 확인할 수는 없습니다.
 
-이 SDK 폴더의 파일에는 각 파일 또는 짝을 이루는 `.license` 파일에 적힌 SPDX 라이선스가 적용됩니다. [SDK 고지](sdk/service-extension/NOTICE.txt)와 [라이선스 전문](sdk/service-extension/LICENSES/)을 확인해 주세요.
+이 SDK 폴더의 파일에는 각 파일 또는 짝을 이루는 `.license` 파일에 적힌 SPDX 라이선스가 적용됩니다. [SDK 고지](https://github.com/fidenne/fidenne/blob/main/sdk/service-extension/NOTICE.txt)와 [라이선스 전문](https://github.com/fidenne/fidenne/tree/main/sdk/service-extension/LICENSES)을 확인해 주세요.
 
 ## 이슈
 
