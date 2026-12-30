@@ -24,7 +24,7 @@ copy. Review the diff and merge only required permissions into your manifest.
 Repeat the same run and compare as described in README.md. A fixture pass
 does not verify your own endpoint.
 
-## Windows coverage
+**Windows coverage**
 
 Use the opt-in `--require=full` or `--require=name,name` checklist in
 ASK-AI.md for every requested feature. Checklist names such as
@@ -121,7 +121,16 @@ address may be read while listening. Add one row for each control, such as
 `{for:["transport.pause","source.yield"],method:"POST",url:"/control",body:{action:"pause"}}` and
 `{for:["transport.seek"],method:"POST",url:"/control",body:{action:"seek",positionMs:"{positionMs}"}}`
 
-To add later, map state timestamps in milliseconds and expose only real controls.
+Map state timestamps in milliseconds and expose only real controls.
+Successful transport, track starts, queue changes, shuffle, repeat and device
+selection flag a refresh for the next 250 ms subscription tick. Only the
+listener schedules state reads. They never overlap within a subscription.
+A read overtaken by a successful command is discarded. Changing subscriptions
+retires the old poll and invalidates its queue snapshot.
+Long cooldowns use timer steps of at most 60 seconds. For HTTP 429,
+the host can supply a filtered `retry-after` header in seconds (0–3600).
+The template waits at least one second, including when the header is absent.
+Throw `{code:"unknown_method"}` for unsupported controls.
 
 ```js
 // Append "source" to capabilities.
@@ -156,6 +165,9 @@ shows the URL only as a human-visible external link: no network origin is
 granted, no script runs, nothing opens automatically and no credentials or
 codes are collected.
 
+Enter the client ID in Fidenne. Fidenne registers and checks the callback.
+The adapter receives only an account handle.
+
 ```js
 // Append "account" to capabilities.
 auth:"pkce",
@@ -167,9 +179,6 @@ token:"https://auth.example/token",
 api:"https://api.example",
 scopes:"read",
 // Keep authorization endpoints separate from API origins.
-// Enter the client id in Fidenne.
-// The adapter receives only an account handle.
-// Fidenne registers and checks the callback.
 ```
 
 ## queue
@@ -221,6 +230,26 @@ Starts a selected song. Needs playback and remote play access.
 Request: `{for:["track.play"],method:"POST",url:"/play",body:{ref:"{trackRef}"}}`.
 A body can also use `{contextRef}`, `{position}` and, as a list item, `{following}`.
 Add one row for each shape of the body.
+On hosts supporting indexed playback, a change may bind both the opaque
+`{contextRef}` and zero-based safe integer `{position}` instead of `{trackRef}`.
+For example use `body:{context_uri:"x:album:{contextRef}",offset:{position:"{position}"}}`.
+Send a JSON number. Use only a confirmed provider index in that exact context.
+Keep a separate track row for a missing position, filtered results or older hosts.
+
+For a paged album or playlist, set each song's optional `contextPosition` to
+the absolute upstream index before dropping deleted or unavailable entries.
+Do not infer it from visible row numbers. Example A includes a deleted entry
+and a repeated song. The optional node `count` and song `contextPosition`
+must be nonnegative safe integers. A host may supply the node kind as a
+third argument after the node ID and cursor in `browseChildren` (after `call`).
+
+Each indexed row must have an `occurrenceKey`. Omit the position if no key is available.
+For an indexed row, `trackPlay(call,ref,context,position,following,occurrenceKey)`
+may receive the row's opaque key (1–128 ASCII letters, digits, underscores
+or hyphens). Treat it as a local consistency check. It does not authorize
+another request placeholder. If the row changed, avoid starting a different
+recording. Use the selected track alone or report unavailable.
+A changed declaration needs renewed consent.
 
 To add later, report only confirmed continuation, even if context was supplied.
 Send the opaque track and context refs unchanged into the declared request, and
@@ -314,6 +343,11 @@ requests. They need read and device grants. Return at most 100 items, unique
 safe ids and distinct names after trimming and ignoring case. Set current
 to thisComputer, elsewhere or unknown. Include currentId for known activity.
 Without a current id, a known active location suppresses switching.
+The sole exception is an explicitly restricted remote player. Exclude it
+from all choices and return `current:"elsewhere",currentId:null,restrictedActive:true`.
+Never use this exception for an unidentified player. With the flag absent or
+false, ordinary checks apply. After a switch, confirm the selected id is
+current and appears exactly once in the refreshed list.
 
 Request: `{for:["devices.list"],method:"GET",url:"/devices"}`
 
@@ -338,7 +372,12 @@ Adds a song at the end. Needs queue and permission to write.
 
 Request: `{for:["queue.append"],method:"POST",url:"/queue/append",body:{ref:"{trackRef}"}}`
 
-To add later, refresh the queue after append.
+After a successful append, insertion, jump or shuffle the template emits queue.changed() with no arguments.
+Notifications require negotiated queue and read access and are coalesced
+within one second. Return `currentRef` on queue reads when the service
+identifies the current track in the same response. Use null or omit it when
+unknown. The template cancels superseded queue reads and clears old jump
+revisions on queue changes. Re-read the queue before trying a jump again.
 
 ```js
 // Append "queue.append" to capabilities.
@@ -419,8 +458,7 @@ async setRepeat(call,value) {
   const state = {off:"off",all:"context",one:"track"}[value]
   const path = "/repeat"
   const body = JSON.stringify({mode:state})
-  const result = await call(path,{
-    method:"POST",body,
+  const result = await call(path,{method:"POST",body,
     headers:{"content-type":"application/json"}
   })
   if (!result.accepted) throw {code:"busy"}

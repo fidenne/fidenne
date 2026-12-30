@@ -6,7 +6,7 @@ import assert from "node:assert/strict"
 import {AsyncLocalStorage} from "node:async_hooks"
 import {start} from "../fake-service/index.mjs"
 import {abilityOf,allowed,rules} from "./requests.mjs"
-import {personal,requirementNames,requirements} from "./personal.mjs"
+import {personal,requirementNames,requirements,requirementSummary} from "./personal.mjs"
 import {CASES,declare,runCase} from "./cases.js"
 import custom from "../template/services/yours.js"
 if(process.argv.includes("--live")) throw Error("offline simulator only")
@@ -84,12 +84,14 @@ if (custom.id) {
     if (json || results) {
       if (json) report(JSON.stringify({
         findings:findings.map(f=>({...f,...f.verdict==="pass"?{}:rules[f.code]})),
-        ...results?{requirements:results,offlineOnly:true,liveVerified:false,blocked}:{}
+        ...results?{requirements:results,summary:requirementSummary(results),offlineOnly:true,liveVerified:false,blocked}:{}
       },null,2))
       else {
         for (const f of findings) if (["fail","undecided","skipped"].includes(f.verdict))
           report(["CHECK "+f.case,f.verdict,f.code].join(" | "))
         for (const r of results) report(["REQUIRE "+r.name,r.status,r.reason].join(" | "))
+        for (const [group,names] of Object.entries(requirementSummary(results)))
+          if (names.length) report("SUMMARY "+group+" | "+names.join(", "))
         report("YOURS "+(blocked?"BLOCKED":"OFFLINE COVERAGE ONLY")+" | no live test")
       }
       process.exit(blocked?1:0)
@@ -124,12 +126,12 @@ function negotiate(adapter,minor) {
 
 async function run(shape,s) {
   const adapter=create(s)
-  const hello=negotiate(adapter,0)
   assert.equal(negotiate(adapter,2).minor,0)
   assert.throws(()=>adapter.hello({protocol:1,minor:-1}))
   assert.equal(adapter.hello({protocol:1}).minor,0)
   assert.deepEqual(adapter.hello({protocol:1,minor:1,knownCapabilities:[]}).capabilities,[])
   assert.throws(()=>adapter.hello({protocol:2}))
+  const hello=negotiate(adapter,0)
   const status=runs[shape]=Object.fromEntries(hello.capabilities.map(k=>[k,"untested"]))
   const ability={browseRoot:"browse",browseChildren:"browse",artworkGet:"artwork",
     queueGet:"queue",
@@ -139,9 +141,9 @@ async function run(shape,s) {
     libraryRemove:"library.remove",linkOpen:"link.open",storageClear:"storage.clear"}
   // Each hook runs under the host request it answers, as in the app.
   const parent=new AsyncLocalStorage()
-  const wire={browseRoot:["browse.root"],browseChildren:["browse.children","nodeId","cursor"],
+  const wire={browseRoot:["browse.root"],browseChildren:["browse.children","nodeId","cursor","kind"],
     search:["search","query","kinds","cursor"],queueGet:["queue.get","limit"],artworkGet:["artwork.get","artRef","size"],
-    trackPlay:["track.play","trackRef","contextRef","position","following"],trackResolve:["track.resolve","trackRef"],
+    trackPlay:["track.play","trackRef","contextRef","position","following","occurrenceKey"],trackResolve:["track.resolve","trackRef"],
     queueAppend:["queue.append","trackRef"],queueNext:["queue.next","trackRef"],queueJump:["queue.jump","revision","position"],
     setShuffle:["shuffle.set","value"],setRepeat:["repeat.set","value"],devicesList:["devices.list"],
     devicesSelect:["devices.select","id"],librarySave:["library.save","trackRef"],libraryRemove:["library.remove","trackRef"],
@@ -154,7 +156,7 @@ async function run(shape,s) {
       const cap=ability[key]??(key==="search"?"search":"source")
       if (Object.hasOwn(status,cap)) { touched.delete(cap); touched.add(cap) }
       const [operation,...names]=wire[key]??["transport."+key]
-      return parent.run({operation,changed:false,given:Object.fromEntries(names.map((n,i)=>[n,args[i]]))},()=>fn(...args))
+      return parent.run({operation,changed:false,given:Object.fromEntries(names.map((n,i)=>[n,args[i]]).filter(([,v])=>v!=null))},()=>fn(...args))
     }
   }})
   const has=k=>hello.capabilities.includes(k)
@@ -164,7 +166,20 @@ async function run(shape,s) {
   rules(expected.requests,expected.scopes,origins.filter(x=>!login.includes(x)))
   if (generating) {
     assert(s.id && s.name && ["key","deviceCode","pkce","none"].includes(s.auth))
-    writeFileSync(file,JSON.stringify(expected,null,2)+"\n")
+    const output=JSON.stringify(expected,null,2)+"\n"
+    if (!custom.id) {
+      // Only the untouched starter may generate A. Never replace a user's file.
+      try {
+        assert.deepEqual(custom,{id:"",name:"",api:"",auth:"none",identity:"",
+          appLinks:[],requests:[],documents:{},samples:{},capabilities:[]})
+        assert.deepEqual(JSON.parse(readFileSync(file,"utf8").replace(/^\ufeff/,"")),JSON.parse(output))
+      } catch (error) {
+        if (error.code==="ENOENT") writeFileSync(file,output,{flag:"wx"})
+        else throw Error("Set a service id in template/services/yours.js before generating a manifest.")
+      }
+      return
+    }
+    writeFileSync(file,output)
     return
   }
   report(shape.toUpperCase()+" ("+s.auth+")")
@@ -198,7 +213,11 @@ async function run(shape,s) {
     assert(r.status<300 || r.status>=400)
     const bytes=Buffer.from(await r.arrayBuffer())
     assert(bytes.length<=4194304)
-    return {status:r.status,headers:{"content-type":r.headers.get("content-type")},body:bytes.toString()}
+    const responseHeaders={"content-type":r.headers.get("content-type")}
+    const retry=r.headers.get("retry-after")
+    if (r.status===429 && retry && /^[0-9]{1,5}$/.test(retry) && Number(retry)<=3600)
+      responseHeaders["retry-after"]=retry
+    return {status:r.status,headers:responseHeaders,body:bytes.toString()}
   }
   globalThis.fidenne={
     get account(){return handle},
@@ -438,9 +457,13 @@ async function run(shape,s) {
       const after=await sample()
       assert(after.track.title===hit.title && after.positionMs>before.positionMs)
       const rows=await pages(ext.browseChildren,list.id)
-      assert.equal((await ext.trackPlay(song.ref,list.id,rows.length-1)).follows,"context")
+      // The service has a deleted entry at raw position 1.
+      assert.equal(rows[1].contextPosition,2)
+      assert.equal(rows.at(-1).contextPosition,rows.length)
+      assert.equal((await ext.trackPlay(song.ref,list.id,rows.at(-1).contextPosition,undefined,rows.at(-1).occurrenceKey)).follows,"context")
       assert.equal((await ext.queueGet(50)).items.length,0)
-      assert.equal((await ext.trackPlay(song.ref,list.id,1)).follows,"context")
+      assert.equal((await ext.trackPlay(song.ref,list.id,rows[1].contextPosition,undefined,rows[1].occurrenceKey)).follows,"context")
+      assert.equal((await ext.queueGet(50)).currentRef,song.ref)
       // Liked has no address. Only the host can supply songs to follow the press.
       const liked=await pages(ext.browseChildren,"liked")
       const tail=liked.slice(2).filter(x=>x.playable!==false).map(x=>x.ref)
@@ -455,7 +478,7 @@ async function run(shape,s) {
       assert.equal(partial.complete,false)
       assert.equal((await ext.queueJump(partial.revision,0)).mode,"unavailable")
       const stale=await ext.queueGet(50)
-      // Transport advances the provider revision without replacing the cached snapshot.
+      // Transport invalidates the cached snapshot before a jump.
       await ext.next()
       await ext.previous()
       assert.equal((await ext.queueJump(stale.revision,0)).mode,"unavailable")

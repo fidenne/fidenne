@@ -7,6 +7,12 @@
 The extension author is responsible for following the attached service's terms.
 An extension by others must not be called official Fidenne.
 
+For the shared music screen, start with the [folder example](GUIDE.ko.md#홈에-일곱-목록-보이기).
+Give each song or artist chart its own id and a title showing the period
+from the first chart onward. Keep repeated plays in history. Hand over
+the offline results, missing features and [Windows checks](GUIDE.ko.md#windows에-설치하고-소리-연결하기).
+Simulation cannot confirm activation, account access or audible playback.
+
 ## Prompts to paste
 
 Give this folder to an assistant and replace SERVICE by the service's name.
@@ -193,3 +199,16 @@ declared. Broken means previously passing and now absent or failed. Each
 check records the abilities it calls. If a grouped check stops, inspect
 the last called ability first. Later untested actions are inconclusive.
 Snapshots contain ability statuses only.
+
+## Optional metadata lookup
+
+For script extensions, `contentPolicy.lookup` in `template/extension.json`
+accepts `"allow"` or `"deny"` for non-AI metadata and video searches using
+only the song title, artist, album and duration. An explicit deny always
+blocks these searches. If omitted, both `lyrics` and `ai` must be `"allow"`.
+User consent and destination settings still apply. This grants no lyrics,
+AI, account or network permissions. Web players cannot declare this field.
+
+The current generator does not preserve this option. After each
+`node host-sim/index.mjs --manifest`, review the generated manifest and
+restore your intended policy before installing or sharing the extension.

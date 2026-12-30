@@ -34,6 +34,19 @@ const full=["account",...shelves.keys(),"search.song","search.album","search.pla
   "artwork","source",...controls,"track.play","queue","queue.append","shuffle",...devices,
   "library.save","library.remove","manual.sound"]
 const accepted=new Set([...full,...protocolCapabilities,"desktop.identity","transport.toggle"])
+// Optional in the product does not waive a strict requirement. A citation
+// is an author's declaration, never proof of provider policy or coverage.
+export function requirementSummary(rows) {
+  const summary={optional:[],serviceNotes:[],missing:[],pending:[],otherUnsupported:[]}
+  for (const {name,status,reason} of rows) {
+    if (["browse.recommended","transport.toggle"].includes(name)) summary.optional.push(name)
+    if (status==="unsupported")
+      summary[reason==="service_note"?"serviceNotes":"otherUnsupported"].push(name)
+    else if (status==="missing" || status==="pending") summary[status].push(name)
+  }
+  return summary
+}
+
 export function requirementNames(value) {
   if (value==="full") return [...full]
   if (value==="full.identity") return [...full.slice(0,-1),"desktop.identity"]
@@ -82,13 +95,24 @@ export async function requirements(names,s,manifest,findings) {
   }
   const kind=row=>row.ref!==undefined?"song":row.kind
   const playable=row=>row.playable!==false
-  const children=async id=>rows(await probe("browseChildren",[id,null]))
+  async function children(id,nodeKind) {
+    const seen=new Set()
+    let cursor=null
+    for (;;) {
+      const result=await probe("browseChildren",[id,cursor,nodeKind])
+      const items=rows(result)
+      if (items.length || !result?.next) return items
+      cursor=result.next
+      if (typeof cursor!=="string" || seen.has(cursor) || seen.size>=8) throw pending("invalid_page")
+      seen.add(cursor)
+    }
+  }
   const roots=async()=>rows(await probe("browseRoot",[],"optional"))
   async function detail(row) {
     if (kind(row)==="song") return covered
     const problem=wiring("browse")
     if (problem) return problem
-    const items=await children(row.id)
+    const items=await children(row.id,row.kind)
     return items.some(item=>playable(item) && (kind(item)==="song" ||
       kind(row)==="artist" && kind(item)==="album"))?covered:pending("needs_detail")
   }
@@ -137,7 +161,10 @@ export async function requirements(names,s,manifest,findings) {
     const data=await probe("devicesList",[])
     if (!Array.isArray(data?.items) || data.items.length>100 ||
         !["thisComputer","elsewhere","unknown"].includes(data.current) ||
-        (data.currentId==null?data.current!=="unknown":typeof data.currentId!=="string"))
+        (data.restrictedActive!==undefined && typeof data.restrictedActive!=="boolean") ||
+        (data.restrictedActive===true
+          ? data.current!=="elsewhere" || data.currentId!==null
+          : data.currentId==null?data.current!=="unknown":typeof data.currentId!=="string"))
       return pending("invalid_devices")
     const ids=new Set(),labels=new Set()
     for (const item of data.items) {

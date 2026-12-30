@@ -16,9 +16,17 @@ function item(x) {
     ...(x.blocked?{playable:false,reason:"unavailable"}:{})}
 }
 // Return a page, counting deleted entries in the upstream offset.
-function page(p) {
+function page(p,indexed=false) {
   const end=p.offset+p.limit
-  return {revision:p.revision,items:p.entries.map(e=>e.media).filter(Boolean).map(item),
+  const items=[]
+  for (const [index,{media}] of p.entries.entries()) {
+    if (!media) continue
+    const row=item(media)
+    if (indexed && media.type==="song" && typeof row.occurrenceKey==="string" &&
+        /^[A-Za-z0-9_-]{1,128}$/.test(row.occurrenceKey)) row.contextPosition=p.offset+index
+    items.push(row)
+  }
+  return {revision:p.revision,items,
     next:p.next || (end<p.total?String(end):null)}
 }
 const post=(call,path,data)=>call("/"+path,{method:"POST",body:JSON.stringify(data)})
@@ -67,7 +75,7 @@ export default {
     const path=({liked:"/me/saved",albums:"/collection/records",playlists:"/me/lists"})[key]
       || "/contents/"+encodeURIComponent(key)
     return page(await call(cursor && cursor.startsWith("https:")?cursor:
-      path+"?limit=3&offset="+Number(cursor||0),{scope:"library"}))
+      path+"?limit=3&offset="+Number(cursor||0),{scope:"library"}),path.startsWith("/contents/"))
   },
   // Return {items,next} for requested kinds, preserving each continuation.
   async search(call,query,kinds,cursor) {
@@ -91,7 +99,7 @@ export default {
   // Return {items,source} with at most limit songs.
   async queueGet(call,limit) {
     const q=await call("/queue?limit="+limit,{scope:"queue"})
-    return {items:q.upcoming.map(item),source:q.collection,complete:q.complete,revision:q.revision}
+    return {items:q.upcoming.map(item),currentRef:q.current? id(q.current.uri):null,source:q.collection,complete:q.complete,revision:q.revision}
   },
   // Return state with track and optional format, or {available:false,playing:false,at:Date.now()}.
   async state(call) {

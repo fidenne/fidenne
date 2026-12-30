@@ -51,6 +51,12 @@ Never guess an AppID or approve capture automatically. Verify live capture
 separately. Keep a requested manual fallback on
 the checklist even if declared capture prevents its use.
 
+The JSON `summary.optional` lists requested product options (recommendations
+and toggle). `summary.serviceNotes` lists cited provider restrictions as
+declared by the author. Review the official source separately. These lists
+can overlap. Neither changes the strict gate. Keep separate play and pause
+if there is no toggle. Never substitute top or recent items for recommendations.
+
 Compare `requirements[].name` against the original list. A missing array or
 row means the check is incomplete, including on kits that ignore this flag.
 Check `blocked` and every ordinary finding. A result of `covered_offline`
@@ -120,6 +126,13 @@ The installation folder must be named exactly the manifest `id`: copy
    exact value. Do not shorten a prefix on the way out (`pl_demo` and
    `al_demo` must not both become `demo`). If kinds use different fixed paths,
    return each endpoint's own id and declare a row for each fixed path.
+   Return structured folders with unique id, kind "folder", role and title.
+   Use role "top" for separate song and artist lists. Label every period,
+   including the first, e.g. "Top Songs (4 weeks)" and "Top Artists (4 weeks)".
+   Map each distinct id to the corresponding query. Preserve history order
+   and repeats in "recent". Test a repeated song after a removed row using
+   its original zero-based contextPosition. A direct search hit has no
+   playlist position. Check upcoming queue entries separately from now playing.
 2. For desktop listening use the official app, Windows media controls and
    capture. For a packaged app put its exact identity in the manifest; the
    person approves that app in Fidenne. Start music in shared mode.
@@ -227,8 +240,9 @@ pass. The code runs without Node and without a browser: no `URL`,
 `URLSearchParams`, `Buffer`, `fetch` or `console`. Use `encodeURIComponent`.
 
 The queue check runs `queueGet` on normal samples and on an empty queue made
-with the same fake API, including an upstream answer with `currently_playing`
-null and an empty `queue` array. `items` is required, at most 50 songs;
+with the same fake API. Replay preserves `currently_playing` and empties only
+the `queue` array. Test an unknown current track separately with an explicit
+null sample. A rejected read remains a failed check. `items` is required, at most 50 songs;
 `complete` is an optional boolean; `revision` when present must be a non-blank
 single-line string, so omit it or use null when unknown and never return an
 empty or whitespace revision; `source` is an optional string. Unrelated extra
@@ -256,6 +270,9 @@ Include the following in the final report.
 - The first YOURS block and what works offline. Skip the example results.
   “no request declared” must say none.
 - What fails or falls back and why. Distinguish missing setup from limits.
+- Give the first error code and next action. Keep documented provider limits
+  incomplete in strict results. Walk the user through checking activation
+  availability, required scopes, home, search and queue without claiming access.
 - What to register, where, the callback, any developer setup page
   (`registrationUrl` and `registrationHint`) and where to enter the client ID.
 - Unconfirmed paths, scopes, app details (including any unverified

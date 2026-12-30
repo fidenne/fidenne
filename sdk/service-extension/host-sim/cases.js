@@ -15,7 +15,7 @@ const CAPABILITIES=["source","track.play","browse","search","resolve","artwork",
 export const ABSENT=["URL","URLSearchParams","TextEncoder","TextDecoder","Buffer","process","console","require",
   "structuredClone","atob","btoa","fetch","crypto","Headers","Request","Response","AbortController",
   "setInterval","setImmediate","Intl","window","document","localStorage"]
-const FAULTS=["invalid_params","scope_denied","not_found","busy","cancelled","host_denied","rate_limited","internal"]
+const FAULTS=["unknown_method","invalid_params","scope_denied","not_found","busy","cancelled","host_denied","rate_limited","internal"]
 const REASONS=["region","subscription","removed","restricted","unavailable","protected","app_exclusive"]
 const KINDS=["song","album","artist","playlist"], NODES=["album","artist","playlist","folder"]
 const ROLES=["liked","playlists","albums","recent","top","recommended","other"]
@@ -30,8 +30,26 @@ const IDENTITY=/^[a-z0-9][a-z0-9.-]{2,49}_[a-hjkmnp-tv-z0-9]{13}![a-z][a-z0-9._-
 export const completeAppId=value=>typeof value==="string" && IDENTITY.test(value)
 const ROUTE=/^[a-z][a-z0-9+.-]*:\/\/[a-z0-9_-]+\/\{id\}$/
 
+// Match the Windows manifest's identifier, display labels and numeric version.
+function validLabel(value) {
+  return typeof value==="string" && value.length>=1 && value.length<=80 &&
+    value.trim()===value && !value.toLowerCase().includes("fidenne") &&
+    !/[\p{Cc}\p{Cf}\u2028\u2029\u2065]/u.test(value)
+}
+function validVersion(value) {
+  return typeof value==="string" && value.length<=4096 && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(value) &&
+    value.split(".").every(part=>Number.isSafeInteger(Number(part)))
+}
+
 // The declaration that belongs to a service.
 export function declare(s,capabilities=s.capabilities,abilityOf) {
+  const {id,name,version="1.0.0",publisher="Example"}=s
+  if (typeof id!=="string" || !/^[a-z0-9_-][a-z0-9_.-]{0,63}$/.test(id) ||
+      id.endsWith(".") || id.includes("fidenne"))
+    throw Object.assign(new Error("Invalid service id"),{field:"id"})
+  if (!validLabel(name)) throw Object.assign(new Error("Invalid service name"),{field:"name"})
+  if (!validVersion(version)) throw Object.assign(new Error("Invalid service version"),{field:"version"})
+  if (!validLabel(publisher)) throw Object.assign(new Error("Invalid publisher"),{field:"publisher"})
   const registrationUrl=s.registrationUrl, registrationHint=s.registrationHint
   if (registrationUrl!==undefined || registrationHint!==undefined) {
     if (s.auth!=="pkce") {
@@ -57,7 +75,7 @@ export function declare(s,capabilities=s.capabilities,abilityOf) {
   if (capabilities.includes("source")) scopes.add("playback")
   if (oauth) scopes.add("settings")
   const out={
-    protocol:1,id:s.id,name:s.name,version:"1.0.0",publisher:"Example",kind:"script",
+    protocol:1,id,name,version,publisher,kind:"script",
     entry:"main.js",minApp:"0.2.0",appLinks:s.appLinks??[],scopes:[...scopes],
     network:origins.map(origin=>({origin,purpose:"Approved service requests"})),
     requests:(s.requests??[]).map(r=>({...r,for:r.for.filter(o=>!abilityOf||capabilities.includes(abilityOf(o))),
@@ -180,6 +198,8 @@ function requestCanonical(url) {
   return !/["<>`^{}|]/.test(m[2]) && !(m[3]!==undefined && /["<>`^{}|]/.test(m[3]))
 }
 export function allowed(list,operation,given,request) {
+  if (operation==="track.play" && Object.hasOwn(given,"position") &&
+      (!Number.isSafeInteger(given.position) || given.position<0)) return false
   return list.some(r=>matches(r,operation,given,request))
 }
 function matches(r,operation,given,{method,url,headers={},body}) {
@@ -249,11 +269,11 @@ function same(a,b) {
 // outgoing request into a pass.
 const BOUND={
   browseRoot:["browse.root"],
-  browseChildren:["browse.children","nodeId","cursor"],
+  browseChildren:["browse.children","nodeId","cursor","kind"],
   search:["search","query","kinds","cursor"],
   queueGet:["queue.get","limit"],
   artworkGet:["artwork.get","artRef","size"],
-  trackPlay:["track.play","trackRef","contextRef","position","following"],
+  trackPlay:["track.play","trackRef","contextRef","position","following","occurrenceKey"],
   trackResolve:["track.resolve","trackRef"],
   queueAppend:["queue.append","trackRef"],
   queueNext:["queue.next","trackRef"],
@@ -275,7 +295,7 @@ function binding(hook,args) {
     return {operation,given:action==="seek"?{positionMs:position}:{}}
   }
   const [operation,...names]=BOUND[hook]??["transport."+hook]
-  return {operation,given:Object.fromEntries(names.map((name,i)=>[name,args[i]]))}
+  return {operation,given:Object.fromEntries(names.map((name,i)=>[name,args[i]]).filter(([,v])=>v!=null))}
 }
 function declaredRequests(service,manifest) {
   let rows
@@ -353,7 +373,7 @@ function trouble(r,method,more={}) {
 }
 
 // The rows of one page, or the finding that stops the case.
-async function page(s,hook,args,method,more) {
+async function page(s,hook,args,method,more,seen=new Set()) {
   const r=await s.run(hook,...args)
   if (r.error) return {stop:trouble(r,method,more)}
   const items=Array.isArray(r.result)?r.result:r.result?.items
@@ -363,6 +383,13 @@ async function page(s,hook,args,method,more) {
   const rows=Array.from(items).filter(x=>x!=null)
   if (r.invented && rows.length && rows.every(row=>standins.has(row)))
     return {stop:["undecided","needs_sample",{method,line:r.invented.line,...more}]}
+  const next=r.result?.next
+  if (hook==="browseChildren" && !rows.length && !r.invented && typeof next==="string" && next) {
+    if (seen.has(next) || seen.size>=8)
+      return {stop:["undecided","no_rows",{method,...more}]}
+    seen.add(next)
+    return page(s,hook,[args[0],next,args[2]],method,more,seen)
+  }
   return {items:rows,calls:r.calls,invented:r.invented}
 }
 const typeOf=x=>x===undefined?"missing":x===null?"null":Array.isArray(x)?"array":
@@ -383,6 +410,8 @@ export function badRow(x,invented) {
   if (!song && !NODES.includes(String(x.kind))) return {field:"kind",expected:"kind",got:"other"}
   if (invented) return
   if (song) return badQueueTrack(x)
+  if (present(x,"count") && (!Number.isSafeInteger(x.count) || x.count<0))
+    return {field:"count",expected:"integer",got:typeOf(x.count)}
   if (x.role!=null && !ROLES.includes(x.role)) return {field:"role",expected:"role",got:"other"}
   if (x.revision!=null && opaqueBad(x.revision)) return {field:"revision",...opaqueBad(x.revision)}
   for (const field of ["subtitle","artRef"]) if (x[field]!=null && textBad(x[field]))
@@ -423,6 +452,12 @@ function badQueueTrack(x) {
     const bad=textBad(x[f])
     if (bad) return {field:f,...bad}
   }
+  if (present(x,"contextPosition")) {
+    if (!Number.isSafeInteger(x.contextPosition) || x.contextPosition<0)
+      return {field:"contextPosition",expected:"integer",got:typeOf(x.contextPosition)}
+    if (typeof x.occurrenceKey!=="string" || !/^[a-zA-Z0-9_-]{1,128}$/.test(x.occurrenceKey))
+      return {field:"occurrenceKey",expected:"string",got:"other"}
+  }
   if (present(x,"explicit") && typeof x.explicit!=="boolean")
     return {field:"explicit",expected:"boolean",got:typeOf(x.explicit)}
   for (const f of ["isrc","occurrenceKey"]) if (present(x,f) && x[f]!==null) {
@@ -454,6 +489,8 @@ function badAvailability(x) {
 export function badQueue(r) {
   if (r===null || typeof r!=="object" || Array.isArray(r))
     return {field:"result",expected:"object",got:typeOf(r)}
+  if (r.currentRef!=null && opaqueBad(r.currentRef))
+    return {field:"currentRef",...opaqueBad(r.currentRef)}
   if (present(r,"complete") && r.complete!==null && typeof r.complete!=="boolean")
     return {field:"complete",expected:"boolean",got:typeOf(r.complete)}
   if (present(r,"revision") && r.revision!==null) {
@@ -476,7 +513,7 @@ function emptyQueueSample(value) {
   if (!value || typeof value!=="object" || Array.isArray(value)) return
   if (!Object.hasOwn(value,"currently_playing") || !Array.isArray(value.queue)) return
   const out=copy(value)
-  out.currently_playing=null
+  // Empty upcoming items do not imply the current track disappeared.
   out.queue=[]
   return out
 }
@@ -488,7 +525,10 @@ const all={
       rows.push(["fail","hook_missing",{capability:k}])
     let want
     try { want=declare(service) } catch (error) {
-      const field=error?.field==="registrationUrl" || error?.field==="registrationHint" ? error.field : "api"
+      const key=error?.field
+      if (["id","name","version","publisher"].includes(key))
+        return [...rows,["fail","declaration_differs",{field:key}]]
+      const field=key==="registrationUrl" || key==="registrationHint" ? key : "api"
       return [...rows,["fail","service_settings",{field}]]
     }
     const text=x=>{
@@ -498,6 +538,13 @@ const all={
       if (typeof x!=="object") throw new TypeError("Non-JSON declaration value")
       return "{"+Object.keys(x).sort().map(k=>JSON.stringify(k)+":"+text(x[k])).join(",")+"}"
     }
+    // Older kits ask authors to edit the generated metadata manually. Match
+    // explicit author fields exactly and still validate manual values.
+    if (!validVersion(manifest?.version) || service.version!==undefined && want.version!==manifest.version)
+      rows.push(["fail","declaration_differs",{field:"version"}])
+    if (manifest?.publisher!==undefined && !validLabel(manifest.publisher) ||
+        service.publisher!==undefined && want.publisher!==manifest?.publisher)
+      rows.push(["fail","declaration_differs",{field:"publisher"}])
     for (const field of ["protocol","kind","entry","id","name","scopes","network","requests","capture","appLinks","settings","auth"]) {
       const left=want[field], right=manifest?.[field]
       const strip=x=>field==="network"?x?.map?.(n=>n?.origin):field==="settings"?x?.map?.(n=>n?.key):x
@@ -651,7 +698,7 @@ const all={
       else take(p,"search")
     }
     for (const [kind,id] of first) {
-      const p=await page(x,"browseChildren",[id,null],"browse.children",{kind})
+      const p=await page(x,"browseChildren",[id,null,kind],"browse.children",{kind})
       if (p.stop) rows.push(p.stop[1]==="answered_error" && p.stop[2]?.got!=="host_denied"
         ?["fail","row_not_opened",p.stop[2]]:p.stop)
       else if (!p.items.length && p.invented) rows.push(["undecided","needs_sample",{method:"browse.children",kind,line:p.invented.line}])

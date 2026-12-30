@@ -7,9 +7,10 @@ import {spawnSync} from "node:child_process"
 import {join} from "node:path"
 import {tmpdir} from "node:os"
 import {pathToFileURL} from "node:url"
-import {CASES,HOST_CAPABILITIES,declare,runCase,standin,validRegistrationHint,validRegistrationUrl} from "./cases.js"
+import {badRow,badQueue,CASES,HOST_CAPABILITIES,declare,runCase,standin,validRegistrationHint,validRegistrationUrl} from "./cases.js"
 import {create} from "../template/main.js"
-import {personal,requirementNames,requirements} from "./personal.mjs"
+import {allowed,rules as requestRules} from "./requests.mjs"
+import {personal,requirementNames,requirements,requirementSummary} from "./personal.mjs"
 import a from "../template/services/a.js"
 import b from "../template/services/b.js"
 import {desktop} from "../template/services/c.js"
@@ -448,14 +449,14 @@ test("queue_result replays an empty queue from one normal sample",async()=>{
   const service={...good,capabilities:["queue"],samples:{"/queue":sample},
     async queueGet(call,limit) {
       const q=await call("/queue?limit="+limit)
-      seen.push(q.currently_playing?.id??null)
-      const ids=[q.currently_playing?.id,...(q.queue??[]).map(x=>x.id)].filter(Boolean)
+      seen.push([q.currently_playing?.id,q.queue.length])
+      const ids=q.queue.map(x=>x.id)
       return {items:[],complete:true,revision:ids.join("-")}
     }}
   const rows=await run("queue_result",service)
   assert.deepEqual(codes(rows),["queue_invalid"])
   assert.deepEqual([rows[0].field,rows[0].expected,rows[0].got],["revision","string","empty"])
-  assert.deepEqual(seen,["now",null])
+  assert.deepEqual(seen,[["now",1],["now",0]])
   assert.deepEqual(sample,{currently_playing:{id:"now"},queue:[{id:"a"}]})
   assert.equal(service.samples["/queue"],sample)
   const absent={...service,async queueGet(call,limit) {
@@ -464,6 +465,23 @@ test("queue_result replays an empty queue from one normal sample",async()=>{
     return {items:[],complete:true,...(ids.length?{revision:ids.join("-")}:{})}
   }}
   assert.deepEqual(codes(await run("queue_result",absent)),[])
+})
+
+test("queue_result distinguishes an empty tail from an unknown current track",async()=>{
+  const seen=[]
+  const service={...good,capabilities:["queue"],
+    samples:{"/queue":{currently_playing:{id:"A"},queue:[song]}},
+    async queueGet(call,limit) {
+      const q=await call("/queue?limit="+limit)
+      if (!q.currently_playing) throw {code:"not_found"}
+      seen.push(q.queue.length)
+      return {currentRef:q.currently_playing.id,items:q.queue}
+    }}
+  assert.deepEqual((await run("queue_result",service)).map(r=>r.verdict),["pass"])
+  assert.deepEqual(seen,[1,0])
+  const unknown={...service,samples:{"/queue":{currently_playing:null,queue:[]}}}
+  const rows=await run("queue_result",unknown)
+  assert.deepEqual(rows.map(r=>[r.verdict,r.code,r.got]),[["fail","answered_error","not_found"]])
 })
 
 test("a declaration compares nested request bodies with ordered arrays",async()=>{
@@ -557,12 +575,18 @@ test("opt-in CLI checks the author's roles, preserves default JSON and rejects o
   const cli=(...args)=>spawnSync(process.execPath,["host-sim/index.mjs","--json",...args],{cwd,encoding:"utf8"})
   assert.equal(cli("--require=full").status,2) // empty template must never check example A
   const service={id:"org.example.required",name:"Required",auth:"none",api:"https://songs.invalid",
+    version:"1.0.8",publisher:"Independent Author",
     capabilities:["browse"],requests:[{for:["browse.children"],method:"GET",url:"/items/{nodeId}"}],
     samples:{"/items/x":{items:[song]}}}
   writeFileSync(join(cwd,"template/services/yours.js"),
     'export default {...'+JSON.stringify(service)+',browseRoot(){return [{id:"x",kind:"folder",role:"liked",title:"Liked"}]},'+
     'browseChildren(call,id){return call("/items/"+id)}}\n')
-  writeFileSync(join(cwd,"template/extension.json"),JSON.stringify(declare(service)))
+  const generated=cli("--manifest")
+  assert.equal(generated.status,0,generated.stderr)
+  const manifest=JSON.parse(readFileSync(join(cwd,"template/extension.json"),"utf8"))
+  for (const key of ["id","name","version","publisher"]) assert.equal(manifest[key],service[key])
+  assert.deepEqual(manifest.scopes,["read"])
+  assert.deepEqual(manifest.requests,[{...service.requests[0],url:service.api+"/items/{nodeId}"}])
   assert.deepEqual(Object.keys(JSON.parse(cli().stdout)),["findings"])
   const ok=cli("--require=browse.liked,manual.sound")
   assert.equal(ok.status,0,ok.stdout)
@@ -633,6 +657,17 @@ test("device selection requires both hooks, a distinct choice and a bound change
   const half={...service,capabilities:["devices.list"]}
   assert.match(personal(half,""),/requires the device pair/)
   assert.equal((await strict(half,"devices.list"))[0].reason,"device_pair")
+  const restricted={current:"elsewhere",currentId:null,restrictedActive:true}
+  const {items}=service.samples["/devices"]
+  for (const patch of [{current:"unknown"},{current:"thisComputer"},{currentId:"dev"},
+      {currentId:undefined},{restrictedActive:false},{restrictedActive:"true"},{restrictedActive:undefined}]) {
+    service.samples["/devices"]={items,...restricted,...patch}
+    assert.equal((await strict(service,"devices.select"))[0].reason,"invalid_devices")
+  }
+  service.samples["/devices"]={items,...restricted}
+  assert.deepEqual((await strict(service,"devices.list,devices.select")).map(r=>r.status),
+    ["covered_offline","covered_offline"])
+  service.samples["/devices"]={current:"unknown",items}
   service.samples["/devices"].items.push({name:"PLAYER",id:"dev2"})
   assert.equal((await strict(service,"devices.select"))[0].reason,"invalid_devices")
 })
@@ -717,4 +752,451 @@ test("Pier preserves opaque request ids and handles missing artwork dimensions",
   await a.trackPlay(async (_,options)=>{
     assert.equal(JSON.parse(options.body).context_uri,"a:album:part:1")
   },"s1","album:part:1")
+})
+
+test("indexed playback binds both context and exact numeric position",()=>{
+  const api="https://songs.invalid", url=api+"/play"
+  const rule={for:["track.play"],method:"PUT",url,
+    body:{context_uri:"x:album:{contextRef}",offset:{position:"{position}"}}}
+  const list=requestRules([rule],["playback"],[api])
+  for (const body of [{offset:rule.body.offset},{context_uri:rule.body.context_uri}])
+    assert.throws(()=>requestRules([{...rule,body}],["playback"],[api]))
+  const fits=(position,sent=position,id="a")=>allowed(list,"track.play",{trackRef:"s",contextRef:"a",position},
+    {method:"PUT",url,body:JSON.stringify({context_uri:"x:album:"+id,offset:{position:sent}})})
+  assert(fits(0) && fits(Number.MAX_SAFE_INTEGER))
+  assert(!fits(0,1) && !fits(0,"0") && !fits(0,0,"b"))
+  for (const n of [-1,0.2,Number.MAX_SAFE_INTEGER+1,"0",null]) assert(!fits(n))
+})
+
+test("optional provider notes remain strict blockers, separate from missing",async()=>{
+  const names=["browse.recommended","transport.toggle"]
+  const service={...good,auth:"none",unsupported:Object.fromEntries(names.map(k=>[k,"https://docs.invalid/policy"]))}
+  const rows=await strict(service,names.join(","))
+  assert.deepEqual(rows.map(r=>r.status),["unsupported","unsupported"])
+  const summary=requirementSummary([...rows,{name:"account",status:"missing"}])
+  assert.deepEqual(summary.optional,names)
+  assert.deepEqual(summary.serviceNotes,names)
+  assert.deepEqual(summary.missing,["account"])
+  assert(requirementNames("full").includes(names[0]) && !requirementNames("full").includes(names[1]))
+})
+
+test("empty page continues and first album reopens by kind after 257 rows",async()=>{
+  const albums=Array.from({length:257},(_,i)=>({kind:"album",id:"a"+i,title:"Album "+i}))
+  const service={id:"org.example.pages",name:"Pages",auth:"none",api:"https://songs.invalid",
+    capabilities:["browse"],requests:[{for:["browse.children"],method:"GET",url:"/items/{nodeId}"},
+      {for:["browse.children"],method:"GET",url:"/more/{cursor}"}],
+    browseRoot:()=>[{id:"albums",role:"albums",kind:"folder",title:"Albums"}],
+    async browseChildren(call,id,cursor,kind) {
+      if (cursor) return call("/more/"+cursor)
+      const raw=await call("/items/"+id)
+      if (id==="albums") return raw
+      if (kind!=="album") throw Error()
+      return {items:raw.items.map(t=>({ref:t.id,title:t.name,artist:t.artists[0].name,album:"Album 0"}))}
+    },
+    samples:{"/items/albums":{items:[],next:"two"},"/more/two":{items:albums},
+      "/items/a0":{items:[{type:"track",id:"t",name:"Song",artists:[{name:"Artist"}],track_number:1}]}}}
+  assert.equal((await strict(service,"browse.albums"))[0].status,"covered_offline")
+  const opened=await run("open_rows",service)
+  assert(opened.some(r=>r.verdict==="pass" && r.kind==="album"))
+  service.samples["/more/two"]={items:[],next:"two"}
+  assert.equal((await strict(service,"browse.albums"))[0].reason,"invalid_page")
+})
+
+test("active transport debounces reads, append coalesces, shutdown cancels timers",async t=>{
+  const timers=new Map(), events=[]
+  let now=0, id=0
+  t.mock.method(Date,"now",()=>now)
+  t.mock.method(globalThis,"setTimeout",(fn,ms)=>{ timers.set(++id,{fn,ms}); return id })
+  t.mock.method(globalThis,"clearTimeout",key=>timers.delete(key))
+  const old=globalThis.fidenne
+  t.after(()=>{ globalThis.fidenne=old })
+  globalThis.fidenne={state:{publish:()=>events.push("state")},queue:{changed:()=>events.push("queue")}}
+  const ext=create({capabilities:["source","queue","queue.append"],state:()=>({playing:false}),
+    control:(_,action)=>{ if (action==="toggle") throw {code:"unknown_method"} },
+    queueAppend:(_,ref)=>{ if (!ref) throw {code:"invalid_params"} }})
+  ext.hello({protocol:1,grantedScopes:["read"]})
+  ext.listen(true)
+  await Promise.resolve()
+  await assert.rejects(ext.toggle(),{code:"unknown_method"})
+  assert.equal([...timers.values()][0].ms,250)
+  const subscription=id
+  await ext.play()
+  await ext.pause()
+  assert.deepEqual([...timers.values()].map(x=>x.ms),[250])
+  assert.equal(id,subscription,"controls must not create or replace subscription timers")
+  const poll=timers.get(id)
+  timers.delete(id)
+  now+=250
+  await poll.fn()
+  ext.listen(false)
+  await ext.play()
+  await assert.rejects(ext.queueAppend(null),{code:"invalid_params"})
+  assert.deepEqual(events,["state","state"])
+  await ext.queueAppend("one")
+  await ext.queueAppend("two")
+  assert.deepEqual(events,["state","state","queue"])
+  assert.deepEqual([...timers.values()].map(x=>x.ms),[1000])
+  ext.shutdown()
+  assert.equal(timers.size,0)
+})
+
+test("Retry-After seconds bound the shared request cooldown",async t=>{
+  const old=globalThis.fidenne
+  t.after(()=>{ globalThis.fidenne=old })
+  t.mock.method(Date,"now",()=>100)
+  for (const [value,ms] of [["0",1000],["7",7000],["3601",3600000],["1e3",1000],[undefined,1000]]) {
+    let count=0
+    globalThis.fidenne={fetch:()=>{ count++; return {status:429,headers:{"retry-after":value}} }}
+    const ext=create({auth:"none",api:"https://songs.invalid",capabilities:["browse"],browseRoot:call=>call("/root")})
+    for (let i=0;i<2;i++) await assert.rejects(ext.browseRoot(),{code:"rate_limited",retryAfterMs:ms})
+    assert.equal(count,1)
+  }
+})
+
+test("queue next and shuffle both signal changes and refresh through the original subscription",async t=>{
+  const old=globalThis.fidenne
+  t.after(()=>{ globalThis.fidenne=old })
+  let now=0, timer, reads=0, changes=0
+  t.mock.method(Date,"now",()=>now)
+  t.mock.method(globalThis,"setTimeout",(fn,ms)=>timer={fn,ms})
+  t.mock.method(globalThis,"clearTimeout",()=>{})
+  globalThis.fidenne={state:{publish:()=>reads++},queue:{changed:()=>changes++}}
+  const ext=create({capabilities:["source","queue","queue.next","shuffle"],
+    state:()=>({playing:false}),queueNext:()=>{},setShuffle:()=>{}})
+  ext.hello({protocol:1,grantedScopes:["read"]})
+  ext.listen(true)
+  await Promise.resolve()
+  for (const act of [()=>ext.queueNext("s"),()=>ext.setShuffle(true)]) {
+    now+=1000
+    const tick=timer
+    await act()
+    assert.equal(timer,tick)
+    assert.equal(timer.ms,250)
+    await timer.fn()
+  }
+  assert.equal(reads,3)
+  assert.equal(changes,2)
+  ext.shutdown()
+})
+
+test("overlapping 429s cannot shorten the cooldown or exceed the runner timer limit",async t=>{
+  const old=globalThis.fidenne
+  t.after(()=>{ globalThis.fidenne=old })
+  const replies=[]
+  let now=0,timer
+  t.mock.method(Date,"now",()=>now)
+  t.mock.method(globalThis,"setTimeout",(fn,ms)=>timer={fn,ms})
+  t.mock.method(globalThis,"clearTimeout",()=>{})
+  globalThis.fidenne={fetch:()=>new Promise(resolve=>replies.push(resolve)),state:{publish:()=>{}}}
+  const ext=create({auth:"none",api:"https://songs.invalid",capabilities:["browse","source"],
+    browseRoot:call=>call("/root"),state:call=>call("/state")})
+  const first=ext.browseRoot(), second=ext.browseRoot()
+  replies[1]({status:429,headers:{"retry-after":"3600"}})
+  await assert.rejects(second,{code:"rate_limited",retryAfterMs:3600000})
+  now=1000
+  replies[0]({status:429,headers:{"retry-after":"0"}})
+  await assert.rejects(first,{code:"rate_limited",retryAfterMs:3599000})
+  ext.listen(true)
+  while (now<3600000) {
+    assert(timer.ms>0 && timer.ms<=60000)
+    assert.equal(replies.length,2)
+    now+=timer.ms
+    assert(now<=3600000)
+    const tick=timer.fn()
+    if (now===3600000) replies[2]({status:200,body:'{"playing":false}'})
+    await tick
+  }
+  assert.equal(now,3600000)
+  assert.equal(replies.length,3)
+  ext.shutdown()
+})
+
+test("shuffle and append succeed without queue notifications when queue or read was not negotiated",async t=>{
+  const old=globalThis.fidenne
+  t.after(()=>{ globalThis.fidenne=old })
+  let events=0
+  globalThis.fidenne={queue:{changed:()=>{ events++; throw {code:"unknown_method"} }}}
+  const capabilities=["shuffle","queue.append","queue"]
+  for (const hello of [{knownCapabilities:["shuffle","queue.append"],grantedScopes:["read"]},
+      {knownCapabilities:capabilities,grantedScopes:["playback","queue"]}]) {
+    const ext=create({capabilities,setShuffle:()=>"shuffled",queueAppend:()=>"appended"})
+    ext.hello({protocol:1,...hello})
+    assert.equal(await ext.setShuffle(true),"shuffled")
+    assert.equal(await ext.queueAppend("one"),"appended")
+    ext.shutdown()
+  }
+  assert.equal(events,0)
+})
+
+test("indexed rows keep raw positions across holes and bind only valid occurrence keys",async()=>{
+  const media={type:"song",uri:"a:s1",name:"Song",artists:[],record:"Album",occurrenceKey:"copy_1"}
+  const page=await a.browseChildren(()=>({offset:3,limit:3,total:6,
+    entries:[{media},{media:null},{media:{...media,occurrenceKey:"copy_2"}}]}),"list","3")
+  assert.deepEqual(page.items.map(x=>x.contextPosition),[3,5])
+  assert.equal(badRow(page.items[1]),undefined)
+  const node={id:"p",kind:"playlist",title:"List"}
+  assert.equal(badRow({...node,count:0}),undefined)
+  for (const invalid of [null,-1,1.2,"3",Number.MAX_SAFE_INTEGER+1]) {
+    assert.equal(badRow({...song,contextPosition:invalid}).field,"contextPosition")
+    assert.equal(badRow({...node,count:invalid}).field,"count")
+  }
+  assert.equal(badQueue({items:[],currentRef:null}),undefined)
+  assert.equal(badQueue({items:[],currentRef:" "}).field,"currentRef")
+  const calls=[]
+  const ext=create({capabilities:["track.play"],trackPlay:(_, ...args)=>{
+    calls.push(args)
+    return {mode:"started",follows:"context"}
+  }})
+  assert.equal(badRow({...song,contextPosition:5}).field,"occurrenceKey")
+  for (const key of ["bad key","a".repeat(129),7]) {
+    assert.equal(badRow({...song,contextPosition:5,occurrenceKey:key}).field,"occurrenceKey")
+    await assert.rejects(ext.trackPlay("s1","list",5,undefined,key),{code:"invalid_params"})
+  }
+  await assert.rejects(ext.trackPlay("s1","list",undefined,undefined,"copy_2"),{code:"invalid_params"})
+  await ext.trackPlay("s1","list",5,undefined,"copy_2")
+  assert.deepEqual(calls,[["s1","list",5,undefined,"copy_2"]])
+})
+
+test("superseded queue reads cannot restore a jump after a newer read, append or skip",async()=>{
+  const replies=[], jumps=[]
+  const ext=create({capabilities:["source","queue","queue.jump","queue.append"],
+    queueGet:()=>new Promise(resolve=>replies.push(revision=>resolve({revision,items:[song],complete:true}))),
+    queueJump:(_,revision)=>{ jumps.push(revision); return {mode:"started"} },
+    control:()=>{},queueAppend:()=>{}})
+  const older=ext.queueGet(50), newer=ext.queueGet(50)
+  replies[1]("new")
+  await newer
+  replies[0]("old")
+  await assert.rejects(older,{code:"cancelled"})
+  assert.equal((await ext.queueJump("old",0)).mode,"unavailable")
+  assert.equal((await ext.queueJump("new",0)).mode,"started")
+  for (const advance of [()=>ext.queueAppend("s1"),()=>ext.next(),()=>ext.listen(false),()=>ext.shutdown()]) {
+    const stale=ext.queueGet(50)
+    await advance()
+    replies.at(-1)("old")
+    await assert.rejects(stale,{code:"cancelled"})
+  }
+  assert.deepEqual(jumps,["new"])
+})
+
+test("a late pre-command poll or previous subscription cannot publish stale playback",async t=>{
+  const old=globalThis.fidenne
+  t.after(()=>{ globalThis.fidenne=old })
+  const reads=[], events=[], timers=[]
+  t.mock.method(globalThis,"setTimeout",(fn,ms)=>timers.push({fn,ms}))
+  t.mock.method(globalThis,"clearTimeout",()=>{})
+  globalThis.fidenne={state:{publish:x=>events.push(x)}}
+  const ext=create({capabilities:["source"],control:()=>{},
+    state:()=>new Promise(resolve=>reads.push(resolve))})
+  ext.listen(true)
+  await ext.pause()
+  reads[0]({playing:true})
+  await Promise.resolve()
+  assert.equal(timers.length,1)
+  assert.equal(timers[0].ms,250)
+  const pending=timers[0].fn()
+  ext.listen(false)
+  ext.listen(true)
+  reads[2]({playing:false})
+  reads[1]({playing:true})
+  await pending
+  assert.deepEqual(events,[{playing:false}])
+  assert.equal(timers.length,2)
+  ext.shutdown()
+})
+
+test("same-ref skips retire a delayed queue and coalesce notifications only after success",async t=>{
+  const old=globalThis.fidenne
+  t.after(()=>{ globalThis.fidenne=old })
+  let now=0,changes=0,resolveQueue,refuse=true
+  const timers=[]
+  t.mock.method(Date,"now",()=>now)
+  t.mock.method(globalThis,"setTimeout",(fn,ms)=>timers.push({fn,ms}))
+  t.mock.method(globalThis,"clearTimeout",()=>{})
+  globalThis.fidenne={state:{publish:x=>assert.equal(x.track.ref,"A")},queue:{changed:()=>changes++}}
+  const service={capabilities:["source","queue"],state:()=>({track:{ref:"A"},playing:true}),
+    control:()=>{ if (refuse) throw {code:"busy"} },
+    queueGet:()=>new Promise(resolve=>{ resolveQueue=resolve })}
+  const ext=create(service)
+  ext.hello({protocol:1,grantedScopes:["read"]})
+  ext.listen(true)
+  await Promise.resolve()
+  assert.equal(changes,1)
+  now=1000
+  await assert.rejects(ext.next(),{code:"busy"})
+  assert.equal(changes,1)
+  refuse=false
+  const stale=ext.queueGet(50)
+  await ext.next()
+  resolveQueue({currentRef:"A",items:[song]})
+  await assert.rejects(stale,{code:"cancelled"})
+  await timers[0].fn()
+  assert.equal(changes,2)
+  await ext.previous()
+  await ext.next()
+  assert.equal(changes,2)
+  const deferred=timers.filter(x=>x.ms===1000)
+  assert.equal(deferred.length,1)
+  now+=1000
+  deferred[0].fn()
+  assert.equal(changes,3)
+  ext.shutdown()
+  const denied=create(service)
+  denied.hello({protocol:1,grantedScopes:["playback"]})
+  await denied.next()
+  assert.equal(changes,3)
+  denied.shutdown()
+})
+
+test("an implemented queueGet reports unknown_method and hides unregistered faults",async()=>{
+  for (const code of ["unknown_method","unregistered_fixture"]) {
+    let calls=0
+    const rows=await run("queue_result",{...good,capabilities:["queue"],
+      queueGet(){ calls++; throw {code,message:"fixture detail"} }})
+    assert.equal(calls,1)
+    assert.deepEqual(rows,[code==="unknown_method"
+      ? {case:"queue_result",verdict:"fail",code:"answered_error",method:"queue.get",got:"unknown_method"}
+      : {case:"queue_result",verdict:"fail",code:"threw",method:"queue.get",thrown:"Error"}])
+  }
+})
+
+test("linkOpen reports unknown_method and hides unregistered faults",async()=>{
+  for (const code of ["unknown_method","unregistered_fixture"]) {
+    let calls=0
+    const rows=await run("links",{...good,capabilities:["link.open"],
+      appLinks:[{identity:a.identity,route:"pier://track/{id}"}],
+      linkOpen(){ calls++; throw {code,message:"fixture detail"} }})
+    assert.equal(calls,1)
+    assert.deepEqual(rows,[{case:"links",verdict:"fail",code:"answered_error",method:"link.open",
+      got:code==="unknown_method"?"unknown_method":"internal"}])
+  }
+})
+
+test("fresh service metadata survives generation and rejects drift",async()=>{
+  const fresh={...good,id:"local.fresh.library",name:"Fresh Music",version:"2.3.4",publisher:"Music Lab"}
+  const manifest=declare(fresh)
+  assert.deepEqual(codes(await run("declaration",fresh)),[])
+  for (const [field,value] of Object.entries({id:"org.example.a",name:"Example A",version:"1.0.0",publisher:"Example"})) {
+    assert.equal(manifest[field],fresh[field])
+    const rows=await run("declaration",fresh,{manifest:{...manifest,[field]:value}})
+    assert.deepEqual(codes(rows),["declaration_differs"])
+    assert.equal(rows[0].field,field)
+  }
+  for (const [field,values] of Object.entries({
+    id:["","bad id","Bad.Id",".x","x.","fidenne.fake","a".repeat(65)],
+    name:["","Bad\nName","Fidenne"],publisher:[null," ","a".repeat(81),"Lab\u202e"," Fidenne"],
+    version:[null,1,"1.2","1.2.3.4","1.0.-1","1.0.0-beta","1.0.9007199254740992"]
+  })) for (const value of values) {
+    const service={...fresh,[field]:value}
+    assert.throws(()=>declare(service),error=>error.field===field)
+    const rows=await runCase("declaration",{service,manifest})
+    assert.deepEqual(rows,[{case:"declaration",verdict:"fail",code:"declaration_differs",field}])
+  }
+  const legacy=declare(good)
+  assert.equal(legacy.version,"1.0.0")
+  assert.equal(legacy.publisher,"Example")
+  const manual={...legacy,version:"1.0.7",publisher:"Music Lab"}
+  assert.deepEqual(codes(await run("declaration",good,{manifest:manual})),[])
+  for (const change of [{version:"x"},{publisher:"Invalid\nLabel"}])
+    assert.deepEqual(codes(await run("declaration",good,{manifest:{...manual,...change}})),["declaration_differs"])
+})
+
+test("version length matches the host for generated and manual manifests",async()=>{
+  const version="0".repeat(4092)+".0.1"
+  const manifest=declare({...good,version})
+  assert.deepEqual(codes(await run("declaration",good,{manifest})),[])
+  const tooLong="0"+version
+  assert.throws(()=>declare({...good,version:tooLong}),e=>e.field==="version")
+  assert.deepEqual(codes(await run("declaration",good,{manifest:{...manifest,version:tooLong}})),
+    ["declaration_differs"])
+})
+
+test("empty service id preserves existing manifests and supports the starter example",t=>{
+  const cwd=mkdtempSync(join(tmpdir(),"service-starter-"))
+  t.after(()=>rmSync(cwd,{recursive:true,force:true}))
+  for (const dir of ["template","host-sim","fake-service"])
+    cpSync(new URL(dir,kit),join(cwd,dir),{recursive:true})
+  const generate=()=>spawnSync(process.execPath,["host-sim/index.mjs","--manifest"],{cwd,encoding:"utf8"})
+  const file=join(cwd,"template/extension.json")
+  rmSync(file)
+  assert.equal(generate().status,0)
+  assert.equal(JSON.parse(readFileSync(file,"utf8")).id,"org.example.a")
+  assert.equal(generate().status,0)
+  const original=JSON.stringify({...declare(good),publisher:"My Label"})
+  writeFileSync(file,original)
+  assert.equal(generate().status,1)
+  assert.equal(readFileSync(file,"utf8"),original)
+  writeFileSync(join(cwd,"template/services/yours.js"),'export default {id:"",name:"My Music"}')
+  assert.equal(generate().status,1)
+  assert.equal(readFileSync(file,"utf8"),original)
+})
+
+test("playback refusals expose only known local reasons",async t=>{
+  const old=globalThis.fidenne, requests=[]
+  t.after(()=>{ globalThis.fidenne=old })
+  let reply, local, optIn=true, recover=true
+  globalThis.fidenne={fetch(url,options){ requests.push({url,options}); return reply }}
+  const service={auth:"none",api:"https://songs.invalid",capabilities:["track.play"],
+    async trackPlay(call) {
+      try {
+        await call("/start",{method:"PUT",readNotFoundReason:optIn})
+      } catch (error) {
+        local={...error}
+        if (!recover || !error.reason) throw error
+        return {mode:"unavailable",reason:error.reason==="PREMIUM_REQUIRED"?"subscription":"unavailable"}
+      }
+      return {mode:"started"}
+    }}
+  const ext=create(service)
+  const failure=(status,reason,embedded=status)=>({status,body:JSON.stringify({
+    error:{status:embedded,reason,message:"private fixture detail"}})})
+  for (const [status,reason,code,expected] of [
+    [403,"PREMIUM_REQUIRED","scope_denied","subscription"],
+    [404,"NO_ACTIVE_DEVICE","not_found","unavailable"],
+    [404,"DEVICE_NOT_FOUND","not_found","unavailable"]]) {
+    reply=failure(status,reason)
+    assert.deepEqual(await ext.trackPlay("one"),{mode:"unavailable",reason:expected})
+    assert.deepEqual(local,{code,reason})
+    recover=false
+    await assert.rejects(ext.trackPlay("one"),e=>e.code===code && e.message===code && !("reason" in e))
+    recover=true
+  }
+  reply={status:404,body:'{"error":{"reason":"NO_ACTIVE_DEVICE"}}'}
+  assert.deepEqual(await ext.trackPlay("one"),{mode:"unavailable",reason:"unavailable"})
+  for (const response of [failure(403,"NO_ACTIVE_DEVICE"),failure(404,"PREMIUM_REQUIRED"),
+    failure(404,"DEVICE_NOT_FOUND",403),failure(403,"PREMIUM_REQUIRED","403"),
+    failure(404,"OTHER_REASON"),{status:404,body:"malformed"}]) {
+    reply=response
+    const code=response.status===403?"scope_denied":"not_found"
+    await assert.rejects(ext.trackPlay("one"),{code})
+    assert.deepEqual(local,{code})
+  }
+  reply=failure(404,"DEVICE_NOT_FOUND")
+  for (optIn of [false,"true"]) {
+    await assert.rejects(ext.trackPlay("one"),{code:"not_found"})
+    assert.deepEqual(local,{code:"not_found"})
+  }
+  assert(requests.every(({url,options})=>url===service.api+"/start" && options.method==="PUT" &&
+    !("readNotFoundReason" in options)))
+  const bad=create({...service,trackPlay:()=>({mode:"unavailable",reason:"private fixture detail"})})
+  await assert.rejects(bad.trackPlay("one"),{code:"internal"})
+})
+
+test("queue notifications require a negotiated read grant",async t=>{
+  const old=globalThis.fidenne
+  t.after(()=>{ globalThis.fidenne=old })
+  let changes=0
+  globalThis.fidenne={queue:{changed(){changes++}}}
+  const service={capabilities:["queue","queue.append"],queueAppend(){}}
+  for (const [grantedScopes,knownCapabilities,expected] of [
+    [null,undefined,0],["read",undefined,0],[{},undefined,0],[[],undefined,0],
+    [["read"],"queue.append",0],[["read"],null,0],[["read"],{},0],
+    [["read"],["queue.append"],0],[["read"],["queue","queue.append"],1],[undefined,undefined,1]]) {
+    const ext=create(service)
+    ext.hello({protocol:1,grantedScopes,knownCapabilities})
+    changes=0
+    await ext.queueAppend("one")
+    assert.equal(changes,expected)
+    ext.shutdown()
+  }
 })

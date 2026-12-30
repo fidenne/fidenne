@@ -83,7 +83,8 @@ export function rules(list,scopes,scriptOrigins) {
     if (Object.hasOwn(r,"body")) { check(change); body(r.body) }
     for (const o of r.for) {
       const [,,can,must]=table[o]
-      check(!change || must!==undefined && words(must).every(n=>names.has(n)))
+      const indexed=o==="track.play" && names.has("contextRef") && names.has("position")
+      check(!change || indexed || must!==undefined && words(must).every(n=>names.has(n)))
       check([...names].every(n=>words(can).includes(n)))
     }
     check(!r.for.includes("source.listen") || !change && !r.url.includes("{"))

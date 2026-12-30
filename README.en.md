@@ -11,7 +11,8 @@
 <p align="center"><a href="README.md">한국어</a> | English | <a href="README.ja.md">日本語</a></p>
 
 <p align="center">
-  A Windows · Mac app that refines the sound of the music app you already use with DSP and sends it to your external DAC
+  A music app for Windows, macOS and Android · Android is in testing<br>
+  <a href="https://github.com/fidenne/fidenne/tree/core">Fidenne Core server source code for NAS and Ubuntu</a>
 </p>
 
 <p align="center">
@@ -29,7 +30,7 @@
 
 ## What it is
 
-Fidenne is a Windows · Mac app that refines the sound of the music app you already use with DSP and sends it to your external DAC.
+Fidenne lets you listen to music on Windows, macOS and Android. On Windows and macOS, you can use DSP to shape the sound from your music app and send it to an external DAC.
 Keep using Apple Music, Spotify, YouTube Music or the app you know, and choose DSP and an output mode suited to your DAC in Fidenne.
 The music still plays in each service's own app, so play counts and ads stay with the service; Fidenne never blocks or skips ads.
 
@@ -42,7 +43,7 @@ The music still plays in each service's own app, so play counts and ads stay wit
 | Windows | 0.1.0-Beta | Public beta (first version) | Windows 11, 64-bit (x64), recommended |
 | Mac | 0.8.8 | Public beta 1 | A Mac with Apple silicon, macOS 15 or later |
 | iPhone · iPad (Fidenne Remote) | 0.8.1 | [Free · App Store](https://apps.apple.com/us/app/fidenne-remote/id6830150482) | Remote for Mac |
-| Android (Fidenne Remote) | — | Coming soon | — |
+| Android (Fidenne Remote) | — | In testing | — |
 
 The Windows and Mac versions are numbered separately. Some features came to the Windows version first (for example, receiving the sound of just one streaming app), and some are only in the Mac version (Fidenne Inlet, Audio Unit, the Safari extension and others). What each version includes is in the [install and use guide](https://fidenne.github.io/fidenne/).
 

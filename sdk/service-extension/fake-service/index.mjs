@@ -21,6 +21,11 @@ export async function start(shape="a") {
   let context="liked",index=0,active=false,offset=0,last=Date.now()
   let order, revision=0, shuffle=false, repeat="off", device="desk", likedRevision=0
   const library={...baseLibrary,liked:[...baseLibrary.liked]}
+  function contextRows(key) {
+    const rows=library[key].slice()
+    if (key.startsWith("playlist") && key!=="playlists") rows.splice(1,0,null)
+    return rows
+  }
   async function handle(req,res){
     const {pathname:path,searchParams:q}=new URL(req.url,"http://127.0.0.1")
     const send=(status,value,headers={})=>{
@@ -57,11 +62,10 @@ export async function start(shape="a") {
     }
     if (key) {
       if (!Array.isArray(library[key])) return send(404,{})
-      const list=library[key].slice()
-      if (key.startsWith("playlist") && key!=="playlists") list.splice(1,0,null)
+      const list=contextRows(key)
       const data=page(list,Number(q.get("offset")))
       for (const entry of data.entries) if (entry.media) {
-        entry.media.occurrenceKey=key+"/"+(entry.media.rowId||entry.media.uri)
+        entry.media.occurrenceKey=key+"_"+(entry.media.rowId||entry.media.uri.slice(2))
       }
       if (key==="liked") {
         const end=data.offset+limit
@@ -114,7 +118,7 @@ export async function start(shape="a") {
         return send(200,{mode:"started"})
       case "/state": return started?send(200,{active,offset,shuffle,repeat,current:wire(sequence()[index])}):send(204,"")
       case "/queue": return send(200,{revision:String(revision),complete:sequence().length-index-1<=limit,collection:catalog.find(x=>x.id===context)?.name||"Liked",
-        upcoming:sequence().slice(index+1,index+1+Number(q.get("limit"))).map(wire)})
+        current:started?wire(sequence()[index]):null,upcoming:sequence().slice(index+1,index+1+Number(q.get("limit"))).map(wire)})
       case "/start": {
         if (req.method!=="PUT" || !p.context_uri?.startsWith("a:") && !Array.isArray(p.tracks)) return send(400,{})
         if (q.has("player")) return send(400,{})
@@ -126,8 +130,8 @@ export async function start(shape="a") {
         // Only what the service itself lists has an address. "liked" is none.
         const id=p.context_uri.slice(2)
         if (!catalog.some(x=>x.id===id && x.type!=="song")) return send(404,{})
-        const rows=library[id]
-        const playable=rows.filter(x=>!x.blocked)
+        const rows=contextRows(id)
+        const playable=rows.filter(x=>x && !x.blocked)
         const selected=p.position==null?playable.find(x=>"a:"+x.id===p.offset?.uri):rows[p.position]
         if (!selected || selected.type!=="song" || "a:"+selected.id!==p.offset.uri) return send(404,{})
         const i=playable.indexOf(selected)

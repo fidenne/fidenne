@@ -11,11 +11,15 @@ export function create(service) {
   function fail(code, fields={}) { throw Object.assign(new Error(code), {code,...fields}) }
   let blockedUntil = 0
   async function send(url, options) {
-    if (blockedUntil > Date.now()) fail("rate_limited",{retryAfterMs:blockedUntil-Date.now()})
+    const remaining=blockedUntil-Date.now()
+    if (remaining>0) fail("rate_limited",{retryAfterMs:remaining})
     const r = await fidenne.fetch(url, options)
     if (r.status === 429) {
-      const retryAfterMs = 1000
-      blockedUntil = Date.now()+retryAfterMs
+      const raw=r.headers?.["retry-after"]
+      const seconds=typeof raw==="string" && /^[0-9]{1,5}$/.test(raw)?Number(raw):1
+      const now=Date.now()
+      blockedUntil=Math.max(blockedUntil,now+Math.min(3600,Math.max(1,seconds))*1000)
+      const retryAfterMs=blockedUntil-now
       fail("rate_limited",{retryAfterMs})
     }
     return r
@@ -28,7 +32,7 @@ export function create(service) {
   }
 
   let closed=false
-  async function call(path,{method="GET",headers={},body,scope}={}) {
+  async function call(path,{method="GET",headers={},body,scope,readNotFoundReason=false}={}) {
     if (closed) fail("cancelled")
     const url=path.startsWith("/")?service.api+path:path
     if (!service.api || !url.startsWith(service.api+"/") || /[\\\s#]/.test(url)) fail("host_denied")
@@ -40,44 +44,103 @@ export function create(service) {
     const account=fidenne.account
     if (service.auth!=="none" && !account) fail("scope_denied")
     const r=await send(url,{method,headers,body,account})
+    // A hook can distinguish known playback refusals locally. No provider
+    // message or arbitrary reason may travel on the protocol error channel.
+    if (readNotFoundReason===true && (r.status===403 || r.status===404)) {
+      let detail
+      try { detail=JSON.parse(r.body)?.error } catch {}
+      if (detail && (detail.status===undefined || detail.status===r.status)) {
+        if (r.status===403 && detail.reason==="PREMIUM_REQUIRED")
+          fail("scope_denied",{reason:detail.reason})
+        if (r.status===404 && ["NO_ACTIVE_DEVICE","DEVICE_NOT_FOUND"].includes(detail.reason))
+          fail("not_found",{reason:detail.reason})
+      }
+    }
     return decode(r)
   }
 
   let generation=0, timer, previous, changedAt=-Infinity
-  function stop() { generation++; clearTimeout(timer) }
+  let refresh, queueTimer, queueEnabled=false
+  function queueChanged() {
+    if (closed || !queueEnabled || queueTimer!==undefined) return
+    const wait=changedAt+1000-Date.now()
+    if (wait>0) {
+      queueTimer=setTimeout(()=>{ queueTimer=undefined; queueChanged() },wait)
+      return
+    }
+    changedAt=Date.now()
+    fidenne.queue.changed()
+  }
+  let snapshot, queueEpoch=0
+  function invalidateQueue() {
+    queueEpoch++
+    snapshot=null
+  }
+  function stop() {
+    invalidateQueue()
+    previous=undefined
+    generation++
+    clearTimeout(timer)
+    clearTimeout(queueTimer)
+    queueTimer=refresh=undefined
+  }
   function listen(active) {
     stop()
-    if (!active) return
+    if (!active || closed) return
     const current=generation
+    // Timers inherit their caller's request. Only the subscription owns
+    // this chain. A completed transport request may only set a flag.
+    let due=0, pending=false
+    refresh=()=>{ pending=true }
     async function poll() {
+      if (generation!==current) return
+      const now=Date.now()
+      if (blockedUntil>now || !pending && due>now) {
+        timer=setTimeout(poll,blockedUntil>now?Math.min(60000,blockedUntil-now):Math.min(250,due-now))
+        return
+      }
+      pending=false
       let delay=5000
       try {
         const state=await service.state(call)
         if (generation!==current) return
+        // A successful command overtook this read. Let the subscription
+        // fetch a fresh state instead of briefly reverting the player.
+        if (pending) {
+          timer=setTimeout(poll,250)
+          return
+        }
         fidenne.state.publish(state)
         if (state.playing) delay=1000
-        if (has("queue") && previous!==state.track?.ref && Date.now()-changedAt>=1000) {
+        if (queueEnabled && previous!==state.track?.ref) {
+          invalidateQueue()
           previous=state.track?.ref
-          changedAt=Date.now()
-          fidenne.queue.changed()
+          queueChanged()
         }
       } catch (e) {
-        if (e.code==="cancelled" || e.code==="scope_denied") return
+        if (generation!==current) return
+        if (e.code==="cancelled" || e.code==="scope_denied") return stop()
         delay=Math.max(delay,e.retryAfterMs||0)
       }
-      if (generation===current) timer=setTimeout(poll,delay)
+      if (generation===current) {
+        due=Date.now()+delay
+        timer=setTimeout(poll,Math.min(60000,Math.max(250,blockedUntil-Date.now())))
+      }
     }
     poll()
   }
 
 
-  function hello({protocol,minor=0,knownCapabilities}) {
+  function hello({protocol,minor=0,knownCapabilities,grantedScopes}) {
     if (protocol!==1 || !Number.isSafeInteger(minor) || minor<0) fail("invalid_params")
-    return {protocol,minor:0,
-      capabilities:service.capabilities.filter(k=>!knownCapabilities || knownCapabilities.includes(k))}
+    const capabilities=service.capabilities.filter(k=>knownCapabilities===undefined ||
+      Array.isArray(knownCapabilities) && knownCapabilities.includes(k))
+    queueEnabled=capabilities.includes("queue") &&
+      (grantedScopes===undefined || Array.isArray(grantedScopes) && grantedScopes.includes("read"))
+    return {protocol,minor:0,capabilities}
   }
   const extension={hello,capabilities:service.capabilities,shutdown(){ closed=true; stop() }}
-  if (has("storage.clear")) extension.storageClear=()=>{ snapshot=null; previous=undefined }
+  if (has("storage.clear")) extension.storageClear=()=>{ invalidateQueue(); previous=undefined }
   for (const [cap,key] of Object.entries({
     "queue.append":"queueAppend","queue.next":"queueNext","queue.jump":"queueJump",
     shuffle:"setShuffle",repeat:"setRepeat","devices.list":"devicesList",
@@ -89,9 +152,16 @@ export function create(service) {
     if (key==="queueJump" && (!snapshot || snapshot.revision!==args[0] ||
         !Number.isInteger(args[1]) || args[1]<0 || args[1]>=snapshot.length))
       return {mode:"unavailable"}
-    if (cap.startsWith("queue.") || key==="setShuffle" || key==="setRepeat" ||
-        key==="devicesSelect") snapshot=null
+    const changesQueue=cap.startsWith("queue.") || key==="setShuffle" || key==="setRepeat" ||
+      key==="devicesSelect"
+    if (changesQueue) invalidateQueue()
     const result=await service[key](call,...args)
+    if (changesQueue) invalidateQueue()
+    if (key==="queueAppend" || key==="queueNext" || key==="setShuffle" ||
+        key==="queueJump" && result?.mode==="started") {
+      queueChanged()
+      refresh?.()
+    } else if (key==="setRepeat" || key==="devicesSelect") refresh?.()
     if (key==="linkOpen") {
       const uri=result?.uri
       if (typeof uri!=="string" || /[\\\s]/.test(uri)) fail("host_denied")
@@ -118,26 +188,36 @@ export function create(service) {
         /[\\\s#]/.test(url)) fail("host_denied")
     return {url}
   }
-  let snapshot
   if (has("queue")) extension.queueGet=async limit=>{
     if (!Number.isInteger(limit)||limit<1||limit>50) fail("invalid_params")
+    const epoch=++queueEpoch
     const q=await service.queueGet(call,limit)
+    if (closed || epoch!==queueEpoch) fail("cancelled")
     const complete=q.complete===true && q.items.length<=limit
     snapshot=complete && q.revision ? {revision:q.revision,length:q.items.length} : null
     return {...q,complete,items:q.items.slice(0,limit)}
   }
   if (has("track.play")) extension.trackPlay=async (...args)=>{
-    const [,context,position,following]=args
-    if (position!=null && (!context || !Number.isSafeInteger(position) || position<0) ||
+    const [,context,position,following,occurrenceKey]=args
+    if (occurrenceKey!=null && (position==null || typeof occurrenceKey!=="string" ||
+          !/^[a-zA-Z0-9_-]{1,128}$/.test(occurrenceKey)) ||
+        position!=null && (typeof context!=="string" || !context.trim() || !Number.isSafeInteger(position) || position<0) ||
         following!=null && (context!=null || !Array.isArray(following) || following.length>200 ||
           following.some(x=>typeof x!=="string" || !x.trim()))) fail("invalid_params")
-    snapshot=null
+    invalidateQueue()
     const result=await service.trackPlay(call,...args)
     if (result?.mode==="started") {
+      invalidateQueue()
       if (!["yes","context","no"].includes(result.follows??"no")) fail("internal")
+      refresh?.()
       return {mode:"started",follows:result.follows??"no"}
     }
-    if (result?.mode==="unavailable") return {mode:"unavailable",reason:result.reason??"unavailable"}
+    if (result?.mode==="unavailable") {
+      const reason=result.reason??"unavailable"
+      if (!["region","subscription","removed","restricted","unavailable","protected","app_exclusive"].includes(reason))
+        fail("internal")
+      return {mode:"unavailable",reason}
+    }
     fail("host_denied")
   }
   if (has("resolve")) extension.trackResolve=async ref=>{
@@ -148,7 +228,17 @@ export function create(service) {
   if (has("source")) {
     extension.listen=listen
     for (const action of ["play","pause","next","previous","toggle","seek","yield"])
-      extension[action]=position=>service.control(call,action==="yield"?"pause":action,position)
+      extension[action]=async position=>{
+        const moves=action==="next" || action==="previous"
+        if (moves) invalidateQueue()
+        const result=await service.control(call,action==="yield"?"pause":action,position)
+        if (moves) {
+          invalidateQueue()
+          queueChanged()
+        }
+        refresh?.()
+        return result
+      }
   }
   for (const [key,fn] of Object.entries(extension)) {
     if (typeof fn !== "function" || ["listen","shutdown","hello"].includes(key)) continue
@@ -156,7 +246,7 @@ export function create(service) {
       try { return await fn(...args) }
       catch (e) {
         if (["invalid_params","scope_denied","not_found","busy","cancelled",
-          "host_denied","rate_limited"].includes(e.code)) fail(e.code,
+          "host_denied","unknown_method","rate_limited"].includes(e.code)) fail(e.code,
             e.code==="rate_limited"?{retryAfterMs:e.retryAfterMs}:{})
         fail("internal")
       }

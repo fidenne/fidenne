@@ -10,7 +10,8 @@
 <p align="center">한국어 | <a href="README.en.md">English</a> | <a href="README.ja.md">日本語</a></p>
 
 <p align="center">
-  듣던 재생 앱의 소리를 DSP로 다듬어 외장 DAC로 보내는 Windows · Mac 앱
+  Windows, macOS, Android를 위한 멀티플랫폼 음악 앱 · Android는 테스트 중입니다.<br>
+  <a href="https://github.com/fidenne/fidenne/tree/core">NAS와 Ubuntu용 Fidenne Core 서버 소스 코드</a>
 </p>
 
 <p align="center">
@@ -28,7 +29,7 @@
 
 ## 어떤 앱입니까
 
-Fidenne 은 듣던 재생 앱의 소리를 DSP로 다듬어 외장 DAC로 보내는 Windows · Mac 앱입니다.
+Fidenne은 Windows, macOS, Android에서 음악을 들을 수 있는 앱입니다. Windows와 macOS에서는 재생 앱의 소리를 DSP로 다듬어 외장 DAC로 보낼 수 있습니다.
 Apple Music · Spotify · YouTube Music 등 듣던 앱은 그대로 쓰고, Fidenne 에서 DSP와 DAC 에 맞는 출력 방식을 고릅니다.
 음악은 각 서비스의 앱에서 그대로 재생되므로 재생 횟수 집계와 광고는 각 서비스에서 그대로이며, Fidenne 은 광고를 막거나 건너뛰지 않습니다.
 
@@ -41,7 +42,7 @@ Apple Music · Spotify · YouTube Music 등 듣던 앱은 그대로 쓰고, Fide
 | Windows | 0.1.0-Beta | 공개 베타(첫 판) | Windows 11, 64비트(x64) 권장 |
 | Mac | 0.8.8 | 공개 베타 1 | Apple 실리콘 Mac, macOS 15 이상 |
 | iPhone · iPad (Fidenne Remote) | 0.8.1 | [무료 · App Store](https://apps.apple.com/kr/app/fidenne-remote/id6830150482) | Mac 리모컨 · [모바일 앱 안내](https://fidenne.github.io/fidenne/ko/mobile/) |
-| Android (Fidenne Remote) | — | 출시 예정 | — |
+| Android (Fidenne Remote) | — | 테스트 중 | — |
 
 Windows 판과 Mac 판은 판 번호를 따로 매깁니다. Windows 판에서 먼저 들어온 기능(예: 스트리밍 앱 하나의 소리만 받기)도 있고, Mac 판에만 있는 기능(Fidenne Inlet, Audio Unit, Safari 확장 등)도 있습니다. 판마다 들어 있는 것은 [설치 · 사용 안내](https://fidenne.github.io/fidenne/ko/)에 있습니다.
 
