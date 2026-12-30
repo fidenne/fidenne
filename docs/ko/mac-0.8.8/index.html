@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>Fidenne 0.8.8 for Mac — 업데이트 안내</title>
-  <meta name="description" content="Fidenne 0.8.8 for Mac 업데이트 안내. 다른 컴퓨터의 Fidenne Core 음악을 Mac에서 듣고, 휴대폰 리모컨 응답과 EQ 정밀 테이블, 곡 정보·가사, 재생·출력이 개선되었습니다.">
+  <link rel="icon" href="../../img/icon.png" type="image/png">
+  <title>Fidenne 0.8.8 for Mac — Windows에서 먼저 선보인 기능을 이제 Mac에서도</title>
+  <meta name="description" content="Windows용 Fidenne 0.2.0의 기능 중 일부를 Mac으로 옮겼습니다. Fidenne Core에 연결해 다른 컴퓨터의 음악을 Mac에서 재생하는 방법을 살펴보세요.">
   <style>
     :root {
       color-scheme: dark;
@@ -182,12 +183,6 @@
     .brand-mark {
       width: 28px;
       height: 28px;
-      border-radius: 7px;
-      background: linear-gradient(145deg, #7c4dff 0%, #4e2aa6 100%);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
       flex-shrink: 0;
     }
 
@@ -330,7 +325,7 @@
     }
 
     h1 {
-      font-size: clamp(1.9rem, 5.2vw, 3.25rem);
+      font-size: clamp(1.8rem, 5.2vw, 3rem);
       font-weight: 750;
       margin-bottom: 18px;
     }
@@ -354,6 +349,16 @@
 
     p:last-child {
       margin-bottom: 0;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 18px;
+      font-size: clamp(1.125rem, 2.5vw, 1.375rem);
+      font-weight: 650;
+      line-height: 1.42;
+      letter-spacing: -0.015em;
+      color: var(--accent-hover);
+      text-wrap: balance;
     }
 
     .lead {
@@ -609,7 +614,7 @@
 
     /* ---------------------------------------------------------------- Figures / Captures */
     .capture {
-      margin: 32px 0 0;
+      margin: 32px auto 0;
       background-color: var(--bg-well);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -623,17 +628,32 @@
       }
     }
 
+    .capture-compact { max-width: 740px; }
+
     .capture-narrow {
       max-width: 860px;
     }
 
     .capture-link {
+      position: relative;
       display: block;
       border-radius: var(--radius-md);
       overflow: hidden;
       background-color: #0b0b0e;
       border: 1px solid rgba(255, 255, 255, 0.08);
       text-decoration: none;
+    }
+
+    #shot-core .capture-link::after {
+      content: "";
+      position: absolute;
+      inset: 51.1% 1% auto auto;
+      width: 12.7%;
+      height: 6.5%;
+      border: 2px solid var(--accent);
+      border-radius: clamp(4px, 0.7vw, 9px);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
     }
 
     .capture-link:hover {
@@ -649,7 +669,7 @@
     .capture-caption {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px 16px;
       margin-top: 12px;
@@ -670,6 +690,8 @@
     }
 
     .capture-zoom {
+      margin-inline-start: auto;
+      min-height: 36px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -804,7 +826,7 @@
     }
 
     .callout-icon {
-      margin-top: 3px;
+      margin-top: calc((1lh - 18px) / 2);
       flex-shrink: 0;
     }
 
@@ -831,6 +853,11 @@
     }
 
     .flow-step {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: center;
+      gap: 10px;
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -838,29 +865,34 @@
       min-width: 0;
     }
 
+    .flow-num, .step-badge {
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
     .flow-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background-color: var(--accent-tint);
       border: 1px solid var(--accent-border);
       color: var(--accent);
       font-size: 0.8125rem;
       font-weight: 750;
-      margin-bottom: 10px;
     }
 
     .flow-step strong {
       display: block;
       font-size: 1rem;
-      margin-bottom: 4px;
       color: var(--text);
     }
 
-    .flow-step span {
+    .flow-step > .flow-copy {
+      align-self: start;
+      grid-column: 1 / -1;
       display: block;
       font-size: 0.875rem;
       color: var(--text-secondary);
@@ -874,7 +906,6 @@
       padding: 0;
       display: grid;
       gap: 12px;
-      max-width: 820px;
     }
 
     .step {
@@ -890,7 +921,7 @@
 
     @media (max-width: 420px) {
       .step {
-        grid-template-columns: 1fr;
+        grid-template-columns: 28px minmax(0, 1fr);
         gap: 10px;
         padding: 18px 16px;
       }
@@ -911,12 +942,22 @@
     }
 
     .step-body {
-      min-width: 0;
+      display: contents;
+    }
+    .step-body > * { grid-column: 2; }
+    .step > .step-badge { grid-column: 1; grid-row: 1; align-self: center; }
+    .step { row-gap: 8px; }
+    .step-body .callout { margin-top: 6px; }
+    @media (max-width: 520px) {
+      .step-body > :not(h3) { grid-column: 1 / -1; }
     }
 
     .step-body h3 {
+      display: flex;
+      align-items: center;
+      min-height: 34px;
       font-size: 1.03125rem;
-      margin-bottom: 6px;
+      margin-bottom: 0;
     }
 
     .step-body p {
@@ -944,7 +985,6 @@
       margin: 0;
       padding: 0;
       border-top: 1px solid var(--border);
-      max-width: 860px;
     }
 
     .change-item {
@@ -985,6 +1025,94 @@
     }
 
     /* ---------------------------------------------------------------- Footer */
+    @supports (grid-template-rows: subgrid) {
+      .summary-card, .grid-3 > .card, #remote .card, #core .card {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+        row-gap: 8px;
+      }
+      .summary-card { grid-row: span 3; row-gap: 6px; }
+      .grid-3 h3, #remote .card h3, #core .card-tag { margin-bottom: 0; }
+      #core .card-tag { justify-self: start; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .bmc-float {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      right: max(20px, env(safe-area-inset-right));
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-inline: 18px;
+      height: 50px;
+      border-radius: var(--radius-pill);
+      background: #ffdd00;
+      color: #111;
+      font-weight: 700;
+      line-height: 1;
+      text-decoration: none;
+      box-shadow: 0 5px 18px rgba(0,0,0,.24);
+    }
+
+    .bmc-float:hover, .bmc-header:hover { color: #000; background: #ffe751; }
+    .bmc-cup {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .bmc-header { display: none; }
+    @media (max-width: 1380px) {
+      .bmc-float { width: 50px; padding: 0; }
+      .bmc-label { display: none; }
+    }
+    @media (max-width: 1139px) {
+      .bmc-float { display: none; }
+      .bmc-header {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        width: 40px;
+        background: #ffdd00;
+        color: #111;
+        border-radius: 50%;
+      }
+    }
+    @media (max-width: 979px) {
+      .top-nav { display: none; }
+    }
+    @media (max-width: 520px) {
+      .footer-top .btn, .card-actions .btn { width: 100%; }
+      .footer-links { justify-content: center; width: 100%; }
+      .capture-caption { flex-direction: column; align-items: stretch; }
+      .capture-caption-text { flex: auto; }
+      .capture-zoom { margin-inline: auto; min-height: 44px; }
+    }
+    @media (max-width: 420px) {
+      .step-badge { width: 28px; height: 28px; }
+      .step-body h3 { min-height: 28px; }
+      .header-actions { gap: 6px; }
+      .brand-ver { display: none; }
+      .btn { padding-inline: 12px; }
+    }
+    @media print {
+      .bmc-float, .bmc-header { display: none; }
+    }
+
     .site-footer {
       border-top: 1px solid var(--border);
       background-color: var(--bg-well);
@@ -1075,11 +1203,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Fidenne 0.8.8 for Mac 맨 위로">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 13h3l2.2-6.5L11.5 19l3-10 2 4H21"/>
-          </svg>
-        </span>
+        <img class="brand-mark" src="../../img/icon.png" alt="" width="28" height="28">
         <span class="brand-name">Fidenne</span>
         <span class="brand-ver">Mac 0.8.8</span>
       </a>
@@ -1093,10 +1217,15 @@
         <a href="#playback">재생·출력</a>
       </nav>
 
-      <a class="header-cta" href="https://github.com/fidenne/fidenne/releases/download/v0.8.8/Fidenne-0.8.8.dmg">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg>
-        <span>내려받기</span>
-      </a>
+      <div class="header-actions">
+        <a class="bmc-header" href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener" aria-label="개발자 응원하기 — Buy Me a Coffee (새 탭에서 열림)">
+          <svg class="bmc-cup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h12v4.5A5.5 5.5 0 0 1 10.5 20h-1A5.5 5.5 0 0 1 4 14.5V10Z" fill="currentColor" stroke="none"/><path d="M16 11.5h1.25a2.75 2.75 0 0 1 0 5.5H15.6"/><path d="M8 3.5c-.8.9-.8 1.9 0 2.8M11.5 3.5c-.8.9-.8 1.9 0 2.8"/><line x1="3" y1="22" x2="17" y2="22"/></svg>
+        </a>
+        <a class="header-cta" href="https://github.com/fidenne/fidenne/releases/download/v0.8.8/Fidenne-0.8.8.dmg">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 20h14"/></svg>
+          <span>내려받기</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -1109,9 +1238,11 @@
             <span>Fidenne 0.8.8 for Mac</span>
           </p>
           <h1 id="hero-title">다른 컴퓨터에 둔 음악을<br>Mac에서 들어보세요</h1>
+          <p class="hero-subtitle">Windows에서 먼저 선보인 기능을 이제 Mac에서도</p>
           <p class="lead">
-            Fidenne은 Mac에서 음악 파일과 스트리밍 앱의 소리를 EQ와 DSP로 조절하고 원하는 스피커나 DAC로 재생합니다.
-            이번 버전에서는 다른 컴퓨터의 Fidenne Core에 있는 음악을 Mac에서 듣고, 휴대폰으로 곡을 넘길 때 재생 상태와 가사를 더 일찍 받을 수 있습니다.
+            Windows용 Fidenne 0.2.0에 먼저 도입한 기능 중 일부를 Mac용 0.8.8에 옮겼습니다.
+            가장 큰 변화는 <strong class="ui-label">Fidenne Core 연결</strong>입니다.
+            음악 파일은 다른 컴퓨터에 그대로 두고, Mac에서 앨범을 골라 EQ와 DSP를 적용한 뒤 스피커나 DAC로 들을 수 있습니다.
           </p>
 
           <div class="actions">
@@ -1169,7 +1300,7 @@
             <img src="captures/home-overview.png" alt="Mac용 Fidenne 0.8.8 홈 화면. 음악을 고르는 홈과 라이브러리, DSP, 청취 기록 메뉴가 보입니다." width="2560" height="1710" loading="eager" decoding="sync">
           </a>
           <figcaption class="capture-caption">
-            <span class="capture-caption-text"><strong>Fidenne 0.8.8 for Mac 홈 화면</strong> — 라이브러리, DSP, 설정으로 이어지는 기본 탐색 구성</span>
+            <span class="capture-caption-text"><strong>Fidenne 0.8.8 for Mac 홈 화면</strong> — 라이브러리, DSP, 설정으로 이어지는 기본 탐색 구성(가상 앨범으로 촬영)</span>
             <a class="capture-zoom" href="captures/home-overview.png" target="_blank" rel="noopener">원본 크기로 확대 ↗<span class="sr-only"> (새 탭에서 열림)</span></a>
           </figcaption>
         </figure>
@@ -1221,33 +1352,33 @@
         <div class="section-header">
           <p class="section-kicker">FIDENNE CORE</p>
           <h2 id="core-title">다른 컴퓨터의 음악을 Mac에서 듣기</h2>
-          <p class="section-intro">Core가 있는 컴퓨터는 음악을 보내고, Fidenne에서 곡을 선택한 Mac은 음악을 받아 처리한 뒤 Mac에 연결된 장치로 출력합니다.</p>
+          <p class="section-intro">Mac에서 곡을 고르면 Core가 음악을 보냅니다. 소리는 Mac에 연결된 스피커나 DAC에서 나옵니다.</p>
         </div>
 
         <ol class="flow" aria-label="Core 재생 흐름">
           <li class="flow-step">
             <span class="flow-num">1</span>
             <strong>Core 컴퓨터</strong>
-            <span>음악 폴더의 곡을 보관하고 같은 네트워크의 Mac으로 보냅니다.</span>
+            <span class="flow-copy">음악 폴더의 곡을 보관하고 같은 네트워크의 Mac으로 보냅니다.</span>
           </li>
           <li class="flow-step">
             <span class="flow-num">2</span>
             <strong>Mac의 Fidenne</strong>
-            <span>Core 앨범에서 곡을 골라 받아 EQ와 DSP로 소리를 다듬습니다.</span>
+            <span class="flow-copy">Core에서 받은 곡에 EQ와 DSP 설정을 적용합니다.</span>
           </li>
           <li class="flow-step">
             <span class="flow-num">3</span>
             <strong>Mac 출력 장치</strong>
-            <span><span class="path">설정 → 입출력</span>에서 고른 스피커나 DAC로 재생합니다.</span>
+            <span class="flow-copy"><span class="path">설정 → 입출력</span>에서 고른 스피커나 DAC로 재생합니다.</span>
           </li>
         </ol>
 
         <figure class="capture capture-narrow" id="shot-core">
           <a class="capture-link" href="captures/core-connect.png" target="_blank" rel="noopener">
-            <img src="captures/core-connect.png" alt="Fidenne 라이브러리 홈의 Core 보관함 연결 화면. Core 보관함 연결 옆에 Core 주소 추가 버튼이 보입니다." width="2400" height="1700" loading="lazy" decoding="async">
+            <img src="captures/core-connect.png" alt="연결 전 라이브러리 홈. 이어 듣기 아래 Core 보관함 연결 행의 오른쪽에 + Core 주소 추가… 버튼이 있습니다." width="2400" height="1700" loading="lazy" decoding="async">
           </a>
           <figcaption class="capture-caption">
-            <span class="capture-caption-text"><strong>라이브러리 홈의 Core 보관함 연결</strong> — <span class="path">라이브러리 → 홈 → Core 주소 추가…</span> 또는 <span class="path">설정 → 서비스 · 개인정보 → Core 연결…</span>에서 시작합니다.</span>
+            <span class="capture-caption-text"><strong>라이브러리 → 홈</strong>에서 ‘이어 듣기’ 아래의 <strong>Core 보관함 연결</strong>을 찾으세요. 오른쪽 <strong>＋ Core 주소 추가…</strong>를 누르면 연결을 시작할 수 있습니다.</span>
             <a class="capture-zoom" href="captures/core-connect.png" target="_blank" rel="noopener">원본 크기로 확대 ↗<span class="sr-only"> (새 탭에서 열림)</span></a>
           </figcaption>
         </figure>
@@ -1264,7 +1395,7 @@
             <span class="step-badge">2</span>
             <div class="step-body">
               <h3>Mac에서 Core 연결 열기</h3>
-              <p>Mac의 <span class="path">라이브러리 → 홈 → Core 주소 추가…</span>를 누르세요. <span class="path">설정 → 서비스 · 개인정보 → Core 연결…</span>에서도 시작할 수 있습니다.</p>
+              <p>라이브러리 홈에서 <strong class="ui-label">Core 주소 추가…</strong>를 누르세요. 설정의 ‘서비스 · 개인정보’에서 <strong class="ui-label">Core 연결…</strong>을 눌러도 됩니다.</p>
             </div>
           </li>
           <li class="step">
@@ -1281,7 +1412,7 @@
           <li class="step">
             <span class="step-badge">4</span>
             <div class="step-body">
-              <h3>이미 등록된 Core 열기 또는 연결 요청</h3>
+              <h3>Core 열기 또는 연결 요청</h3>
               <p>이미 등록된 Core라면 <strong class="ui-label">열기</strong>를 선택하세요. 다른 기기에서 관리하는 Core라면 <strong class="ui-label">연결 요청</strong>을 보내고 그 기기에서 승인하세요.</p>
             </div>
           </li>
@@ -1289,7 +1420,7 @@
             <span class="step-badge">5</span>
             <div class="step-body">
               <h3>앨범 재생과 출력 장치 확인</h3>
-              <p>Mac의 라이브러리에서 Core 앨범을 열고 곡을 선택하세요. <span class="path">설정 → 입출력</span>에서 선택한 스피커 또는 DAC에서 소리가 나는지 확인하세요.</p>
+              <p>Core 앨범을 열고 곡을 선택하세요. Mac의 ‘설정 → 입출력’에서 고른 스피커나 DAC로 소리가 나오는지 확인하세요.</p>
             </div>
           </li>
         </ol>
@@ -1333,7 +1464,7 @@
         <div class="section-header">
           <p class="section-kicker">REMOTE RESPONSE</p>
           <h2 id="remote-title">휴대폰으로 곡을 넘길 때</h2>
-          <p class="section-intro"><span class="path">설정 → 서비스 · 개인정보 → iPhone · iPad 리모컨 허용</span>에서 리모컨을 켜고, 휴대폰에서 이 Mac을 선택하세요.</p>
+          <p class="section-intro">Mac의 ‘설정 → 서비스 · 개인정보’에서 <strong>iPhone · iPad 리모컨 허용</strong>을 켜고, 휴대폰에서 이 Mac을 선택하세요.</p>
         </div>
 
         <div class="grid-2">
@@ -1347,6 +1478,7 @@
           </article>
         </div>
 
+        <p class="note-text"><a href="../mobile/">iPhone · iPad 앱과 Android 출시 안내 →</a></p>
         <p class="note-text">표지 원본이나 가사를 제공하는 서비스의 응답 시간에 따라 도착 시점은 달라질 수 있습니다.</p>
       </div>
     </section>
@@ -1376,7 +1508,7 @@
 
         <figure class="capture" id="shot-eq">
           <a class="capture-link" href="captures/eq-table.png" target="_blank" rel="noopener">
-            <img src="captures/eq-table.png" alt="DSP → EQ → 정밀 테이블 화면. 상단 주파수 응답 그래프 아래에 번호, 주파수, 게인, Q 열과 정렬 기준, 선택만 필터가 배치되고 선택한 밴드가 강조 표시된다." width="2560" height="1600" loading="lazy" decoding="async">
+            <img src="captures/eq-table.png" alt="DSP → EQ → 정밀 테이블 화면. 상단 주파수 응답 그래프 아래에 번호, 주파수, 게인, Q 열과 정렬 기준과 선택만 필터가 있고, 선택한 11번 밴드가 강조되어 있습니다." width="2560" height="1600" loading="lazy" decoding="async">
           </a>
           <figcaption class="capture-caption">
             <span class="capture-caption-text"><strong>EQ 정밀 테이블</strong> — 번호 순·주파수 순·게인 크기순 정렬과 <strong class="ui-label">선택만</strong> 보기(<span class="path">DSP → EQ → 정밀 테이블</span>)</span>
@@ -1438,7 +1570,7 @@
           </li>
         </ul>
 
-        <figure class="capture capture-narrow" id="shot-io">
+        <figure class="capture capture-compact" id="shot-io">
           <a class="capture-link" href="captures/io-settings.png" target="_blank" rel="noopener">
             <img src="captures/io-settings.png" alt="Fidenne 설정 → 입출력 화면. 입력과 처리 방식, 출력 장치 및 출력 형식을 선택할 수 있습니다." width="1746" height="1504" loading="lazy" decoding="async">
           </a>
@@ -1462,6 +1594,8 @@
         <ul class="footer-links" aria-label="관련 안내 링크">
           <li><a href="https://fidenne.github.io/fidenne/ko/install.html" target="_blank" rel="noopener">Mac 설치 안내<span class="sr-only"> (새 탭에서 열림)</span></a></li>
           <li><a href="https://fidenne.github.io/fidenne/ko/help.html" target="_blank" rel="noopener">사용 도움말<span class="sr-only"> (새 탭에서 열림)</span></a></li>
+          <li><a href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener">Buy Me a Coffee ↗<span class="sr-only"> (새 탭에서 열림)</span></a></li>
+          <li><a href="../mobile/">모바일 안내</a></li>
           <li><a href="#top">맨 위로 ↑</a></li>
         </ul>
       </div>
@@ -1472,5 +1606,9 @@
       </div>
     </div>
   </footer>
+  <a class="bmc-float" href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener" aria-label="개발자 응원하기 — Buy Me a Coffee (새 탭에서 열림)">
+    <svg class="bmc-cup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h12v4.5A5.5 5.5 0 0 1 10.5 20h-1A5.5 5.5 0 0 1 4 14.5V10Z" fill="currentColor" stroke="none"/><path d="M16 11.5h1.25a2.75 2.75 0 0 1 0 5.5H15.6"/><path d="M8 3.5c-.8.9-.8 1.9 0 2.8M11.5 3.5c-.8.9-.8 1.9 0 2.8"/><line x1="3" y1="22" x2="17" y2="22"/></svg>
+    <span class="bmc-label">개발자 응원하기</span>
+  </a>
 </body>
 </html>

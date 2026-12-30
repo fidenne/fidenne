@@ -40,7 +40,8 @@ Apple Music · Spotify · YouTube Music 등 듣던 앱은 그대로 쓰고, Fide
 |---|---|---|---|
 | Windows | 0.1.0-Beta | 공개 베타(첫 판) | Windows 11, 64비트(x64) 권장 |
 | Mac | 0.8.8 | 공개 베타 1 | Apple 실리콘 Mac, macOS 15 이상 |
-| iPhone · iPad 리모컨(Fidenne Remote) | App Store 판 | 공개 | Windows PC나 Mac과 같은 네트워크에서 연결 |
+| iPhone · iPad (Fidenne Remote) | 0.8.1 | [무료 · App Store](https://apps.apple.com/kr/app/fidenne-remote/id6830150482) | Mac 리모컨 · [모바일 앱 안내](https://fidenne.github.io/fidenne/ko/mobile/) |
+| Android (Fidenne Remote) | — | 출시 예정 | — |
 
 Windows 판과 Mac 판은 판 번호를 따로 매깁니다. Windows 판에서 먼저 들어온 기능(예: 스트리밍 앱 하나의 소리만 받기)도 있고, Mac 판에만 있는 기능(Fidenne Inlet, Audio Unit, Safari 확장 등)도 있습니다. 판마다 들어 있는 것은 [설치 · 사용 안내](https://fidenne.github.io/fidenne/ko/)에 있습니다.
 
@@ -75,7 +76,9 @@ Windows 판의 첫 공개 베타입니다. 들어 있는 것과 이 판에 없�
 
 ## Mac 0.8.8 에서 달라진 것
 
-다른 컴퓨터의 Core 보관함에서 Mac으로 음악을 받아 재생할 수 있습니다. 리모컨의 곡 전환 응답과 EQ 정밀 테이블 편집을 개선했습니다. [0.8.8 사용 안내](https://fidenne.github.io/fidenne/ko/mac-0.8.8/)
+**Windows에서 먼저 선보인 기능을 이제 Mac에서도**
+
+Windows용 Fidenne 0.2.0에서 선보인 기능 중 일부를 옮겼습니다. 다른 컴퓨터의 Core 보관함에서 Mac으로 음악을 받아 재생할 수 있습니다. 리모컨의 곡 전환 응답과 EQ 정밀 테이블 편집을 개선했습니다. [0.8.8 사용 안내](https://fidenne.github.io/fidenne/ko/mac-0.8.8/)
 
 ## Mac 0.8.7 에서 달라진 것
 

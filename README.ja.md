@@ -41,7 +41,8 @@ Apple Music · Spotify · YouTube Music など普段使っているアプリは�
 |---|---|---|---|
 | Windows | 0.1.0-Beta | パブリックベータ（最初の版） | Windows 11（64ビット、x64）を推奨 |
 | Mac | 0.8.8 | パブリックベータ 1 | Apple シリコンの Mac、macOS 15 以上 |
-| iPhone · iPad リモコン（Fidenne Remote） | App Store 版 | 公開中 | Windows PC または Mac と同じネットワークで接続 |
+| iPhone · iPad (Fidenne Remote) | 0.8.1 | [無料 · App Store](https://apps.apple.com/jp/app/fidenne-remote/id6830150482) | Mac 用リモコン |
+| Android (Fidenne Remote) | — | 公開予定 | — |
 
 Windows 版と Mac 版はバージョン番号を別々に付けています。Windows 版に先に入った機能（例：ストリーミングアプリ 1 つの音だけを受け取る）もあれば、Mac 版にしかない機能（Fidenne Inlet、Audio Unit、Safari 機能拡張など）もあります。各バージョンに含まれるものは[インストール・使い方ガイド](https://fidenne.github.io/fidenne/ja/)にあります。
 
@@ -76,7 +77,9 @@ Windows 版の最初のパブリックベータです。含まれるものとこ
 
 ## Mac 0.8.8 での変更点
 
-別の機器の Fidenne Core にある音楽を Mac で再生できます。リモコンの操作応答と歌詞を待機中のカバー画像より優先し、EQ テーブルの編集処理も改善しました。 [変更点](https://github.com/fidenne/fidenne/releases/tag/v0.8.8)
+**Windows で先行した機能を Mac にも**
+
+Windows 版 0.2.0 で先に導入した機能の一部を Mac 版に移しました。別の機器の Fidenne Core にある音楽を Mac で再生できます。リモコンの操作応答と歌詞を待機中のカバー画像より優先し、EQ テーブルの編集処理も改善しました。 [変更点](https://github.com/fidenne/fidenne/releases/tag/v0.8.8)
 
 ## Mac 0.8.7 での変更点
 

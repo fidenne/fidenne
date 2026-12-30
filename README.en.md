@@ -41,7 +41,8 @@ The music still plays in each service's own app, so play counts and ads stay wit
 |---|---|---|---|
 | Windows | 0.1.0-Beta | Public beta (first version) | Windows 11, 64-bit (x64), recommended |
 | Mac | 0.8.8 | Public beta 1 | A Mac with Apple silicon, macOS 15 or later |
-| iPhone · iPad remote (Fidenne Remote) | App Store version | Released | Connect on the same network as your Windows PC or Mac |
+| iPhone · iPad (Fidenne Remote) | 0.8.1 | [Free · App Store](https://apps.apple.com/us/app/fidenne-remote/id6830150482) | Remote for Mac |
+| Android (Fidenne Remote) | — | Coming soon | — |
 
 The Windows and Mac versions are numbered separately. Some features came to the Windows version first (for example, receiving the sound of just one streaming app), and some are only in the Mac version (Fidenne Inlet, Audio Unit, the Safari extension and others). What each version includes is in the [install and use guide](https://fidenne.github.io/fidenne/).
 
@@ -76,7 +77,9 @@ The first public beta of the Windows version. What it includes, and what this ve
 
 ## What's new in Mac 0.8.8
 
-Play music from a separate Fidenne Core through your Mac. Remote controls and lyrics take priority over queued cover images. Editing the EQ table now takes less work per band. [Release notes](https://github.com/fidenne/fidenne/releases/tag/v0.8.8)
+**From Windows to Mac**
+
+Mac 0.8.8 includes selected features from Fidenne for Windows 0.2.0. Play music from a separate Fidenne Core through your Mac. Remote controls and lyrics take priority over queued cover images. Editing the EQ table now takes less work per band. [Release notes](https://github.com/fidenne/fidenne/releases/tag/v0.8.8)
 
 ## What's new in Mac 0.8.7
 
