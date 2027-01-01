@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Fidenne -->
+<!-- SPDX-License-Identifier: LicenseRef-Fidenne-Freeware -->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Fidenne モバイル — iPhone · iPad · Android</title>
+  <meta name="description" content="iPhone・iPad 版 Fidenne Remote 0.8.2 で端末の音楽を再生し、Fidenne Core に接続したり Mac 版 Fidenne 0.8.8 を操作したりできます。Android 版 0.2.0 の画面も紹介します。">
+  <link rel="canonical" href="https://fidenne.github.io/fidenne/ja/mobile/">
+  <link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/mobile/">
+  <link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/mobile/">
+  <link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/mobile/">
+  <link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/mobile/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fidenne">
+  <meta property="og:title" content="Fidenne モバイル — iPhone · iPad · Android">
+  <meta property="og:description" content="iPhone・iPad 版 Fidenne Remote 0.8.2 で端末の音楽を再生し、Fidenne Core に接続したり Mac 版 Fidenne 0.8.8 を操作したりできます。Android 版 0.2.0 の画面も紹介します。">
+  <meta property="og:url" content="https://fidenne.github.io/fidenne/ja/mobile/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:image" content="https://fidenne.github.io/fidenne/ko/mobile/ipad.png">
+  <meta property="og:image:width" content="2064">
+  <meta property="og:image:height" content="2752">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fidenne モバイル — iPhone · iPad · Android">
+  <meta name="twitter:description" content="iPhone・iPad 版 Fidenne Remote 0.8.2 で端末の音楽を再生し、Fidenne Core に接続したり Mac 版 Fidenne 0.8.8 を操作したりできます。Android 版 0.2.0 の画面も紹介します。">
+  <meta name="twitter:image" content="https://fidenne.github.io/fidenne/ko/mobile/ipad.png">
+  <link rel="icon" href="../../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../mobile/mobile.css">
+</head>
+<body id="top" class="mobile-hub">
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-icon" src="../../img/icon.png" alt="" width="28" height="28">
+        <span class="brand-wordmark">Fidenne</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="メインメニュー">
+        <a class="nav-link" href="../index.html">ホーム</a><a class="nav-link" href="../windows.html"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a><a class="nav-link" href="../install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a><a class="nav-link" href="index.html" aria-current="page">モバイル</a><a class="nav-link" href="../help.html">ヘルプ</a>
+      </nav>
+
+      <div class="header-utilities">
+        <nav class="lang-switch" aria-label="言語の選択">
+          <a class="lang-link" href="../../ko/mobile/index.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="../../mobile/index.html" hreflang="en" lang="en">English</a><a class="lang-link" href="index.html" hreflang="ja" lang="ja" aria-current="page">日本語</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="ライト表示とダーク表示を切り替え" data-label-dark="ダーク" data-label-light="ライト">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="theme-toggle-text">ダーク</span>
+        </button>
+        <details class="mobile-nav">
+          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>メニュー</span></summary>
+          <div class="mobile-nav-panel">
+            <ul class="mobile-nav-list"><li><a class="nav-link" href="../index.html">ホーム</a></li><li><a class="nav-link" href="../windows.html"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a></li><li><a class="nav-link" href="../install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a></li><li><a class="nav-link" href="index.html" aria-current="page">モバイル</a></li><li><a class="nav-link" href="../help.html">ヘルプ</a></li></ul>
+            <nav class="mobile-nav-langs" aria-label="言語の選択"><a class="lang-link" href="../../ko/mobile/index.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="../../mobile/index.html" hreflang="en" lang="en">English</a><a class="lang-link" href="index.html" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1"><span class="legacy-anchor" id="main"></span>
+
+    <section class="hero m-hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow">Fidenne モバイル · iPhone · iPad · Android</p>
+        <h1 id="hero-title">手元でつながる Fidenne</h1>
+        <p class="lead">
+          <span class="sent">App Store で配信中の Fidenne Remote 0.8.2 で、iPhone や iPad に保存した音楽を楽しめます。</span>
+          <span class="sent">Android 版 0.2.0（ビルド 13）の機能を画面で紹介します。</span>
+        </p>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://apps.apple.com/jp/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">App Store で入手<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a>
+          <a class="btn btn-secondary" href="#android">Android 版の紹介 <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="m-showcase" aria-label="プラットフォーム別の画面">
+          <figure class="m-device">
+            <div class="m-device-stage">
+              <a class="m-device-link" href="../../mobile/iphone-082-01-player.jpg" target="_blank" rel="noopener">
+                <img src="../../mobile/iphone-082-01-player.jpg" alt="iPhone 版 0.8.2 の画面。端末に保存した曲の再生画面" width="1320" height="2868" loading="eager" decoding="sync">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+            </div>
+            <div class="m-device-head">
+              <h2 class="m-device-title">iPhone</h2>
+              <span class="m-badge m-badge-preview">0.8.2</span>
+            </div>
+            <p class="m-device-desc">iPhone に保存した音楽を再生</p>
+            <div class="m-device-action">
+              <a class="m-text-link" href="#remote-now">iOS の詳細 <span aria-hidden="true">→</span></a>
+            </div>
+          </figure>
+
+          <figure class="m-device">
+            <div class="m-device-stage">
+              <a class="m-device-link" href="../../ko/mobile/ipad.png" target="_blank" rel="noopener">
+                <img src="../../ko/mobile/ipad.png" alt="iPad 版の画面。音楽ライブラリ、ファイルの読み込み、サイドバーのサウンド設定" width="2064" height="2752" loading="eager" decoding="sync">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+            </div>
+            <div class="m-device-head">
+              <h2 class="m-device-title">iPad</h2>
+              <span class="m-badge m-badge-preview">0.8.2</span>
+            </div>
+            <p class="m-device-desc">ライブラリとサイドバーのサウンド設定</p>
+            <div class="m-device-action">
+              <a class="m-text-link" href="#preview-082">再生画面 <span aria-hidden="true">→</span></a>
+            </div>
+          </figure>
+
+          <figure class="m-device">
+            <div class="m-device-stage">
+              <a class="m-device-link m-device-link--android" href="../../mobile/android-020.png" target="_blank" rel="noopener">
+                <img src="../../mobile/android-020.png" alt="Android で Lune Arbor の曲「Saffron Hour」を再生中。アルバム『Paper Orbits』のオレンジ色のジャケット" width="1080" height="2340" loading="eager" decoding="sync">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+            </div>
+            <div class="m-device-head">
+              <h2 class="m-device-title">Android</h2>
+              <span class="m-badge m-badge-android">0.2.0 · ビルド 13</span>
+            </div>
+            <p class="m-device-desc">端末での音楽再生、EQ、リモコン操作</p>
+            <div class="m-device-action">
+              <a class="m-text-link" href="#android">Android 版の紹介 <span aria-hidden="true">→</span></a>
+            </div>
+          </figure>
+        </div>
+
+        <p class="m-showcase-note">
+          iPhone・iPad 版 Fidenne Remote 0.8.2 は Mac 版 Fidenne 0.8.8 と接続できます。
+        </p>
+
+        <nav class="toc-nav" aria-label="このページの目次">
+          <ul class="toc-list">
+            <li><a href="#remote-now">iPhone・iPad（App Store）</a></li>
+            <li><a href="#preview-082">端末での再生</a></li>
+            <li><a href="#android">Android 0.2.0</a></li>
+            <li><a href="#desktop">デスクトップ接続</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="remote-now" aria-labelledby="remote-now-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="remote-now-title">iPhone・iPad 版 Fidenne Remote</h2>
+          <p class="lead">
+            <span class="sent">オフライン再生のほか、Fidenne Core への接続や Mac の再生操作にも対応しています。</span>
+          </p>
+        </div>
+
+        <div class="m-panel-grid">
+          <article class="m-panel" aria-labelledby="card-ios-live">
+            <div class="m-panel-head">
+              <span class="m-badge m-badge-live">App Store で公開中</span>
+              <span class="m-badge m-badge-mac">Mac リモコン</span>
+            </div>
+            <h3 id="card-ios-live">Fidenne Remote（iPhone・iPad）</h3>
+            <div class="m-panel-body">
+              <p>同じネットワーク上のMacで動くFidenneを操作するリモコンです。再生、キュー、音量、EQを操作でき、音はMacに接続された機器から鳴ります。</p>
+              <ol class="m-steps">
+                <li>MacとiPhoneまたはiPadを同じネットワークに接続します。</li>
+                <li>Macの<strong>設定 › サービス・プライバシー</strong>でリモコンを許可し、新しい端末をペアリングします。</li>
+                <li>QRコードを読み取るか、接続コードを入力します。</li>
+              </ol>
+            </div>
+            <div class="m-panel-action">
+              <a class="btn btn-primary" href="https://apps.apple.com/jp/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">App Store で無料ダウンロード<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a>
+            </div>
+          </article>
+
+          <article class="m-panel" aria-labelledby="card-ios-preview">
+            <div class="m-panel-head">
+              <span class="m-badge m-badge-preview">0.8.2</span>
+            </div>
+            <h3 id="card-ios-preview">端末単体再生・ライブラリ・DSP</h3>
+            <div class="m-panel-body">
+              <p>「ファイル」アプリから取り込んだ音楽は、パソコンやインターネットに接続せずに再生できます。</p>
+              <p>NAS や Linux サーバー上の Fidenne Core に接続すると、外出先でも自分のライブラリの曲を聴けます。</p>
+            </div>
+            <div class="m-panel-action">
+              <a class="btn btn-secondary" href="#preview-082">再生画面を見る</a>
+            </div>
+          </article>
+        </div>
+        <div class="m-gallery-wrap">
+          <div class="m-gallery-head">
+            <h3 class="m-gallery-title">iPhone 版 0.8.2 の画面</h3>
+            <p class="m-gallery-sub">再生、ライブラリ、アルバム、サウンドの各画面をご覧ください。</p>
+          </div>
+          <div class="m-gallery m-gallery--ios" aria-label="iPhone 版 0.8.2 の画面">
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--ios" href="../../mobile/iphone-082-01-player.jpg" target="_blank" rel="noopener">
+                <img src="../../mobile/iphone-082-01-player.jpg" alt="iPhone 版 0.8.2 の画面。端末に保存した曲の再生画面" width="1320" height="2868" loading="lazy" decoding="async">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+              <figcaption class="m-shot-cap">再生画面</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--ios" href="../../mobile/iphone-082-02-library.jpg" target="_blank" rel="noopener">
+                <img src="../../mobile/iphone-082-02-library.jpg" alt="iPhone 版 0.8.2 の音楽ライブラリの画面" width="1320" height="2868" loading="lazy" decoding="async">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+              <figcaption class="m-shot-cap">ライブラリ</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--ios" href="../../mobile/iphone-082-03-album.jpg" target="_blank" rel="noopener">
+                <img src="../../mobile/iphone-082-03-album.jpg" alt="iPhone 版 0.8.2 のアルバムと収録曲の画面" width="1320" height="2868" loading="lazy" decoding="async">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+              <figcaption class="m-shot-cap">アルバム</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--ios" href="../../mobile/iphone-082-04-sound.jpg" target="_blank" rel="noopener">
+                <img src="../../mobile/iphone-082-04-sound.jpg" alt="iPhone 版 0.8.2 のサウンド設定の画面" width="1320" height="2868" loading="lazy" decoding="async">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+              <figcaption class="m-shot-cap">サウンド</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preview-082" aria-labelledby="preview-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="preview-title">iPhone と iPad で音楽を聴く</h2>
+          <p class="lead">
+            <span class="sent">iPhone では下部のタブ、iPad ではサイドバーを使います。</span>
+          </p>
+        </div>
+
+        <dl class="feature-list">
+          <div class="frow">
+            <dt>iPhone — 端末単体再生</dt>
+            <dd>
+              <span class="fdesc">上部の選択器で端末を選び、ローカル44.1 kHz音源を直接再生します。下部の<strong>再生中・ライブラリ・サウンド</strong>タブで移動します。</span>
+              <span class="fnote"><a href="../../mobile/iphone-082-01-player.jpg" target="_blank" rel="noopener">画像を拡大<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></span>
+            </dd>
+          </div>
+          <div class="frow">
+            <dt>iPad — ライブラリと DSP</dt>
+            <dd>
+              <span class="fdesc">ファイルの取り込みと<strong>ローカル・Fidenne Core</strong>のソース切り替えを扱い、サイドバーで<strong>EQ・Ostrum・クロスフィード・コンボリューション</strong>を調整します。</span>
+              <span class="fnote"><a href="../../ko/mobile/ipad.png" target="_blank" rel="noopener">画像を拡大<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="android" aria-labelledby="android-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="android-title">Android 0.2.0</h2>
+          <p class="lead">
+            <span class="sent">Android 版 0.2.0 では、端末の音楽を再生し、EQ を調整できます。</span>
+            <span class="sent">対応するパソコンを選ぶと、スマートフォンからパソコンの再生を操作できます。</span>
+          </p>
+        </div>
+
+        <div class="m-android-grid">
+          <dl class="feature-list">
+            <div class="frow">
+              <dt>バージョン</dt>
+              <dd><span class="fdesc">0.2.0（ビルド 13）</span></dd>
+            </div>
+            <div class="frow">
+              <dt>動作環境</dt>
+              <dd><span class="fdesc">ARM64 · Android 10 以降</span></dd>
+            </div>
+            <div class="frow">
+              <dt>音楽の提供元</dt>
+              <dd><span class="fdesc">端末の音楽、選択したファイルやフォルダ</span></dd>
+            </div>
+            <div class="frow">
+              <dt>主な機能</dt>
+              <dd><span class="fdesc">端末での再生、EQ、リモコン操作</span></dd>
+            </div>
+            <div class="frow">
+              <dt>デスクトップ接続</dt>
+              <dd><span class="fdesc">同じネットワーク上でQRコードまたは接続コードでペアリング</span></dd>
+            </div>
+            <div class="frow">
+              <dt>歌詞を見る</dt>
+              <dd><span class="fdesc">パソコンで再生中の曲に歌詞がある場合は、スマートフォンの再生画面でアルバムジャケットをタップしてください。端末に保存した曲を直接再生するときは歌詞は表示されません。</span></dd>
+            </div>
+          </dl>
+
+          <aside class="m-side-panel" aria-labelledby="android-guide-heading">
+            <span class="m-badge m-badge-android">Android</span>
+            <h3 id="android-guide-heading">Android 版の配布状況</h3>
+            <p>Android 版 0.2.0（ビルド 13）の APK はまだ一般公開されていません。</p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="#android-screens">Android の画面を見る <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="m-gallery-wrap">
+          <div class="m-gallery-head">
+            <h3 id="android-screens" class="m-gallery-title">Android 版 0.2.0 の画面</h3>
+            <p class="m-gallery-sub">Lune Arbor のアルバム『Paper Orbits』から「Saffron Hour」を再生しています。</p>
+          </div>
+          <div class="m-gallery m-gallery--android" aria-label="Android 0.2.0 実画面">
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--android" href="../../mobile/android-020.png" target="_blank" rel="noopener">
+                <img src="../../mobile/android-020.png" alt="Android で Lune Arbor の曲「Saffron Hour」を再生中。アルバム『Paper Orbits』のオレンジ色のジャケット" width="1080" height="2340" loading="lazy" decoding="async">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+              <figcaption class="m-shot-cap">再生中（Saffron Hour）</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--android" href="../../mobile/android-library.png" target="_blank" rel="noopener">
+                <img src="../../mobile/android-library.png" alt="Android Fidenne 0.2.0 ライブラリ画面" width="1080" height="2340" loading="lazy" decoding="async">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+              <figcaption class="m-shot-cap">ライブラリ</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--android" href="../../mobile/android-sound.png" target="_blank" rel="noopener">
+                <img src="../../mobile/android-sound.png" alt="Android Fidenne 0.2.0 サウンド・EQ画面" width="1080" height="2340" loading="lazy" decoding="async">
+                <span class="sr-only"> (新しいタブで開きます)</span>
+              </a>
+              <figcaption class="m-shot-cap">サウンド・EQ</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="desktop" aria-labelledby="desktop-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="desktop-title">パソコン版 Fidenne と連携する</h2>
+          <p class="lead">
+            <span class="sent">Mac の再生を操作するには、両方の端末を同じネットワークに接続します。</span>
+          </p>
+        </div>
+
+        <div class="m-panel-grid">
+          <article class="m-panel" aria-labelledby="desk-mac">
+            <div class="m-panel-head">
+              <span class="m-badge m-badge-mac">Mac</span>
+              <span class="m-badge m-badge-live">リモコン対応</span>
+            </div>
+            <h3 id="desk-mac">Mac 版 Fidenne（0.8.8）</h3>
+            <div class="m-panel-body">
+              <p>iPhone・iPadのFidenne Remoteとそのまま接続できます。0.8.8では、端末から曲を送ったときに再生状態と歌詞を優先して返すよう改善しています。</p>
+            </div>
+            <div class="m-panel-action">
+              <a class="btn btn-secondary" href="../install.html">Mac インストール案内 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="m-panel" aria-labelledby="desk-win">
+            <div class="m-panel-head">
+              <span class="m-badge m-badge-win">Windows</span>
+              <span class="m-badge m-badge-neutral">パソコン版</span>
+            </div>
+            <h3 id="desk-win">Windows 版 Fidenne</h3>
+            <div class="m-panel-body">
+              <p>Windows 11 でのリモコン操作は、対応する Windows 版 Fidenne のリリース後に利用できます。</p>
+            </div>
+            <div class="m-panel-action">
+              <a class="btn btn-secondary" href="../windows.html">Windows 案内 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand brand-footer" href="../index.html">
+            <img class="brand-icon" src="../../img/icon.png" alt="" width="24" height="24">
+            <span class="brand-wordmark">Fidenne</span>
+          </a>
+          <p class="meta-line">Fidenne Remote 0.8.2 · Mac 版 Fidenne 0.8.8 · Android 版 0.2.0（ビルド 13）</p>
+          <p class="meta-line">Fidenne は無料で使えるクローズドソースのアプリです。</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">プラットフォーム</h2>
+          <ul class="footer-links">
+            <li><a href="../windows.html">Windows（0.1.1-Beta）</a></li>
+            <li><a href="../install.html">Mac（0.8.8）</a></li>
+            <li><a href="#android">Android 版の紹介</a></li>
+            <li><a href="index.html">モバイル案内</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">ヘルプとポリシー</h2>
+          <ul class="footer-links">
+            <li><a href="../help.html">ヘルプ</a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/ja/MANUAL.md" target="_blank" rel="noopener">マニュアル<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.ja.md" target="_blank" rel="noopener">プライバシーポリシー<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/SECURITY.ja.md" target="_blank" rel="noopener">セキュリティ問題の報告<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="mailto:fidenne.support@gmail.com">サポートへメール</a></li>
+            <li><a href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener">開発者を応援（Buy Me a Coffee）<span class="sr-only"> (新しいタブで開きます)</span><span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <p class="trademark-notice">Fidenne は独立したアプリです。Apple、Google との提携関係はなく、各社の承認も受けていません。各商標はそれぞれの所有者に帰属し、識別の目的にのみ使用しています。</p>
+        <p>画面に登場するアーティスト、アルバム、楽曲、ジャケットは説明用の架空のものです。</p>
+        <p>このページは AI で翻訳しました。</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="bmc-float" href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener" aria-label="開発者を応援 — Buy Me a Coffee（新しいタブで開きます）">
+    <svg class="bmc-cup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h12v4.5A5.5 5.5 0 0 1 10.5 20h-1A5.5 5.5 0 0 1 4 14.5V10Z" fill="currentColor" stroke="none"/><path d="M16 11.5h1.25a2.75 2.75 0 0 1 0 5.5H15.6"/><path d="M8 3.5c-.8.9-.8 1.9 0 2.8M11.5 3.5c-.8.9-.8 1.9 0 2.8"/><line x1="3" y1="22" x2="17" y2="22"/></svg>
+    <span class="bmc-label">開発者を応援</span>
+  </a>
+
+  <script src="../../assets/enhance.js" defer></script>
+</body>
+</html>

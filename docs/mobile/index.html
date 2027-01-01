@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<!-- SPDX-FileCopyrightText: 2026 Fidenne -->
+<!-- SPDX-License-Identifier: LicenseRef-Fidenne-Freeware -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Fidenne Mobile — iPhone · iPad · Android</title>
+  <meta name="description" content="Play local music, stream from Fidenne Core or control Fidenne 0.8.8 for Mac with Fidenne Remote 0.8.2 for iPhone and iPad. See Android 0.2.0 screenshots.">
+  <link rel="canonical" href="https://fidenne.github.io/fidenne/mobile/">
+  <link rel="alternate" hreflang="en" href="https://fidenne.github.io/fidenne/mobile/">
+  <link rel="alternate" hreflang="ko" href="https://fidenne.github.io/fidenne/ko/mobile/">
+  <link rel="alternate" hreflang="ja" href="https://fidenne.github.io/fidenne/ja/mobile/">
+  <link rel="alternate" hreflang="x-default" href="https://fidenne.github.io/fidenne/mobile/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fidenne">
+  <meta property="og:title" content="Fidenne Mobile — iPhone · iPad · Android">
+  <meta property="og:description" content="Play local music, stream from Fidenne Core or control Fidenne 0.8.8 for Mac with Fidenne Remote 0.8.2 for iPhone and iPad. See Android 0.2.0 screenshots.">
+  <meta property="og:url" content="https://fidenne.github.io/fidenne/mobile/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:image" content="https://fidenne.github.io/fidenne/ko/mobile/ipad.png">
+  <meta property="og:image:width" content="2064">
+  <meta property="og:image:height" content="2752">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fidenne Mobile — iPhone · iPad · Android">
+  <meta name="twitter:description" content="Play local music, stream from Fidenne Core or control Fidenne 0.8.8 for Mac with Fidenne Remote 0.8.2 for iPhone and iPad. See Android 0.2.0 screenshots.">
+  <meta name="twitter:image" content="https://fidenne.github.io/fidenne/ko/mobile/ipad.png">
+  <link rel="icon" href="../img/icon.png" type="image/png">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body id="top" class="mobile-hub">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-icon" src="../img/icon.png" alt="" width="28" height="28">
+        <span class="brand-wordmark">Fidenne</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main">
+        <a class="nav-link" href="../index.html">Home</a><a class="nav-link" href="../windows.html"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a><a class="nav-link" href="../install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a><a class="nav-link" href="index.html" aria-current="page">Mobile</a><a class="nav-link" href="../help.html">Help</a>
+      </nav>
+
+      <div class="header-utilities">
+        <nav class="lang-switch" aria-label="Language">
+          <a class="lang-link" href="../ko/mobile/index.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="index.html" hreflang="en" lang="en" aria-current="page">English</a><a class="lang-link" href="../ja/mobile/index.html" hreflang="ja" lang="ja">日本語</a>
+        </nav>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Switch between light and dark" data-label-dark="Dark" data-label-light="Light">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <span class="theme-toggle-text">Dark</span>
+        </button>
+        <details class="mobile-nav">
+          <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg><span>Menu</span></summary>
+          <div class="mobile-nav-panel">
+            <ul class="mobile-nav-list"><li><a class="nav-link" href="../index.html">Home</a></li><li><a class="nav-link" href="../windows.html"><span class="pdot pdot-win" aria-hidden="true"></span>Windows</a></li><li><a class="nav-link" href="../install.html"><span class="pdot pdot-mac" aria-hidden="true"></span>Mac</a></li><li><a class="nav-link" href="index.html" aria-current="page">Mobile</a></li><li><a class="nav-link" href="../help.html">Help</a></li></ul>
+            <nav class="mobile-nav-langs" aria-label="Language"><a class="lang-link" href="../ko/mobile/index.html" hreflang="ko" lang="ko">한국어</a><a class="lang-link" href="index.html" hreflang="en" lang="en" aria-current="page">English</a><a class="lang-link" href="../ja/mobile/index.html" hreflang="ja" lang="ja">日本語</a></nav>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1"><span class="legacy-anchor" id="main"></span>
+
+    <section class="hero m-hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow">Fidenne Mobile · iPhone · iPad · Android</p>
+        <h1 id="hero-title">Fidenne in your hand</h1>
+        <p class="lead">
+          <span class="sent">Play music on your iPhone or iPad with Fidenne Remote 0.8.2, available on the App Store.</span>
+          <span class="sent">Explore Android 0.2.0 (build 13) in screenshots below.</span>
+        </p>
+
+        <div class="btn-group">
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">Get on the App Store<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a>
+          <a class="btn btn-secondary" href="#android">Android overview <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="m-showcase" aria-label="Platform screens">
+          <figure class="m-device">
+            <div class="m-device-stage">
+              <a class="m-device-link" href="iphone-082-01-player.jpg" target="_blank" rel="noopener">
+                <img src="iphone-082-01-player.jpg" alt="iPhone 0.8.2 screenshot showing music playing on the device" width="1320" height="2868" loading="eager" decoding="sync">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <div class="m-device-head">
+              <h2 class="m-device-title">iPhone</h2>
+              <span class="m-badge m-badge-preview">0.8.2</span>
+            </div>
+            <p class="m-device-desc">Play music stored on your iPhone</p>
+            <div class="m-device-action">
+              <a class="m-text-link" href="#remote-now">iOS details <span aria-hidden="true">→</span></a>
+            </div>
+          </figure>
+
+          <figure class="m-device">
+            <div class="m-device-stage">
+              <a class="m-device-link" href="../ko/mobile/ipad.png" target="_blank" rel="noopener">
+                <img src="../ko/mobile/ipad.png" alt="iPad screen with the music library, file import and sound controls in the sidebar" width="2064" height="2752" loading="eager" decoding="sync">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <div class="m-device-head">
+              <h2 class="m-device-title">iPad</h2>
+              <span class="m-badge m-badge-preview">0.8.2</span>
+            </div>
+            <p class="m-device-desc">Browse the library and adjust sound in the sidebar</p>
+            <div class="m-device-action">
+              <a class="m-text-link" href="#preview-082">Playback controls <span aria-hidden="true">→</span></a>
+            </div>
+          </figure>
+
+          <figure class="m-device">
+            <div class="m-device-stage">
+              <a class="m-device-link m-device-link--android" href="android-020.png" target="_blank" rel="noopener">
+                <img src="android-020.png" alt="Android player showing Saffron Hour by Lune Arbor and the orange cover of Paper Orbits" width="1080" height="2340" loading="eager" decoding="sync">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+            <div class="m-device-head">
+              <h2 class="m-device-title">Android</h2>
+              <span class="m-badge m-badge-android">0.2.0 · Build 13</span>
+            </div>
+            <p class="m-device-desc">Music on your phone, EQ and remote control</p>
+            <div class="m-device-action">
+              <a class="m-text-link" href="#android">Android overview <span aria-hidden="true">→</span></a>
+            </div>
+          </figure>
+        </div>
+
+        <p class="m-showcase-note">
+          Fidenne Remote 0.8.2 for iPhone and iPad pairs with Fidenne 0.8.8 for Mac.
+        </p>
+
+        <nav class="toc-nav" aria-label="On this page">
+          <ul class="toc-list">
+            <li><a href="#remote-now">iPhone &amp; iPad (App Store)</a></li>
+            <li><a href="#preview-082">Playback on your device</a></li>
+            <li><a href="#android">Android 0.2.0</a></li>
+            <li><a href="#desktop">Desktop pairing</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="remote-now" aria-labelledby="remote-now-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="remote-now-title">Fidenne Remote for iPhone and iPad</h2>
+          <p class="lead">
+            <span class="sent">Listen offline, connect to Fidenne Core or control playback on your Mac.</span>
+          </p>
+        </div>
+
+        <div class="m-panel-grid">
+          <article class="m-panel" aria-labelledby="card-ios-live">
+            <div class="m-panel-head">
+              <span class="m-badge m-badge-live">On the App Store</span>
+              <span class="m-badge m-badge-mac">Mac remote</span>
+            </div>
+            <h3 id="card-ios-live">Fidenne Remote (iPhone &amp; iPad)</h3>
+            <div class="m-panel-body">
+              <p>Controls Fidenne running on a Mac on the same network. Manage playback, queue, volume and EQ while audio plays through your Mac.</p>
+              <ol class="m-steps">
+                <li>Connect your Mac and iPhone or iPad to the same network.</li>
+                <li>On Mac, open <strong>Settings › Services &amp; privacy</strong>, enable remote control and pair a new device.</li>
+                <li>Scan the QR code or enter the pairing code in Fidenne Remote.</li>
+              </ol>
+            </div>
+            <div class="m-panel-action">
+              <a class="btn btn-primary" href="https://apps.apple.com/us/app/fidenne-remote/id6830150482" target="_blank" rel="noopener">Free on the App Store<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a>
+            </div>
+          </article>
+
+          <article class="m-panel" aria-labelledby="card-ios-preview">
+            <div class="m-panel-head">
+              <span class="m-badge m-badge-preview">0.8.2</span>
+            </div>
+            <h3 id="card-ios-preview">Local playback, library &amp; DSP</h3>
+            <div class="m-panel-body">
+              <p>Import music from Files and listen without a computer or internet connection.</p>
+              <p>Connect to Fidenne Core on a NAS or Linux server to stream your library away from home.</p>
+            </div>
+            <div class="m-panel-action">
+              <a class="btn btn-secondary" href="#preview-082">See playback controls</a>
+            </div>
+          </article>
+        </div>
+        <div class="m-gallery-wrap">
+          <div class="m-gallery-head">
+            <h3 class="m-gallery-title">iPhone 0.8.2 screenshots</h3>
+            <p class="m-gallery-sub">Explore the player, library, album and sound screens.</p>
+          </div>
+          <div class="m-gallery m-gallery--ios" aria-label="iPhone 0.8.2 screenshots">
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--ios" href="iphone-082-01-player.jpg" target="_blank" rel="noopener">
+                <img src="iphone-082-01-player.jpg" alt="iPhone 0.8.2 screenshot showing music playing on the device" width="1320" height="2868" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <figcaption class="m-shot-cap">Player</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--ios" href="iphone-082-02-library.jpg" target="_blank" rel="noopener">
+                <img src="iphone-082-02-library.jpg" alt="iPhone 0.8.2 screenshot of the music library" width="1320" height="2868" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <figcaption class="m-shot-cap">Library</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--ios" href="iphone-082-03-album.jpg" target="_blank" rel="noopener">
+                <img src="iphone-082-03-album.jpg" alt="iPhone 0.8.2 screenshot of an album and its tracks" width="1320" height="2868" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <figcaption class="m-shot-cap">Album</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--ios" href="iphone-082-04-sound.jpg" target="_blank" rel="noopener">
+                <img src="iphone-082-04-sound.jpg" alt="iPhone 0.8.2 screenshot of sound settings" width="1320" height="2868" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <figcaption class="m-shot-cap">Sound</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="preview-082" aria-labelledby="preview-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="preview-title">Playback on iPhone and iPad</h2>
+          <p class="lead">
+            <span class="sent">Use the tabs on iPhone or the sidebar on iPad.</span>
+          </p>
+        </div>
+
+        <dl class="feature-list">
+          <div class="frow">
+            <dt>iPhone — local playback</dt>
+            <dd>
+              <span class="fdesc">Select <strong>This iPhone</strong> at the top to play local 44.1 kHz tracks directly on the device, with <strong>Now Playing, Library and Sound</strong> tabs below.</span>
+              <span class="fnote"><a href="iphone-082-01-player.jpg" target="_blank" rel="noopener">Open full-size image<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></span>
+            </dd>
+          </div>
+          <div class="frow">
+            <dt>iPad — library &amp; DSP</dt>
+            <dd>
+              <span class="fdesc">Import files and switch between <strong>Local</strong> and <strong>Fidenne Core</strong> sources, with <strong>EQ, Ostrum, crossfeed and convolution</strong> controls in the sidebar.</span>
+              <span class="fnote"><a href="../ko/mobile/ipad.png" target="_blank" rel="noopener">Open full-size image<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="android" aria-labelledby="android-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="android-title">Android 0.2.0</h2>
+          <p class="lead">
+            <span class="sent">With Android 0.2.0, you can play music stored on your phone and adjust the EQ.</span>
+            <span class="sent">Choose a compatible computer to control playback there instead.</span>
+          </p>
+        </div>
+
+        <div class="m-android-grid">
+          <dl class="feature-list">
+            <div class="frow">
+              <dt>Version</dt>
+              <dd><span class="fdesc">0.2.0 (build 13)</span></dd>
+            </div>
+            <div class="frow">
+              <dt>Requirements</dt>
+              <dd><span class="fdesc">ARM64 · Android 10 or later</span></dd>
+            </div>
+            <div class="frow">
+              <dt>Music sources</dt>
+              <dd><span class="fdesc">Music on your device, selected files or a folder</span></dd>
+            </div>
+            <div class="frow">
+              <dt>Capabilities</dt>
+              <dd><span class="fdesc">Local playback, EQ and remote control</span></dd>
+            </div>
+            <div class="frow">
+              <dt>Desktop pairing</dt>
+              <dd><span class="fdesc">Pair on the same network using a QR code or pairing code</span></dd>
+            </div>
+            <div class="frow">
+              <dt>Lyrics</dt>
+              <dd><span class="fdesc">When a track playing on your computer has lyrics, tap the album cover on the phone's player screen to view them. Lyrics are not shown when playing music stored on your phone.</span></dd>
+            </div>
+          </dl>
+
+          <aside class="m-side-panel" aria-labelledby="android-guide-heading">
+            <span class="m-badge m-badge-android">Android</span>
+            <h3 id="android-guide-heading">Android availability</h3>
+            <p>The Android 0.2.0 (build 13) APK is not yet available for public download.</p>
+            <div class="btn-group">
+              <a class="btn btn-primary" href="#android-screens">Android screenshots <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="m-gallery-wrap">
+          <div class="m-gallery-head">
+            <h3 id="android-screens" class="m-gallery-title">Android 0.2.0 screens</h3>
+            <p class="m-gallery-sub">Now playing “Saffron Hour” by Lune Arbor from the album Paper Orbits.</p>
+          </div>
+          <div class="m-gallery m-gallery--android" aria-label="Android 0.2.0 screenshots">
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--android" href="android-020.png" target="_blank" rel="noopener">
+                <img src="android-020.png" alt="Android player showing Saffron Hour by Lune Arbor and the orange cover of Paper Orbits" width="1080" height="2340" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <figcaption class="m-shot-cap">Now Playing (Saffron Hour)</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--android" href="android-library.png" target="_blank" rel="noopener">
+                <img src="android-library.png" alt="Android Fidenne 0.2.0 Library screen" width="1080" height="2340" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <figcaption class="m-shot-cap">Library</figcaption>
+            </figure>
+            <figure class="m-shot">
+              <a class="m-shot-link m-shot-link--android" href="android-sound.png" target="_blank" rel="noopener">
+                <img src="android-sound.png" alt="Android Fidenne 0.2.0 Sound and EQ screen" width="1080" height="2340" loading="lazy" decoding="async">
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+              <figcaption class="m-shot-cap">Sound &amp; EQ</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="desktop" aria-labelledby="desktop-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="desktop-title">Pair with Fidenne on your computer</h2>
+          <p class="lead">
+            <span class="sent">To control playback on your Mac, connect both devices to the same network.</span>
+          </p>
+        </div>
+
+        <div class="m-panel-grid">
+          <article class="m-panel" aria-labelledby="desk-mac">
+            <div class="m-panel-head">
+              <span class="m-badge m-badge-mac">Mac</span>
+              <span class="m-badge m-badge-live">Remote supported</span>
+            </div>
+            <h3 id="desk-mac">Fidenne for Mac (0.8.8)</h3>
+            <div class="m-panel-body">
+              <p>Pairs directly with Fidenne Remote on iPhone and iPad. Version 0.8.8 prioritizes playback state and lyrics when skipping tracks from a phone.</p>
+            </div>
+            <div class="m-panel-action">
+              <a class="btn btn-secondary" href="../install.html">Mac install guide <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="m-panel" aria-labelledby="desk-win">
+            <div class="m-panel-head">
+              <span class="m-badge m-badge-win">Windows</span>
+              <span class="m-badge m-badge-neutral">Desktop app</span>
+            </div>
+            <h3 id="desk-win">Fidenne for Windows</h3>
+            <div class="m-panel-body">
+              <p>Remote control on Windows 11 will be available after a compatible version of Fidenne for Windows is released.</p>
+            </div>
+            <div class="m-panel-action">
+              <a class="btn btn-secondary" href="../windows.html">Windows guide <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand brand-footer" href="../index.html">
+            <img class="brand-icon" src="../img/icon.png" alt="" width="24" height="24">
+            <span class="brand-wordmark">Fidenne</span>
+          </a>
+          <p class="meta-line">Fidenne Remote 0.8.2 · Fidenne for Mac 0.8.8 · Android 0.2.0 (build 13)</p>
+          <p class="meta-line">Fidenne is a free, closed-source app.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Platforms</h2>
+          <ul class="footer-links">
+            <li><a href="../windows.html">Windows (0.1.1-Beta)</a></li>
+            <li><a href="../install.html">Mac (0.8.8)</a></li>
+            <li><a href="#android">Android overview</a></li>
+            <li><a href="index.html">Mobile hub</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Help and policies</h2>
+          <ul class="footer-links">
+            <li><a href="../help.html">Help</a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/docs/user/en/MANUAL.md" target="_blank" rel="noopener">Manual<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/PRIVACY.en.md" target="_blank" rel="noopener">Privacy policy<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="https://github.com/fidenne/fidenne/blob/main/SECURITY.en.md" target="_blank" rel="noopener">Reporting a security issue<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+            <li><a href="mailto:fidenne.support@gmail.com">Email support</a></li>
+            <li><a href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener">Support the developer (Buy Me a Coffee)<span class="sr-only"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <p class="trademark-notice">Fidenne is an independent app. It is neither affiliated with nor endorsed by Apple or Google. All trademarks belong to their respective owners and are used solely for identification.</p>
+        <p>The screenshots use fictional artists, albums, songs and cover art.</p>
+        <p>This page was translated with AI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="bmc-float" href="https://buymeacoffee.com/fidenne" target="_blank" rel="noopener" aria-label="Support the developer on Buy Me a Coffee (opens in a new tab)">
+    <svg class="bmc-cup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10h12v4.5A5.5 5.5 0 0 1 10.5 20h-1A5.5 5.5 0 0 1 4 14.5V10Z" fill="currentColor" stroke="none"/><path d="M16 11.5h1.25a2.75 2.75 0 0 1 0 5.5H15.6"/><path d="M8 3.5c-.8.9-.8 1.9 0 2.8M11.5 3.5c-.8.9-.8 1.9 0 2.8"/><line x1="3" y1="22" x2="17" y2="22"/></svg>
+    <span class="bmc-label">Support the developer</span>
+  </a>
+
+  <script src="../assets/enhance.js" defer></script>
+</body>
+</html>

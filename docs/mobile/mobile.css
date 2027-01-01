@@ -1,0 +1,654 @@
+/* SPDX-FileCopyrightText: 2026 Fidenne
+   SPDX-License-Identifier: LicenseRef-Fidenne-Freeware */
+/* Scoped layout and alignment styles for Fidenne Mobile hub pages:
+   /mobile/, /ko/mobile/, /ja/mobile/.
+   Builds on ../assets/style.css tokens for light & dark modes. */
+
+.mobile-hub {
+  --m-surface-elevated: #FAFAFC;
+  --m-stage-bg: #F1F1F5;
+  --m-stage-border: rgba(0, 0, 0, 0.08);
+  --m-device-border: rgba(0, 0, 0, 0.14);
+  --m-device-shadow: 0 10px 26px rgba(0, 0, 0, 0.10);
+  --m-android: #1F6E4A;
+  --m-android-tint: #EAF6F0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mobile-hub {
+    --m-surface-elevated: #232328;
+    --m-stage-bg: #141418;
+    --m-stage-border: rgba(255, 255, 255, 0.09);
+    --m-device-border: rgba(255, 255, 255, 0.16);
+    --m-device-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    --m-android: #7AD9AB;
+    --m-android-tint: #152B21;
+  }
+}
+
+:root[data-theme="dark"] .mobile-hub {
+  --m-surface-elevated: #232328;
+  --m-stage-bg: #141418;
+  --m-stage-border: rgba(255, 255, 255, 0.09);
+  --m-device-border: rgba(255, 255, 255, 0.16);
+  --m-device-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  --m-android: #7AD9AB;
+  --m-android-tint: #152B21;
+}
+
+/* ---------------------------------------------------------------- Hero */
+.mobile-hub .m-hero {
+  padding-block: var(--sp-16) var(--sp-12);
+}
+
+.mobile-hub .container,
+.mobile-hub .m-showcase,
+.mobile-hub .m-panel-grid,
+.mobile-hub .m-android-grid,
+.mobile-hub .m-gallery-wrap,
+.mobile-hub .m-gallery,
+.mobile-hub .m-device,
+.mobile-hub .m-panel,
+.mobile-hub .m-side-panel,
+.mobile-hub .m-shot,
+.mobile-hub .frow,
+.mobile-hub .frow > * {
+  min-inline-size: 0;
+  max-width: 100%;
+}
+
+.mobile-hub .header-inner {
+  min-inline-size: 0;
+}
+
+.mobile-hub .m-hero .btn,
+.mobile-hub .m-panel-action .btn,
+.mobile-hub .m-side-panel .btn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .mobile-hub .m-hero {
+    padding-block: var(--sp-24) var(--sp-16);
+  }
+}
+
+.mobile-hub .m-hero .lead {
+  max-width: 44em;
+}
+
+.mobile-hub .m-hero .toc-nav {
+  margin-top: var(--sp-10);
+}
+
+/* Platform & status tags scoped to mobile hub */
+.mobile-hub .ptag-android {
+  background-color: var(--m-android-tint);
+  color: var(--m-android);
+}
+
+.mobile-hub .m-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.mobile-hub .m-badge-live {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.mobile-hub .m-badge-preview {
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+
+.mobile-hub .m-badge-mac {
+  background-color: var(--mac-tint);
+  color: var(--mac);
+}
+
+.mobile-hub .m-badge-win {
+  background-color: var(--win-tint);
+  color: var(--win);
+}
+
+.mobile-hub .m-badge-android {
+  background-color: var(--m-android-tint);
+  color: var(--m-android);
+}
+
+.mobile-hub .m-badge-neutral {
+  background-color: var(--bg-tool);
+  color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------------- 3-Device Aligned Showcase */
+.mobile-hub .m-showcase {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+  max-width: 1016px;
+  margin: var(--sp-12) auto 0;
+  text-align: center;
+}
+
+.mobile-hub .m-device {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+/* Stage frame holds each device flush on the shared bottom baseline */
+.mobile-hub .m-device-stage {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--sp-5) var(--sp-4) 0;
+  border-bottom: 1px solid var(--border-strong);
+  background: linear-gradient(to top, var(--m-stage-bg), transparent 82%);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.mobile-hub .m-device-link {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 100%;
+  text-decoration: none;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  background-color: var(--m-surface-elevated);
+  border: 1px solid var(--m-device-border);
+  border-bottom: 0;
+  box-shadow: var(--m-device-shadow);
+}
+
+.mobile-hub .m-device-link:hover {
+  border-color: var(--accent);
+}
+
+.mobile-hub .m-device-link img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+/* Match exact portrait ratio of android-020.png (1080x2340) with zero cropping. */
+.mobile-hub .m-device-link--android {
+  aspect-ratio: 1080 / 2340;
+  width: min(100%, 190px);
+  max-height: 400px;
+  background-color: var(--m-surface-elevated);
+}
+
+.mobile-hub .m-device-link--android img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.mobile-hub .m-device-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding-top: var(--sp-1);
+}
+
+.mobile-hub .m-device-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.mobile-hub .m-device-desc {
+  margin: 0;
+  max-width: 24ch;
+  font-size: 0.90625rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.mobile-hub .m-device-action {
+  margin-top: auto;
+  padding-top: var(--sp-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-hub .m-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  font-size: 0.9375rem;
+  font-weight: 650;
+  text-decoration: none;
+  color: var(--accent);
+}
+
+.mobile-hub .m-text-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+}
+
+/* Tablet & Desktop: 3 columns sharing exact baseline & subgrid row alignment */
+@media (min-width: 720px) {
+  .mobile-hub .m-showcase {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: var(--sp-5);
+    row-gap: var(--sp-3);
+    align-items: start;
+  }
+
+  .mobile-hub .m-device {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    row-gap: var(--sp-3);
+  }
+
+  .mobile-hub .m-device-stage {
+    height: clamp(300px, 38vw, 430px);
+    padding: var(--sp-4) var(--sp-3) 0;
+  }
+
+  .mobile-hub .m-device-link {
+    height: 100%;
+    max-width: 100%;
+  }
+
+  .mobile-hub .m-device-link img {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    max-height: none;
+  }
+
+  .mobile-hub .m-device-link--android {
+    width: auto;
+    height: 100%;
+    max-height: none;
+    max-width: 100%;
+  }
+
+  .mobile-hub .m-device-link--android img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .mobile-hub .m-device-head {
+    align-self: end;
+    padding-top: var(--sp-2);
+  }
+
+  .mobile-hub .m-device-desc {
+    align-self: start;
+  }
+
+  .mobile-hub .m-device-action {
+    margin-top: 0;
+    align-self: end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-hub .m-showcase {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: var(--sp-6);
+  }
+
+  .mobile-hub .m-device-stage {
+    height: 440px;
+    padding: var(--sp-5) var(--sp-4) 0;
+  }
+}
+
+.mobile-hub .m-showcase-note {
+  max-width: 48em;
+  margin: var(--sp-6) auto 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- Aligned 2-Column Panels */
+.mobile-hub .m-panel-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-5);
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.mobile-hub .m-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-body);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.mobile-hub .section:not(.section-muted) .m-panel {
+  background-color: var(--bg-panel);
+  border-color: transparent;
+}
+
+.mobile-hub .m-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.mobile-hub .m-panel h3 {
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.mobile-hub .m-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  color: var(--text-secondary);
+  font-size: 0.96875rem;
+  line-height: 1.65;
+}
+
+.mobile-hub .m-panel-body p {
+  margin: 0;
+}
+
+.mobile-hub .m-panel-body strong {
+  color: var(--text-primary);
+}
+
+.mobile-hub .m-steps {
+  margin: 0;
+  padding-left: 1.35em;
+  display: grid;
+  gap: var(--sp-2);
+  color: var(--text-secondary);
+}
+
+.mobile-hub .m-steps li {
+  margin: 0;
+}
+
+.mobile-hub .m-panel-action {
+  margin-top: auto;
+  padding-top: var(--sp-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .mobile-hub .m-panel {
+    padding: var(--sp-8);
+  }
+
+  .mobile-hub .m-panel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto;
+    column-gap: var(--sp-6);
+    row-gap: var(--sp-4);
+  }
+
+  .mobile-hub .m-panel {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: var(--sp-4);
+    align-items: start;
+  }
+
+  .mobile-hub .m-panel-action {
+    margin-top: 0;
+    align-self: end;
+  }
+}
+
+.mobile-hub .m-callout-wrap {
+  max-width: 980px;
+  margin: var(--sp-6) auto 0;
+}
+
+/* ---------------------------------------------------------------- Android Feature Split */
+.mobile-hub .m-android-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-8);
+  max-width: 980px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .mobile-hub .m-android-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--sp-10);
+  }
+}
+
+.mobile-hub .m-android-grid .feature-list {
+  margin: 0;
+  max-width: none;
+}
+
+.mobile-hub .m-android-grid .frow {
+  grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr);
+}
+
+@media (max-width: 520px) {
+  .mobile-hub .m-android-grid .frow {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mobile-hub .m-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+}
+
+@media (min-width: 760px) {
+  .mobile-hub .m-side-panel {
+    padding: var(--sp-8);
+  }
+}
+
+.mobile-hub .m-side-panel h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.mobile-hub .m-side-panel p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.mobile-hub .m-side-panel .btn-group {
+  margin-top: var(--sp-2);
+}
+
+/* ---------------------------------------------------------------- Aligned Screenshot Galleries */
+.mobile-hub .m-gallery-wrap {
+  max-width: 980px;
+  margin: var(--sp-10) auto 0;
+}
+
+.mobile-hub .m-gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+
+.mobile-hub .m-gallery-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.mobile-hub .m-gallery-sub {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.mobile-hub .m-gallery {
+  display: grid;
+  gap: var(--sp-4);
+  margin: 0;
+}
+
+/* 4-up App Store iPhone gallery: 2x2 on small screens, 4 columns on tablet+ */
+.mobile-hub .m-gallery--ios {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 720px) {
+  .mobile-hub .m-gallery--ios {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-5);
+  }
+}
+
+/* 3-up Android gallery: smooth horizontal snap scroll on small screens, 3 columns on 640px+ */
+.mobile-hub .m-gallery--android {
+  width: 100%;
+  max-width: 100%;
+  min-inline-size: 0;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(180px, 68%);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding-bottom: var(--sp-2);
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .mobile-hub .m-gallery--android {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: visible;
+    padding-bottom: 0;
+    gap: var(--sp-5);
+  }
+}
+
+.mobile-hub .m-shot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.mobile-hub .m-shot-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--m-surface-elevated);
+  border: 1px solid var(--m-device-border);
+  box-shadow: var(--m-device-shadow);
+  text-decoration: none;
+}
+
+.mobile-hub .m-shot-link:hover {
+  border-color: var(--accent);
+}
+
+.mobile-hub .m-shot-link--ios {
+  aspect-ratio: 1320 / 2868;
+}
+
+.mobile-hub .m-shot-link--android {
+  aspect-ratio: 1080 / 2340;
+}
+
+.mobile-hub .m-shot-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mobile-hub .m-shot-cap {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ---------------------------------------------------------------- Small Screen Refinements */
+@media (max-width: 640px) {
+  .mobile-hub .m-panel-action .btn,
+  .mobile-hub .m-side-panel .btn {
+    width: 100%;
+  }
+
+  .mobile-hub .m-device-stage {
+    padding-inline: var(--sp-5);
+  }
+}
+
+@media (forced-colors: active) {
+  .mobile-hub .m-panel,
+  .mobile-hub .m-side-panel,
+  .mobile-hub .m-device-link,
+  .mobile-hub .m-shot-link {
+    border: 1px solid CanvasText;
+  }
+}
